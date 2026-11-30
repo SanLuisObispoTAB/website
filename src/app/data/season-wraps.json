@@ -7,8 +7,8 @@
       "schoolYear": "2026-27",
       "title": "Fall 2026 in review",
       "published": "2026-11-23",
-      "updated": "2026-11-23",
-      "intro": "Five league championships, a CIF State playoff run, and a place in the first-ever CIF Central Section flag football playoffs. Here is what our fall Tigers accomplished this season. Congratulations to every athlete, coach, and family who made it happen.",
+      "updated": "2026-11-30",
+      "intro": "Five league championships, two CIF Central Section titles, three teams at CIF State, and a place in the first-ever CIF Central Section flag football playoffs. Here is what our fall Tigers accomplished this season. Congratulations to every athlete, coach, and family who made it happen.",
       "teams": [
         {
           "teams": ["girls-volleyball"],
@@ -25,14 +25,16 @@
         {
           "teams": ["cross-country"],
           "name": "Cross Country",
-          "headline": "Boys and girls both league champions, the sixth straight title for each",
+          "headline": "Boys and girls both CIF Central Section champions, and both raced at State",
           "highlights": [
+            "The girls won their third consecutive CIF Central Section Division 3 Championship, led by senior captain Kasey Abercromby in fourth, with five Tigers in the top 16.",
+            "The boys won their second consecutive CIF Central Section Division 3 Championship, led by Rudy Uribe in second, with five Tigers in the top 12 and just 43 seconds between their first and fifth finishers.",
+            "Both teams raced the CIF Division III State Championships to close the season: the boys placed 14th and the girls 22nd.",
             "Both teams won the CCAA League Championships, giving each program six consecutive league titles.",
             "Both teams also won the San Luis Obispo County Meet on their home course, the Ojai Invitational, and the CCAA mid-season meet.",
             "At the ASICS Clovis Invitational the girls placed 7th of 29 schools and the boys 8th of 33, and Emiri Sarabia won the frosh/sophomore race.",
             "Rodolfo Uribe and Gavin Wells both broke 10 minutes on the two-mile course at the Clovis North Twilight Invitational."
-          ],
-          "stillCompeting": "The varsity teams raced the CIF Central Section Championships at Woodward Park on November 19. Results will be added here once the school reports them."
+          ]
         },
         {
           "teams": ["boys-water-polo"],

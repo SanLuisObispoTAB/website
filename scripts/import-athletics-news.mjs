@@ -55,6 +55,8 @@ const TEAM_NAMES = {
   "Water Polo": ["girls-water-polo", "boys-water-polo"],
   "Cross Country": ["cross-country"],
   "Boys and Girls Cross Country": ["cross-country"],
+  "Girls Cross Country": ["cross-country"], // 11.29.26
+  "Boys Cross Country": ["cross-country"], // 11.29.26
   "Cheer": ["cheer"],
   "Varsity Cheer": ["cheer"],
   "Tiger Cheer": ["cheer"],
@@ -93,8 +95,21 @@ function fail(msg, code = 1) {
   process.exit(code);
 }
 
+// Marks where a bold heading run into its paragraph ends. ParentSquare
+// prints the bold run as "Parent Meeting&nbsp;Thank you…" — the &nbsp; is
+// the only trace of the bold, so it is kept as this marker until parse()
+// has used it (11.29.26: "Fall Sports Awards Night&nbsp;is Wednesday…",
+// "Parent Meeting&nbsp;Thank you…" were otherwise glued onto Boys Wrestling).
+const BOLD_END = "\u0001";
+
 function clean(text) {
   return text
+    .split("\n")
+    // Not after a colon or dash: "Winter Sports Parent Meeting:&nbsp;Our…"
+    // and "Please note:&nbsp;Due…" (11.15.26) are already handled below,
+    // and "Please note:" must keep joining the notice it qualifies.
+    .map((l) => l.replace(/^([A-Z][^&\n[\]]{0,59}[^&\n[\]\s:\-–—])&nbsp;(?=\S)/, `$1${BOLD_END}`))
+    .join("\n")
     .replace(/&nbsp;/g, " ")
     .replace(/ /g, " ")
     .split("\n")
@@ -207,12 +222,14 @@ function teamNamedEarly(p) {
   return NAMES_LONGEST_FIRST.find((n) => head.includes(n));
 }
 
-/** "[label](url)" → label, collecting the links. */
+/** "[label](url)" → label, collecting the links. The label's own edge
+ *  spaces stay in the text: 11.29.26 wrote "see the[&nbsp;presentation](…)",
+ *  and trimming them printed "see thepresentation". */
 function unlink(p, links) {
   return p.replace(/\[([^\]]*)\]\(([^)]+)\)/g, (_, label, url) => {
     const l = label.trim();
     if (l && /^https?:/.test(url)) links.push({ label: l, url });
-    return l;
+    return label.replace(/^\s+/, " ").replace(/\s+$/, " ");
   });
 }
 
@@ -230,16 +247,34 @@ function parse(sectionLines) {
     // without the comma.
     const key = raw.toLowerCase().replace(/[^a-z0-9]+/g, "");
     if (seen.has(key)) {
-      warnings.push(`dropped a duplicate paragraph: "${raw.slice(0, 60)}…"`);
+      warnings.push(`dropped a duplicate paragraph: "${raw.replaceAll(BOLD_END, " ").slice(0, 60)}…"`);
       continue;
     }
     seen.add(key);
     if (SKIP.some((re) => re.test(raw))) continue;
 
     const links = [];
-    let p = unlink(raw, links);
+    const boldRun = raw.match(new RegExp(`^([^${BOLD_END}]+)${BOLD_END}\\s*(.+)$`, "s"));
+    let p = unlink(raw.replace(new RegExp(BOLD_END, "g"), " "), links).replace(/\s+/g, " ").trim();
     const linkOnly = raw.replace(/\[[^\]]*\]\([^)]+\)/g, "").trim() === "";
     let lead = teamLead(p);
+
+    // A bold heading run into its text that is not a team: a notice
+    // ("Parent Meeting Thank you families…"). If the text carries on the
+    // heading's sentence ("Fall Sports Awards Night is Wednesday…"), the
+    // whole paragraph stays the body so it still reads as the school wrote it.
+    if (!lead && boldRun && !SKIP.some((re) => re.test(p))) {
+      const title = boldRun[1].trim();
+      const rest = unlink(boldRun[2], []).replace(/\s+/g, " ").trim();
+      notices.push({
+        title,
+        body: /^[a-z]/.test(rest) ? p : rest,
+        buttons: [],
+        inline: [...links],
+      });
+      last = "notice";
+      continue;
+    }
 
     // "Cross Country Boys and Girls Cross Country kept…": the bold heading
     // run into a paragraph that names the team again a few words later.
