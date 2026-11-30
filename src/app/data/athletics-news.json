@@ -2,6 +2,73 @@
   "note": "Weekly athletics recaps from the 'Athletics' section of the SLOHS weekly newsletter (ParentSquare, Sundays). Text is quoted as the school wrote it; only duplicate paragraphs and doubled team-name lead-ins are removed. Not a scoreboard: no score field, and a team the newsletter skips has no entry. Edited at /admin → Athletics News. See src/app/data/athletics-news.ts.",
   "issues": [
     {
+      "date": "2026-11-29",
+      "title": "SLOHS Newsletter, 11.29.26",
+      "items": [
+        {
+          "teams": [
+            "cross-country"
+          ],
+          "heading": "Girls Cross Country",
+          "body": "Girls Cross Country added to its County and Mountain League titles by capturing its third consecutive CIF Central Section Division 3 Championship. Led by senior captain Kasey Abercromby’s fourth-place finish, the Tigers placed five runners in the top 16, finishing with an impressive 34 points, well ahead of runner-up Wasco’s 78. On Saturday, the Tigers capped off their season with a 22nd-place finish at the CIF Division III State Championships, with the Tigers' top five runners averaging 20:06.8 on the 5K course. Congratulations on another outstanding season!"
+        },
+        {
+          "teams": [
+            "cross-country"
+          ],
+          "heading": "Boys Cross Country",
+          "body": "Boys Cross Country captured its second consecutive CIF Central Section Division 3 Championship in convincing fashion. Led by Rudy Uribe’s second-place finish, the Tigers placed five runners in the top 12, with just 43 seconds separating their first and fifth finishers. On Saturday, the Tigers concluded an outstanding season with a 14th-place finish at the CIF Division III State Championships, with the Tigers' top five runners averaging 16:26 and finishing within 30 seconds of one another. Congratulations Tigers!"
+        },
+        {
+          "teams": [
+            "boys-basketball"
+          ],
+          "heading": "Boys Basketball",
+          "body": "Boys Basketball opened the season against a strong Clovis West team and played strong against one of the top teams in the region, losing 90 -57. They rebounded on Saturday, November 21, defeating Centennial 58 -53. They finished off Thanksgiving break with a 66- 60 loss to Sanger West at the BCHS tournament. The boys host Arroyo Grande to open league play on Tuesday, December 1."
+        },
+        {
+          "teams": [
+            "girls-basketball"
+          ],
+          "heading": "Girls Basketball",
+          "body": "Girls Basketball opened the season with a road victory over Templeton on Thursday, November 19. The Tigers then hosted two strong Santa Barbara-area teams, falling to San Marcos on Friday and Dos Pueblos on Tuesday. The Tigers open league play against Arroyo Grande on Tuesday, December 1."
+        },
+        {
+          "teams": [
+            "boys-wrestling"
+          ],
+          "heading": "Boys Wrestling",
+          "body": "Boys Wrestling hosted its first dual meets of the season on Tuesday, welcoming six teams and providing a young Tiger squad with valuable varsity experience. Senior Blake Schafer had two strong performances, while sophomore Lucas Loew went 4–0, highlighted by overcoming a five-point deficit to pin his opponent from Central High School. The Tigers return to the mat on Wednesday, hosting St. Joseph in their league opener at 5:00 p.m."
+        }
+      ],
+      "notices": [
+        {
+          "title": "Fall Sports Awards Night",
+          "body": "Fall Sports Awards Night is Wednesday, December 2. It is a good opportunity to celebrate the growth and success of each program. Go Tigers!"
+        },
+        {
+          "title": "Parent Meeting",
+          "body": "Thank you families for attending the informational meeting on November 16. Please see the presentation for reference.",
+          "links": [
+            {
+              "label": "presentation",
+              "url": "https://docs.google.com/presentation/u/0/d/1mn9r-QQJaD7FzFxipxNajkXECZZPxdBDU8s6cUzDKAo/edit"
+            }
+          ]
+        },
+        {
+          "title": "Athletic Clearances",
+          "body": "Before participating, students must create a Home Campus profile and upload a current athletic clearance completed by a licensed medical professional (MD, PA, or NP).",
+          "links": [
+            {
+              "label": "Home Campus Instructions - Google Docs",
+              "url": "https://drive.google.com/file/d/1o8fOjgWiXrdCDJ3fhhAz9eIRRFAA7Cze/view"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-11-15",
       "title": "SLOHS Newsletter, 11.15.26",
       "items": [
@@ -32,32 +99,6 @@
           ],
           "heading": "Cross Country",
           "body": "The Cross Country teams had no competitions this week as they prepared to compete in the CIF Central Section Championships on Thursday at Woodward Park."
-        }
-      ],
-      "notices": [
-        {
-          "title": "Fall Sports",
-          "body": "Parents and guardians your feedback matters. Please take a moment to answer the exit survey if your child participated in a fall sport. Parent/Guardian Survey",
-          "links": [
-            {
-              "label": "Parent/Guardian Survey",
-              "url": "https://docs.google.com/forms/d/e/1FAIpQLScp2_iPlTbPjA7Aps5acNe0Vxy_Mhl7BGQBJIT_T5S3PGTe0Q/viewform?usp=sharing&ouid=114769374424261650159"
-            }
-          ]
-        },
-        {
-          "title": "Winter Sports Parent Meeting",
-          "body": "Our mandatory Winter Sports Parent Meeting will take place on Monday, November 16, from 6:00–8:00 p.m. Parents and guardians will gather in the SLO High Theater at 6:00 p.m. for a brief presentation before breaking into individual team meetings at designated locations. This is an important opportunity to meet with coaches, review team expectations, and prepare for a successful winter season. Please note: Due to a scheduled game, Boys Basketball will hold its parent meeting separately on Wednesday, November 18."
-        },
-        {
-          "title": "Athletic Clearances",
-          "body": "Before participating, students must create a Home Campus profile and upload a current athletic clearance completed by a licensed medical professional (MD, PA, or NP).",
-          "links": [
-            {
-              "label": "Home Campus Instructions - Google Docs",
-              "url": "https://drive.google.com/file/d/1o8fOjgWiXrdCDJ3fhhAz9eIRRFAA7Cze/view"
-            }
-          ]
         }
       ]
     },
