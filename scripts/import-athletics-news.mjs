@@ -95,21 +95,16 @@ function fail(msg, code = 1) {
   process.exit(code);
 }
 
-// Marks where a bold heading run into its paragraph ends. ParentSquare
-// prints the bold run as "Parent Meeting&nbsp;Thank you…" — the &nbsp; is
-// the only trace of the bold, so it is kept as this marker until parse()
-// has used it (11.29.26: "Fall Sports Awards Night&nbsp;is Wednesday…",
-// "Parent Meeting&nbsp;Thank you…" were otherwise glued onto Boys Wrestling).
-const BOLD_END = "\u0001";
+// A bold title run into its paragraph comes through as "Title&nbsp;text"
+// (11.29.26: "Fall Sports Awards Night&nbsp;is Wednesday…", "Parent
+// Meeting&nbsp;Thank you families…"). The &nbsp; is the only trace of the
+// bold, so clean() swaps it for this marker before &nbsp; becomes a space.
+// parse() reads it, then turns it back into a space.
+const TITLE_END = "\u2063";
 
 function clean(text) {
   return text
-    .split("\n")
-    // Not after a colon or dash: "Winter Sports Parent Meeting:&nbsp;Our…"
-    // and "Please note:&nbsp;Due…" (11.15.26) are already handled below,
-    // and "Please note:" must keep joining the notice it qualifies.
-    .map((l) => l.replace(/^([A-Z][^&\n[\]]{0,59}[^&\n[\]\s:\-–—])&nbsp;(?=\S)/, `$1${BOLD_END}`))
-    .join("\n")
+    .replace(/^((?:[A-Z][\w&'’/]*)(?: [A-Z][\w&'’/]*){0,5})&nbsp;/gm, `$1${TITLE_END}`)
     .replace(/&nbsp;/g, " ")
     .replace(/ /g, " ")
     .split("\n")
@@ -222,14 +217,14 @@ function teamNamedEarly(p) {
   return NAMES_LONGEST_FIRST.find((n) => head.includes(n));
 }
 
-/** "[label](url)" → label, collecting the links. The label's own edge
- *  spaces stay in the text: 11.29.26 wrote "see the[&nbsp;presentation](…)",
- *  and trimming them printed "see thepresentation". */
+/** "[label](url)" → label, collecting the links. */
 function unlink(p, links) {
   return p.replace(/\[([^\]]*)\]\(([^)]+)\)/g, (_, label, url) => {
     const l = label.trim();
     if (l && /^https?:/.test(url)) links.push({ label: l, url });
-    return label.replace(/^\s+/, " ").replace(/\s+$/, " ");
+    // Keep the label's own spacing: 11.29.26 wrote "see the[&nbsp;presentation](…)",
+    // and trimming it printed "thepresentation".
+    return label;
   });
 }
 
@@ -247,34 +242,18 @@ function parse(sectionLines) {
     // without the comma.
     const key = raw.toLowerCase().replace(/[^a-z0-9]+/g, "");
     if (seen.has(key)) {
-      warnings.push(`dropped a duplicate paragraph: "${raw.replaceAll(BOLD_END, " ").slice(0, 60)}…"`);
+      warnings.push(`dropped a duplicate paragraph: "${raw.slice(0, 60)}…"`);
       continue;
     }
     seen.add(key);
     if (SKIP.some((re) => re.test(raw))) continue;
 
     const links = [];
-    const boldRun = raw.match(new RegExp(`^([^${BOLD_END}]+)${BOLD_END}\\s*(.+)$`, "s"));
-    let p = unlink(raw.replace(new RegExp(BOLD_END, "g"), " "), links).replace(/\s+/g, " ").trim();
+    let p = unlink(raw, links);
+    const boldTitle = p.match(new RegExp(`^([^${TITLE_END}]+)${TITLE_END}\\s*(.+)$`, "s"));
+    p = p.replaceAll(TITLE_END, " ").replace(/\s+/g, " ").trim();
     const linkOnly = raw.replace(/\[[^\]]*\]\([^)]+\)/g, "").trim() === "";
     let lead = teamLead(p);
-
-    // A bold heading run into its text that is not a team: a notice
-    // ("Parent Meeting Thank you families…"). If the text carries on the
-    // heading's sentence ("Fall Sports Awards Night is Wednesday…"), the
-    // whole paragraph stays the body so it still reads as the school wrote it.
-    if (!lead && boldRun && !SKIP.some((re) => re.test(p))) {
-      const title = boldRun[1].trim();
-      const rest = unlink(boldRun[2], []).replace(/\s+/g, " ").trim();
-      notices.push({
-        title,
-        body: /^[a-z]/.test(rest) ? p : rest,
-        buttons: [],
-        inline: [...links],
-      });
-      last = "notice";
-      continue;
-    }
 
     // "Cross Country Boys and Girls Cross Country kept…": the bold heading
     // run into a paragraph that names the team again a few words later.
@@ -319,6 +298,26 @@ function parse(sectionLines) {
     // Without this both were glued onto the Cross Country recap above them.
     // "Please note: …" is lower-case after the first word, so it falls
     // through and joins the notice before it, which is what it qualifies.
+    // A bold title run straight into its text with no colon or dash (see
+    // TITLE_END) is a notice too — unless the title looks like a team, which
+    // means a recap whose team name isn't in TEAM_NAMES yet: report it.
+    if (boldTitle && !linkOnly) {
+      const title = boldTitle[1].trim();
+      if (teamNamedEarly(title) || /\b(Boys|Girls|Varsity|JV)\b/.test(title)) {
+        warnings.push(`unrecognised paragraph, NOT imported — add the team name to TEAM_NAMES if it is a recap: "${p.slice(0, 80)}…"`);
+        continue;
+      }
+      // "Fall Sports Awards Night is Wednesday…": the title is the subject of
+      // the sentence, and the page prints the body under the title as a
+      // heading, so a body of "is Wednesday…" would read broken. Keep the
+      // whole sentence there instead.
+      const rest = boldTitle[2].replace(/\s+/g, " ").trim();
+      const body = /^[a-z]/.test(rest) ? p : rest;
+      notices.push({ title, body, buttons: [], inline: [...links] });
+      last = "notice";
+      continue;
+    }
+
     const runIn = p.match(/^((?:[A-Z][\w&'’/]*)(?: [A-Z][\w&'’/]*){0,5})(?::| [-–—]) +(.+)$/s);
     if (runIn && !linkOnly) {
       notices.push({ title: runIn[1], body: runIn[2].trim(), buttons: [], inline: [...links] });
