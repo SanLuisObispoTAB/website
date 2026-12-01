@@ -4,9 +4,13 @@
     {
       "name": "Weekly Athletics Schedule Nov 30 - Dec 5",
       "gid": "11114957"
+    },
+    {
+      "name": "Weekly Athletics Schedule Dec 7 - Dec 12",
+      "gid": "1478008546"
     }
   ],
-  "fetchedAt": "2026-11-29T21:30:09.790Z",
+  "fetchedAt": "2026-12-01T04:19:51.541Z",
   "events": [
     {
       "id": "weekly-2026-11-30-soccer-frosh-pioneer-valley",
@@ -15,7 +19,7 @@
       "isSport": true,
       "date": "2026-11-30T16:15:00",
       "title": "Boys Frosh Soccer vs Pioneer Valley",
-      "detail": "SLOHS (Taylor Field) · Frosh",
+      "detail": "SLOHS (Holt Field) · Frosh",
       "isHome": true,
       "opponent": "Pioneer Valley",
       "level": "Frosh",
@@ -36,12 +40,12 @@
     {
       "id": "weekly-2026-12-01-soccer--arroyo-grande-",
       "category": "soccer",
-      "categoryLabel": "Girls Soccer",
+      "categoryLabel": "Boys Soccer",
       "isSport": true,
       "date": "2026-12-01T16:15:00",
-      "title": "Girls Soccer @ Arroyo Grande *",
-      "detail": "Arroyo Grande",
-      "isHome": false,
+      "title": "Boys Soccer vs Arroyo Grande *",
+      "detail": "SLOHS",
+      "isHome": true,
       "opponent": "Arroyo Grande *",
       "sourceTab": "Weekly Athletics Schedule Nov 30 - Dec 5"
     },
@@ -91,6 +95,18 @@
       "detail": "St. Joseph",
       "isHome": false,
       "opponent": "AG Frosh, St. Joseph Frosh",
+      "sourceTab": "Weekly Athletics Schedule Nov 30 - Dec 5"
+    },
+    {
+      "id": "weekly-2026-12-02-soccer--arroyo-grande-",
+      "category": "soccer",
+      "categoryLabel": "Girls Soccer",
+      "isSport": true,
+      "date": "2026-12-02T16:15:00",
+      "title": "Girls Soccer @ Arroyo Grande *",
+      "detail": "Arroyo Grande",
+      "isHome": false,
+      "opponent": "Arroyo Grande *",
       "sourceTab": "Weekly Athletics Schedule Nov 30 - Dec 5"
     },
     {
