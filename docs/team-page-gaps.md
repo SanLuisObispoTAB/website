@@ -11,7 +11,7 @@
 | Team | action hero | action gallery | squad portrait | head coach | coach bio | coach email | liaison | roster | captains | wishlist |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `baseball` | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| `boys-basketball` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| `boys-basketball` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
 | `boys-soccer` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
 | `boys-swim-dive` | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
 | `boys-water-polo` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
@@ -34,23 +34,23 @@
 
 ### What's missing, by count
 
-- **roster** — missing on 19 of 21 teams
-- **captains** — missing on 17 of 21 teams
-- **wishlist** — missing on 17 of 21 teams
+- **roster** — missing on 18 of 21 teams
+- **captains** — missing on 16 of 21 teams
+- **wishlist** — missing on 16 of 21 teams
 - **coach bio** — missing on 14 of 21 teams
-- **liaison** — missing on 8 of 21 teams
+- **liaison** — missing on 7 of 21 teams
 - **action gallery** — missing on 6 of 21 teams
 - **action hero** — missing on 4 of 21 teams
 - **squad portrait** — missing on 1 of 21 teams
+- **coach email** — missing on 1 of 21 teams
 - **head coach** — missing on 0 of 21 teams ✅
-- **coach email** — missing on 0 of 21 teams ✅
 
 Fully complete: `cheer`
 
 ### Per team
 
 - `baseball` — needs **action hero**, **action gallery**, **coach bio**, **roster**, **captains**, **wishlist** _(1 head coach, 0 assistants, 0 action shots, 1 portrait, 0 on roster)_
-- `boys-basketball` — needs **coach bio**, **liaison**, **roster**, **captains**, **wishlist** _(1 head coach, 0 assistants, 6 action shots, 1 portrait, 0 on roster)_
+- `boys-basketball` — needs **coach bio**, **coach email** _(2 head coaches, 0 assistants, 6 action shots, 1 portrait, 16 on roster)_
 - `boys-soccer` — needs **coach bio**, **liaison**, **roster**, **captains**, **wishlist** _(1 head coach, 0 assistants, 2 action shots, 1 portrait, 0 on roster)_
 - `boys-swim-dive` — needs **action hero**, **squad portrait**, **coach bio**, **liaison**, **roster**, **captains**, **wishlist** _(1 head coach, 0 assistants, 1 action shot, 0 portraits, 0 on roster)_
 - `boys-water-polo` — needs **roster** _(1 head coach, 0 assistants, 1 action shot, 1 portrait, 0 on roster)_

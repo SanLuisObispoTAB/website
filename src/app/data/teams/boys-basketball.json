@@ -15,8 +15,111 @@
     "/photos/bbball-huddle-bw.jpg",
     "/photos/bbball-drive-portrait.jpg"
   ],
-  "headCoach": {
-    "name": "David Gomes",
-    "email": "dgomes@slcusd.org"
-  }
+  "headCoaches": [
+    {
+      "name": "Addason Wright",
+      "role": "Head Coach"
+    },
+    {
+      "name": "David Gomes",
+      "role": "Director of Basketball",
+      "email": "dgomes@slcusd.org",
+      "bio": "David Gomes has been a teacher and coach at San Luis Obispo High School since 2003, coaching both boys' and girls' basketball, cross country, football, and track & field. He currently teaches mathematics and serves as an Assistant Athletic Director. His philosophy centers on hard work, a great attitude, accountability, and commitment to continuous improvement. He believes that success is built through discipline, teamwork, and a willingness to put the team ahead of individual accomplishments, both on and off the court."
+    }
+  ],
+  "captains": [
+    "Greyson Gardner",
+    "Cole Bramer",
+    "Isaac Burgess"
+  ],
+  "liaisons": [
+    {
+      "name": "Laura Gardner",
+      "email": "lauragardner636@gmail.com"
+    }
+  ],
+  "roster": [
+    {
+      "name": "Henry Allen",
+      "year": "11"
+    },
+    {
+      "name": "Cole Bramer",
+      "year": "12"
+    },
+    {
+      "name": "Isaac Burgess",
+      "year": "12"
+    },
+    {
+      "name": "Blake Ciraulo",
+      "year": "10"
+    },
+    {
+      "name": "Leo Costello",
+      "year": "11"
+    },
+    {
+      "name": "Lake Dillon",
+      "year": "11"
+    },
+    {
+      "name": "Greyson Gardner",
+      "year": "12"
+    },
+    {
+      "name": "Marcus Kirby",
+      "year": "10"
+    },
+    {
+      "name": "Mason Kostelnik",
+      "year": "9"
+    },
+    {
+      "name": "Nishan Patel",
+      "year": "11"
+    },
+    {
+      "name": "Cruz Pickens",
+      "year": "11"
+    },
+    {
+      "name": "Bryce Riley",
+      "year": "11"
+    },
+    {
+      "name": "Dane Slowik",
+      "year": "10"
+    },
+    {
+      "name": "Kelton Sullivan",
+      "year": "11"
+    },
+    {
+      "name": "Camden Torell",
+      "year": "11"
+    },
+    {
+      "name": "Davis White",
+      "year": "9"
+    }
+  ],
+  "wishlist": [
+    {
+      "item": "Basketball cart",
+      "cost": 750
+    },
+    {
+      "item": "Basketballs",
+      "cost": "$125 each"
+    },
+    {
+      "item": "Reversible jerseys for next year's incoming freshman group",
+      "cost": 1000
+    },
+    {
+      "item": "Tournament entry fees (Frosh-Soph ×2, JV ×2, Varsity ×3)",
+      "cost": "$500 per tournament"
+    }
+  ]
 }
