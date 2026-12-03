@@ -9,6 +9,100 @@ Gmail drafts in Erik's account; this file is the record of what was asked.
 When replies come in: apply them to `src/app/data/teams/<slug>.json`, then
 `npm run team-audit -- --write`. Rosters are name + grade only (#235).
 
+## Replies
+
+All eight emails went out from Erik's Gmail on **2026-11-30** (verified 2026-12-03
+in Sent). Check for new replies with the Gmail search
+`after:2026/11/29 subject:"slotab.org team page"`.
+
+| Coach | Team | Replied | Applied |
+|---|---|---|---|
+| Dave Gomes | boys-basketball | ✅ 2026-11-30 (cc Addason Wright) | ✅ 2026-12-03 (#275): bio, roster (16), captains, wishlist, liaison, coaching change |
+| Daniel Monroe | girls-basketball | — | — |
+| Omar Rodriguez | boys-soccer | — | — |
+| Tyler Warmerdam | girls-soccer | — | — |
+| Brandon Drucker | boys-wrestling | — | — |
+| Jason Wheeler | girls-wrestling | — | — |
+| Lisa McDonald | winter-cheer, competitive-cheer | — | — |
+| Mandi Mettler | dance | — | — |
+
+**Gomes, applied as sent:** Keith Speidel *"stepped down as the head coach right
+before break"*; **Addason Wright** is now Head Coach and Gomes is listed as
+**Director of Basketball** (`headCoaches`, two entries). His bio is verbatim. The
+roster came last-name-first and was flipped to "First Last"; grades as given.
+Wishlist costs kept in his units ("$125 each", "$500 per tournament").
+**Not published:** Wright's email. Gomes cc'd him at a personal Gmail address
+"in case you need anything from him", which isn't a request to list it.
+
+## Punchlist — still missing (as of 2026-12-03)
+
+Regenerate the per-field view with `npm run team-audit`; this list adds the
+questions the audit can't see. Seven coaches have not replied yet (emails are
+three days old as of this writing).
+
+**Boys Basketball** (Gomes replied; follow up with Addason Wright)
+- [ ] Addason Wright: a short bio, and whether he wants an email listed (and which)
+- [ ] Is the 16-player roster Varsity only? If so, JV and Frosh-Soph lists, or leave it at Varsity
+- [ ] Assistant coaches, if the program wants them listed
+- [ ] 2026-27 team portrait (page shows the 2025 one)
+- [ ] Should Gomes appear as Director of Basketball on the **Girls** Basketball page too?
+
+**Girls Basketball** (Monroe, no reply)
+- [ ] Coach bio
+- [ ] Roster (name + grade), captains
+- [ ] Wishlist with rough costs
+- [ ] Confirm Holly Maulhardt is still the liaison
+- [ ] Two or three more game photos
+- [ ] 2026-27 team portrait
+
+**Boys Soccer** (Rodriguez, no reply)
+- [ ] Coach bio
+- [ ] Roster, captains
+- [ ] Wishlist
+- [ ] Parent liaison
+- [ ] 2026-27 team portrait
+
+**Girls Soccer** (Warmerdam, no reply)
+- [ ] Coach bio
+- [ ] Roster, captains
+- [ ] Wishlist
+- [ ] Confirm Sue Karleskint is still the liaison
+- [ ] 2026-27 team portrait
+
+**Boys Wrestling** (Drucker, no reply)
+- [ ] Match photos for the In Action gallery (currently hidden, nothing in it)
+- [ ] Coach bio
+- [ ] Roster, captains
+- [ ] Wishlist
+- [ ] Parent liaison
+- [ ] 2026-27 team portrait
+
+**Girls Wrestling** (Wheeler, no reply)
+- [ ] Match photos: the hero is a black band and the gallery is hidden
+- [ ] Coach bio
+- [ ] Roster, captains
+- [ ] Wishlist
+- [ ] Parent liaison
+- [ ] 2026-27 team portrait
+
+**Winter Cheer** (McDonald, no reply)
+- [ ] Varsity sideline roster, captains
+- [ ] Wishlist
+- [ ] Confirm the fall bio works for winter
+- [ ] Confirm Belinda Rollins and Sally Ross as liaisons
+
+**Traditional Competitive Cheer** (McDonald, no reply)
+- [ ] A competition photo (hero is a black band; gallery hidden)
+- [ ] Roster, captains
+- [ ] Rough costs for the three wishlist items
+- [ ] Confirm the bio and liaisons (same as Winter Cheer)
+
+**Dance** (Mettler, no reply)
+- [ ] Roster
+- [ ] Wishlist
+- [ ] Is the AGHS Dance Show in spring? (adds Dance to the Spring season)
+- [ ] Gender designation, or leave it open (#171)
+
 ## Dave Gomes — boys-basketball
 
 **To:** dgomes@slcusd.org  
