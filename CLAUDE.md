@@ -207,7 +207,7 @@ So:
   when specific words must never split (a date, a name, an address),
   join them with `&nbsp;` — `.slotab-mail-address` does this (#89).
 - **A build that stops with `SecurityFatalError` means Next.js has a
-  new advisory** (decisions #257, #278). Next's built-in check
+  new advisory** (decisions #257, #279). Next's built-in check
   (`experimental.agentUpgrade`, on by default) stops `next build` and
   `next dev` **only when an AI agent runs them**, so Vercel keeps
   deploying while Claude and the Monday Tiger News task are blocked. Fix:
