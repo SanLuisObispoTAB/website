@@ -198,7 +198,7 @@ export default function BusinessSponsorPanel() {
       });
       const data = (await res.json()) as { url?: string; error?: string };
       if (res.ok && data.url) {
-        window.location.href = data.url;
+        window.location.assign(data.url);
         return;
       }
       setError(

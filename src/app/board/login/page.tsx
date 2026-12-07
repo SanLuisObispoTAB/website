@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import PageHeader from "../../components/PageHeader";
 
@@ -11,19 +11,20 @@ function BoardLoginInner() {
   const search = useSearchParams();
   const router = useRouter();
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [submitError, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const notConfigured = search.get("notconfigured") === "1";
   const next = search.get("next") || "/board";
 
-  useEffect(() => {
-    if (notConfigured) {
-      setError(
-        "Board Hub isn't configured yet. Ask Erik to set the BOARD_PASSWORD env var on Vercel.",
-      );
-    }
-  }, [notConfigured]);
+  // The not-configured notice is derived from the URL rather than copied into
+  // state by an effect (which the React lint rule rightly flags as a wasted
+  // second render, #284). A submit error, once there is one, takes precedence.
+  const error =
+    submitError ??
+    (notConfigured
+      ? "Board Hub isn't configured yet. Ask Erik to set the BOARD_PASSWORD env var on Vercel."
+      : null);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();

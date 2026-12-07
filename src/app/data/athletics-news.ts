@@ -123,8 +123,8 @@ export function teaserText(item: NewsItem): string {
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
-/** Posted within the last 8 days (as of the build): drives "New this week".
- *  The weekly import redeploys on Mondays, so this stays honest. */
+/** Posted within the last 8 days (as of the render; the home page regenerates
+ *  hourly since #284): drives "New this week". */
 export function isRecentIssue(issue: NewsIssue): boolean {
   const posted = new Date(`${issue.date}T00:00:00`);
   return Date.now() - posted.getTime() < 8 * 24 * 60 * 60 * 1000;

@@ -32,16 +32,19 @@ const MONEY = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
-/** When this build was made, used to age the raised figure.
+/** How many days old the raised figure is, as of this render.
  *
- *  Module scope, not the component body, for two reasons that happen to agree:
- *  the React compiler rejects `Date.now()` during render as impure (correctly —
- *  a value that changes between renders is exactly what it guards against), and
- *  build time is the semantics actually wanted here. Evaluated once per build,
- *  so the staleness flip lands on the next rebuild after the boundary — the
- *  same trade-off `isDonateDriveActive` documents in campaign.ts, and the same
- *  reason it is safe: deploys and the events cron rebuild this site regularly. */
-const BUILT_AT_MS = Date.now();
+ *  Until #284 this was a module-level `BUILT_AT_MS`, so the figure aged only
+ *  when the site redeployed. That was safe only because the events cron
+ *  redeployed daily. The pages that show the thermometer now regenerate hourly
+ *  (`revalidate`), and a module-level timestamp would freeze at the server
+ *  instance's start, so the age is worked out per render. It lives outside the
+ *  component because the React compiler rightly flags `Date.now()` in a render
+ *  body as impure; this is a server component rendered once per regeneration,
+ *  so impurity is exactly what's wanted. */
+function ageInDays(ms: number): number {
+  return (Date.now() - ms) / 86_400_000;
+}
 
 export default function HofThermometer() {
   const fund = hofData.fund as Fund;
@@ -53,9 +56,7 @@ export default function HofThermometer() {
   const asOf = fund.raisedAsOf.trim();
   const asOfMs = asOf ? Date.parse(`${asOf}T12:00:00Z`) : NaN;
   const staleAfterDays = fund.raisedStaleAfterDays ?? 14;
-  const ageDays = Number.isNaN(asOfMs)
-    ? Infinity
-    : (BUILT_AT_MS - asOfMs) / 86_400_000;
+  const ageDays = Number.isNaN(asOfMs) ? Infinity : ageInDays(asOfMs);
   // A figure is publishable only while it is both present and fresh.
   const hasRaisedFigure = !Number.isNaN(asOfMs) && ageDays <= staleAfterDays;
   const asOfLabel = Number.isNaN(asOfMs)

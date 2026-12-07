@@ -5,6 +5,10 @@ import HofDonateForm from "../../components/HofDonateForm";
 import HofThermometer from "../../components/HofThermometer";
 import TigerPageHeader from "../../components/tiger/TigerPageHeader";
 
+// Shows something that depends on today's date, so it regenerates hourly
+// instead of waiting for a deploy (#284). See src/app/data/event-dates.ts.
+export const revalidate = 3600;
+
 // The Hall of Fame Fund's own donation page (#210).
 //
 // Erik, 2026-08-29: *"The HOF donation was intended to be its own campaign… it

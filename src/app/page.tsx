@@ -99,10 +99,11 @@ function buildHomeCalendar(): {
     });
 }
 
-const CALENDAR = buildHomeCalendar();
-
-// Booster Bash band switches to a thank-you once the night has passed (#260).
-const BASH_PAST = hasPassed(getFeaturedEvent("booster-bash")?.date);
+// Regenerated hourly, so the calendar, the Booster Bash band, the donate-drive
+// switch, the season and the "New this week" flag follow the date without
+// waiting for a deploy (#284). Everything date-dependent is therefore worked
+// out inside the component below, never at module load. See event-dates.ts.
+export const revalidate = 3600;
 
 // "Read more" on the home news cards jumps to that week on /news.
 const LATEST_NEWS_HREF = LATEST_ISSUE
@@ -114,9 +115,9 @@ const LATEST_NEWS_HREF = LATEST_ISSUE
 // beach volleyball) at the 2026-27 rollover. These are the fall sports we
 // currently hold shirt art for; refresh when the fall run goes to print.
 const FEATURED_MERCH = [
-  { name: "Tiger Volleyball", src: "/merch/SLOHS_Volleyball_2.png" },
-  { name: "Tiger Tennis", src: "/merch/SLOHS_Tennis_2-1.png" },
-  { name: "Tiger Golf", src: "/merch/SLOHS_Golf_2.png" },
+  { name: "Tiger Volleyball", src: "/merch/SLOHS_Volleyball_2.webp" },
+  { name: "Tiger Tennis", src: "/merch/SLOHS_Tennis_2-1.webp" },
+  { name: "Tiger Golf", src: "/merch/SLOHS_Golf_2.webp" },
 ];
 
 // Six real inductees from the most recent class, pulled from the same file
@@ -136,9 +137,13 @@ const HOF_PREVIEW = (() => {
 
 export default function ClassicHomePage() {
   // Seasonal Donate drive: feature the prominent Donate CTA only while a
-  // drive is running (board direction, 2026-08). Resolved at build time
-  // here and passed to client components so hydration stays consistent.
+  // drive is running (board direction, 2026-08). Resolved on the server at
+  // each regeneration and passed to client components so hydration stays
+  // consistent.
   const donateActive = isDonateDriveActive();
+  const CALENDAR = buildHomeCalendar();
+  // Booster Bash band switches to a thank-you once the night has passed (#260).
+  const BASH_PAST = hasPassed(getFeaturedEvent("booster-bash")?.date);
 
   return (
     <>
@@ -390,7 +395,11 @@ export default function ClassicHomePage() {
                 className="tiger-merch-card tiger-card-lift"
               >
                 <div className="tiger-merch-card-img">
+                  {/* Off the image optimizer (#284), like the sponsor walls in
+                      #281: an 800px WebP (~16 KB) made once at write time, so
+                      no per-visit optimizer requests. */}
                   <Image
+                    unoptimized
                     src={s.src}
                     alt={`${s.name} shirt design`}
                     width={480}

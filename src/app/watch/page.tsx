@@ -9,6 +9,9 @@ import PageHeader from "../components/PageHeader";
 // it so JSX compiles cleanly. (Next.js 16 + React 18 use the React.JSX
 // namespace instead of the legacy global JSX.)
 declare module "react" {
+  // A namespace is the only way to augment React's JSX types; the lint rule
+  // is aimed at runtime namespaces, which this isn't.
+  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
       "blueframe-app": React.DetailedHTMLProps<

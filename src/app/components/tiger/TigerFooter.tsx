@@ -8,8 +8,10 @@ export default function TigerFooter() {
         <div className="tiger-footer-grid">
           <div>
             <div className="tiger-footer-brand-row">
+              {/* Same 112px WebP as the nav, off the optimizer (#284). */}
               <Image
-                src="/logos/slotab-roundel.png"
+                unoptimized
+                src="/logos/slotab-roundel.webp"
                 alt=""
                 width={56}
                 height={56}

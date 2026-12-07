@@ -12,6 +12,7 @@ import { readJsonFile, writeJsonFile } from "../../../../lib/github-commit";
 import {
   donorKey,
   isCanonicalTier,
+  isOnWall,
   type DonorTier,
   type DonorWall,
 } from "../../../data/donors";
@@ -159,6 +160,24 @@ export async function POST(req: Request) {
     const fundWall = readFund.json as HofDonorWall;
     fundWall.tiers = fundWall.tiers ?? [];
 
+    // ALREADY LISTED? A second Accept is not a second gift. The queue is built
+    // against the wall as it was at the last deploy, so for the minute a
+    // redeploy takes the donor still shows as pending, which is long enough to
+    // click again. That is how "Sofia & Nathaniel" reached /membership twice,
+    // from two Accepts 17 seconds apart (#284). The file just read from GitHub
+    // is the current state, so the check is made against it, not the bundle.
+    const fundKey = donorKey(candidateName);
+    if (
+      fundWall.tiers.some((t) =>
+        t.donors.some((d) => donorKey(d.name) === fundKey),
+      )
+    ) {
+      return back(
+        `${candidateName} is already on the ${candidateDesignation} wall, so nothing changed. The page updates when the site redeploys, usually a minute.`,
+        true,
+      );
+    }
+
     // Same rule as the membership wall: the form may choose a heading, never
     // invent one, because this string becomes a public claim about what
     // somebody gave.
@@ -213,8 +232,19 @@ export async function POST(req: Request) {
     candidateName = entry.name;
   }
 
+  // ALREADY LISTED? Same race as the fund branch above (#284): the queue
+  // compares against the deployed wall, so a donor accepted a minute ago can
+  // still be offered. Checked against the file just read from GitHub, across
+  // every tier, legacy included, which is the same scope `isOnWall` gives the
+  // queue itself.
+  const alreadyListed = accepting && isOnWall(candidateName, wall);
+
   let message: string;
-  if (accepting) {
+  if (alreadyListed) {
+    // Nothing to add. A carried-over copy may still need retiring below, which
+    // is the only reason this path can still write.
+    message = `Retire the carried-over copy of ${candidateName}, already on the donor wall`;
+  } else if (accepting) {
     // WHICH TIER, AND WHY THE FORM IS NOT TRUSTED TO SAY
     // The dropdown offers only the club's eight tiers, but a posted field can
     // say anything, and this one ends up as a public heading over somebody's
@@ -265,9 +295,17 @@ export async function POST(req: Request) {
   // path: someone listed last season may well have given again this season, and
   // confirming them from Square's queue must retire the parked copy too — or
   // the board is asked about the same person twice.
+  const unverifiedBefore = wall.unverified?.length ?? 0;
   if (wall.unverified) {
     wall.unverified = wall.unverified.filter(
       (d) => donorKey(d.name) !== donorKey(candidateName),
+    );
+  }
+  if (alreadyListed && (wall.unverified?.length ?? 0) === unverifiedBefore) {
+    // Nothing changed, so make no commit: a commit is a production redeploy.
+    return back(
+      `${candidateName} is already on the donor wall, so nothing changed. The page updates when the site redeploys, usually a minute.`,
+      true,
     );
   }
 
@@ -289,7 +327,9 @@ export async function POST(req: Request) {
   if (!written.ok) return back(`Could not save: ${written.reason}`, false);
 
   return back(
-    accepting
+    alreadyListed
+      ? `${candidateName} was already on the donor wall, so only the carried-over copy was retired.`
+      : accepting
       ? `${candidateName} added. The page updates when the site redeploys, usually a minute.`
       : carryover
         ? `${candidateName} removed from the wall.`

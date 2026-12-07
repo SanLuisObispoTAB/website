@@ -357,7 +357,8 @@ async function fetchTabEvents({ name, gid }) {
   let skipped = 0;
   for (const row of rows.slice(headerIdx + 1)) {
     if (!row || !row[0] || !row[0].trim()) continue;
-    const [sport, date, _day, opponent, location, startTime] = row.map(stripTags);
+    // The third column is the weekday, which the date already says.
+    const [sport, date, , opponent, location, startTime] = row.map(stripTags);
     const cleanOpp = (opponent || "").trim();
     if (NON_CONTEST.test(cleanOpp)) {
       skipped++;
@@ -462,11 +463,34 @@ async function main() {
     events: unique,
   };
 
-  fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
-  fs.writeFileSync(OUTPUT, JSON.stringify(output, null, 2) + "\n");
-  process.stdout.write(
-    `Wrote ${unique.length} unique events to ${path.relative(REPO_ROOT, OUTPUT)}\n`,
-  );
+  // NO CHANGE, NO WRITE (#284). `fetchedAt` is new on every run, so writing
+  // unconditionally made the file differ every day. The workflow then
+  // committed it, and each commit is a full production deploy: 10 of the 27
+  // daily commits in the 30 days to 2026-12-07 changed nothing but this
+  // timestamp, which nothing in src/ reads. Compare everything except
+  // `fetchedAt`, and leave the file alone when only that would move.
+  //
+  // Safe only because the date-dependent pages now regenerate hourly
+  // (`revalidate`, #284). Before that, these "empty" deploys were what told
+  // the home calendar and the thermometer what day it was.
+  const comparable = (o) => JSON.stringify({ ...o, fetchedAt: undefined });
+  let previous = null;
+  try {
+    previous = JSON.parse(fs.readFileSync(OUTPUT, "utf8"));
+  } catch {
+    // Missing or unreadable: write a fresh one below.
+  }
+  if (previous && comparable(previous) === comparable(output)) {
+    process.stdout.write(
+      `No change: ${unique.length} events, same as ${path.relative(REPO_ROOT, OUTPUT)}. Left untouched.\n`,
+    );
+  } else {
+    fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
+    fs.writeFileSync(OUTPUT, JSON.stringify(output, null, 2) + "\n");
+    process.stdout.write(
+      `Wrote ${unique.length} unique events to ${path.relative(REPO_ROOT, OUTPUT)}\n`,
+    );
+  }
 
   if (warnings.length) {
     process.stdout.write(`\n⚠️  ${warnings.length} row(s) needed a guess:\n`);

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { teamPhotoFor, teamPhotoPairFor } from "../data/team-photos";
 
 type TeamIndexEntry = {
@@ -24,10 +24,25 @@ type Group = { season: string; teams: TeamIndexEntry[] };
  *  keyboard focus, so neither is permanently the face of the program.
  *
  *  Which one leads is random *per page load*, but the randomness has to wait
- *  for mount: picking during render would make the server and client disagree
- *  and blow up hydration. So the server always emits boys-first, and the coin
- *  flip happens in an effect. The swap is a class toggle on markup that is
- *  already identical on both sides, so nothing re-renders visibly. */
+ *  for hydration: picking during render would make the server and client
+ *  disagree. So the server snapshot is always boys-first, and the client
+ *  snapshot is a coin flipped once per team per page load. React hydrates with
+ *  the server value, then re-renders with the client one. This is the same
+ *  `useSyncExternalStore` pattern TopBar uses for the ticker, and it replaced
+ *  a setState-in-an-effect that the React lint rule flags (#284). The swap is
+ *  a class toggle on markup that is already identical on both sides, so
+ *  nothing re-renders visibly. */
+const girlsLeadCoins = new Map<string, boolean>();
+function girlsLeadFor(name: string): boolean {
+  let coin = girlsLeadCoins.get(name);
+  if (coin === undefined) {
+    coin = Math.random() < 0.5;
+    girlsLeadCoins.set(name, coin);
+  }
+  return coin;
+}
+const neverChanges = () => () => {};
+
 function CoedCardPhoto({
   pair,
   name,
@@ -35,10 +50,11 @@ function CoedCardPhoto({
   pair: { boys: string; girls: string };
   name: string;
 }) {
-  const [girlsLead, setGirlsLead] = useState(false);
-  useEffect(() => {
-    setGirlsLead(Math.random() < 0.5);
-  }, []);
+  const girlsLead = useSyncExternalStore(
+    neverChanges,
+    () => girlsLeadFor(name),
+    () => false,
+  );
 
   const lead = girlsLead ? pair.girls : pair.boys;
   const trail = girlsLead ? pair.boys : pair.girls;

@@ -23,11 +23,11 @@ export const DONATE_DRIVE: DonateDrive = campaign.donateDrive as DonateDrive;
 /**
  * Whether the seasonal Donate campaign should be featured prominently.
  *
- * Evaluate this in a server component (build time) and pass the boolean
- * down to client components as a prop — calling it on the client would
- * risk a hydration mismatch near a date boundary. In "auto" mode the flip
- * lands on the next site rebuild after the boundary (deploys + the events
- * cron rebuild regularly); use "on"/"off" for to-the-day control.
+ * Evaluate this in a server component and pass the boolean down to client
+ * components as a prop — calling it on the client would risk a hydration
+ * mismatch near a date boundary. In "auto" mode the flip lands within an
+ * hour of the boundary, because the home page regenerates hourly (#284);
+ * use "on"/"off" for to-the-minute control.
  */
 export function isDonateDriveActive(now: Date = new Date()): boolean {
   const d = DONATE_DRIVE;

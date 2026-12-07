@@ -9,6 +9,10 @@ import {
   issueAnchor,
 } from "../data/athletics-news";
 
+// Shows something that depends on today's date, so it regenerates hourly
+// instead of waiting for a deploy (#284). See src/app/data/event-dates.ts.
+export const revalidate = 3600;
+
 export const metadata = {
   title: "Tiger News — SLOTAB",
   description:
