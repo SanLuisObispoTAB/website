@@ -95,71 +95,72 @@ const nextConfig: NextConfig = {
         ],
       },
       // -------------------------------------------------------------------
-      // SPONSOR LOGOS — cache for a day, refresh in the background (#282)
+      // SPONSOR LOGOS — content-addressed, cached for a year (#282)
       //
       // Vercel serves everything in `public/` as
-      // `cache-control: public, max-age=0, must-revalidate`, so every
-      // repeat view of the homepage re-checked all 26 sponsor logos. Those
-      // come back 304 with no body, but they are still 26 round trips to
-      // revalidate bytes that had not changed. Since #281 took these walls
-      // off the image optimizer they are plain static files, which is
-      // exactly the kind of asset that should be cached.
+      // `cache-control: public, max-age=0, must-revalidate`, so every repeat
+      // view of the homepage re-checked all 26 sponsor logos. Those come back
+      // 304 with no body, but they are still 26 round trips to revalidate
+      // bytes that had not changed. Since #281 took these walls off the image
+      // optimizer they are plain static files — exactly the thing a browser
+      // should be allowed to keep.
       //
       // Scoped to /sponsors/ and NOT to `public/` as a whole, deliberately.
       // `public/forms/slotab-2026-27-sponsorship-form.pdf` is replaced in
-      // place each season at the same URL, and a long cache there would
-      // hand a business last season's form.
+      // place at the same URL each season, and a long cache there would hand
+      // a business last season's form.
       //
       // `:path+` rather than `:path*`, so this needs at least one segment
-      // after /sponsors/. `:path*` also matches the bare `/sponsors`, which
-      // is one of the GUESSED_URLS redirects below — deliberately a 307
-      // because it should stay cheap to change — and attaching a day-long
-      // cache to that redirect response would undo that choice.
+      // after /sponsors/. `:path*` also matches the bare `/sponsors`, which is
+      // one of the GUESSED_URLS redirects below — deliberately a 307 because
+      // it should stay cheap to change — and attaching a long cache to that
+      // redirect response would undo that choice.
       //
-      // WHY NOT `immutable` WITH max-age=31536000, which is the usual answer
-      // for logos whose filenames never change:
+      // TWO RULES, SPLIT ON WHETHER THE URL CARRIES A VERSION.
       //
-      // `immutable` tells a browser not to re-check for a year, which is
-      // only honest when the URL changes whenever the bytes do. These URLs
-      // are not content-addressed, so it would be a promise this repo
-      // cannot keep. The obvious fix — a `?v=<hash>` from the manifest
-      // `npm run sponsor-assets` already generates from disk — was costed
-      // and rejected:
+      // `immutable` promises a browser it need not re-check for a year. That
+      // is only honest when the URL changes whenever the bytes do, so it is
+      // given ONLY to requests carrying `?v=`, which `versioned()` in
+      // `src/app/data/sponsor-version.ts` appends as a hash of the file's
+      // own bytes at build time. Re-encode a logo and its URL changes with
+      // it; nobody is left holding a copy they cannot be told to drop.
       //
-      //   - A hash is only as fresh as the last run of that script, and
-      //     `npm run build` is bare `next build`: nothing regenerates the
-      //     manifest on Vercel. A re-encode that forgot the script would
-      //     ship a stale hash on an `immutable` URL, which is the same
-      //     year-long staleness with extra machinery in front of it.
-      //   - Wiring it into `prebuild` to fix that is worse. The script
-      //     rewrites tracked source (`src/app/data/sponsors.json`) and
-      //     exits non-zero when a logo has no alpha twin, so a deploy would
-      //     mutate committed source and a cosmetic gap would become a
-      //     failed production deploy.
+      // Everything else under /sponsors/ — a hand-written link, an `<img>`
+      // somewhere that never went through `versioned()`, a logo whose file is
+      // missing so it got no hash — falls to the short-lived rule instead.
+      // That is the point of splitting rather than blanketing: an
+      // unversioned URL can never accidentally inherit a year-long promise.
+      // A day plus a week of `stale-while-revalidate` still removes nearly
+      // all the revalidation, and the visitor is served from cache instantly
+      // while the refresh happens behind them.
       //
-      // The Decap worry turns out not to apply, which is worth recording so
-      // nobody re-derives it: a board member swapping artwork at /admin
-      // cannot stale a /sponsors/ URL. `public/admin/config.yml` sets
-      // `media_folder: public/uploads` / `public_folder: /uploads` with no
-      // per-collection override, so an upload lands at a NEW path under
-      // /uploads/ — a different URL, which busts its own cache and is not
-      // covered by this rule at all. The only way a /sponsors/ file changes
-      // is a commit by someone editing this repo.
+      // Why the hash is computed in the Next build and not by
+      // `npm run sponsor-assets`, which already generates a manifest from
+      // disk: a committed manifest is only as fresh as the last time someone
+      // ran the script, and `npm run build` is bare `next build`, so nothing
+      // regenerates it on Vercel. A forgotten run would pin a STALE hash for
+      // a year — worse than no hash. Hashing at build time takes the hash
+      // from the bytes actually being deployed, every time, with nothing to
+      // remember. See that file's header for why `prebuild` is not the fix.
       //
-      // That still happens: #278 and #281 both re-encoded these files in
-      // place, twice in one week. Under `immutable` every returning visitor
-      // would hold the old bytes for a year with no way to push a fix.
-      //
-      // So: one day, with a week of `stale-while-revalidate`. The visitor
-      // is served from cache instantly and the refresh happens in the
-      // background, so nobody waits on it. That removes essentially all of
-      // the revalidation — 26 round trips per repeat view becomes at most
-      // 26 per visitor per day — and the step from a day to a year would
-      // save a rounding error on a site this size while buying back the
-      // staleness trap. If these ever do get content-addressed URLs,
-      // `immutable` becomes correct and belongs here.
+      // Worth recording so nobody re-derives it: a board member swapping
+      // artwork at /admin cannot reach these URLs at all.
+      // `public/admin/config.yml` sets `media_folder: public/uploads` /
+      // `public_folder: /uploads` with no per-collection override, so an
+      // upload lands at a NEW path under /uploads/ — outside both rules.
       {
         source: "/sponsors/:path+",
+        has: [{ type: "query" as const, key: "v" }],
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/sponsors/:path+",
+        missing: [{ type: "query" as const, key: "v" }],
         headers: [
           {
             key: "Cache-Control",
