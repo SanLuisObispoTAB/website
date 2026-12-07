@@ -2,6 +2,66 @@
   "note": "Weekly athletics recaps from the 'Athletics' section of the SLOHS weekly newsletter (ParentSquare, Sundays). Text is quoted as the school wrote it; only duplicate paragraphs and doubled team-name lead-ins are removed. Not a scoreboard: no score field, and a team the newsletter skips has no entry. Edited at /admin → Athletics News. See src/app/data/athletics-news.ts.",
   "issues": [
     {
+      "date": "2026-12-06",
+      "title": "SLOHS Newsletter, 12.6.26",
+      "items": [
+        {
+          "teams": [
+            "girls-wrestling"
+          ],
+          "heading": "Girls Wrestling",
+          "body": "Girls Wrestling competed in the inaugural mini tournament series, a very exciting development for Girls Wrestling on the Central Coast. Eight teams participated and each of our girls competed at least twice (some three times). Sirena Pilolla led the way with a dominant 3–0 record, and Maya Phelan earned the first win of her career. Great job to all of these hard-working Tigers!"
+        },
+        {
+          "teams": [
+            "boys-basketball"
+          ],
+          "heading": "Boys Basketball",
+          "body": "Boys Basketball defeated the Arroyo Grande Eagles 61-53 in their Mountain League season opener Tuesday. On Thursday, the boys traveled to Santa Cruz for the 3-day Dad's Tournament, where they finished 2–1 as Consolation Champion after falling to Central Catholic 47–43 on Thursday, bouncing back with a 75–44 win over Scotts Valley on Friday, and defeating Monterey 50-45 on Saturday."
+        },
+        {
+          "teams": [
+            "girls-basketball"
+          ],
+          "heading": "Girls Basketball",
+          "body": "Girls Basketball opened the league season losing to Arroyo Grande 51-38. Over the weekend the Tigers hosted the JW Design Holiday Classic where the Tigers finished 2-1 defeating Shafter (57-47) and Notre Dame after losing to Clovis East 54-50 on Thursday."
+        },
+        {
+          "teams": [
+            "boys-wrestling"
+          ],
+          "heading": "Boys Wrestling",
+          "body": "Boys Wrestling had a huge opening week, sweeping St. Joseph on Wednesday with a 48–24 JV win and a thrilling 35–28 varsity victory sealed by a heavyweight pin from Chuck Jacobs. On Saturday, despite only filling 9 of 14 weight classes due to illness, the Tigers placed 7th out of 20 teams behind varsity medalists Blake Schafer (6th) and Charles Jacobs (4th). Sophomore Lucas Loew (2nd) and junior William Borgsmiller (1st) also earned the first varsity medals of their high school careers. Borgsmiller also earned the coveted Old Dutch Tournament Champions Sword for his first place finish. Great job Tigers!"
+        },
+        {
+          "teams": [
+            "boys-soccer"
+          ],
+          "heading": "Boys Soccer",
+          "body": "Boys Soccer lost the season opener 1-0 against Arroyo Grande. On Friday they battled San Clemente in a match that finished in a 1-1 draw. On Saturday they found the win column with a 4 - 0 victory over Madera. Great job Tigers!"
+        },
+        {
+          "teams": [
+            "girls-soccer"
+          ],
+          "heading": "Girls Soccer",
+          "body": "Girls Soccer kicked off the season 2–0 with a 1–0 shutout over Arroyo Grande on Wednesday, followed by a 3–1 home victory against Hanford High on Friday."
+        }
+      ],
+      "notices": [
+        {
+          "title": "Athletic Clearances",
+          "body": "Before participating, students must create a Home Campus profile and upload a current athletic clearance completed by a licensed medical professional (MD, PA, or NP).",
+          "links": [
+            {
+              "label": "Home Campus Instructions - Google Docs",
+              "url": "https://drive.google.com/file/d/1o8fOjgWiXrdCDJ3fhhAz9eIRRFAA7Cze/view"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-11-29",
       "title": "SLOHS Newsletter, 11.29.26",
       "items": [
@@ -39,32 +99,6 @@
           ],
           "heading": "Boys Wrestling",
           "body": "Boys Wrestling hosted its first dual meets of the season on Tuesday, welcoming six teams and providing a young Tiger squad with valuable varsity experience. Senior Blake Schafer had two strong performances, while sophomore Lucas Loew went 4–0, highlighted by overcoming a five-point deficit to pin his opponent from Central High School. The Tigers return to the mat on Wednesday, hosting St. Joseph in their league opener at 5:00 p.m."
-        }
-      ],
-      "notices": [
-        {
-          "title": "Fall Sports Awards Night",
-          "body": "Fall Sports Awards Night is Wednesday, December 2. It is a good opportunity to celebrate the growth and success of each program. Go Tigers!"
-        },
-        {
-          "title": "Parent Meeting",
-          "body": "Thank you families for attending the informational meeting on November 16. Please see the presentation for reference.",
-          "links": [
-            {
-              "label": "presentation",
-              "url": "https://docs.google.com/presentation/u/0/d/1mn9r-QQJaD7FzFxipxNajkXECZZPxdBDU8s6cUzDKAo/edit"
-            }
-          ]
-        },
-        {
-          "title": "Athletic Clearances",
-          "body": "Before participating, students must create a Home Campus profile and upload a current athletic clearance completed by a licensed medical professional (MD, PA, or NP).",
-          "links": [
-            {
-              "label": "Home Campus Instructions - Google Docs",
-              "url": "https://drive.google.com/file/d/1o8fOjgWiXrdCDJ3fhhAz9eIRRFAA7Cze/view"
-            }
-          ]
         }
       ]
     },
