@@ -27,10 +27,10 @@ import crypto from "node:crypto";
  * deployed, on every build, with nothing to remember and nothing to commit.
  * It cannot go stale by construction.
  *
- * SERVER ONLY. This reads the filesystem at render time, which on these
- * statically-prerendered pages means build time. Importing it from a `"use
- * client"` component will fail the build on `node:fs` — which is the intended
- * guard rail, not an accident. `PlatinumCarousel` is a client component for
+ * SERVER ONLY. This reads the filesystem at render time: build time for the
+ * statically prerendered pages, and also each hourly regeneration of `/`
+ * since #284. Importing it from a `"use client"` component will fail the
+ * build on `node:fs` — which is the intended guard rail, not an accident. `PlatinumCarousel` is a client component for
  * its rotation timer, so it takes already-versioned sponsors as a prop rather
  * than calling this.
  *
@@ -41,7 +41,13 @@ import crypto from "node:crypto";
  * immutable one — see the `has`/`missing` pair in `next.config.ts`.
  */
 
-const PUBLIC_DIR = path.join(process.cwd(), "public");
+// Rooted at public/sponsors, not public/, on purpose (#284). Next's file
+// tracer copies whatever directory this names into the server function of
+// every route that imports it, so `public` bundled all 57 MB of it (photos
+// included) into `/` and `/membership`. Since #284 `/` regenerates hourly,
+// so it really does read these files at request time on Vercel, and they
+// must stay in its trace. Only the sponsor folder is needed.
+const SPONSORS_DIR = path.join(process.cwd(), "public", "sponsors");
 
 // One read per file per build, not one per tile. The same logo appears on
 // /membership and (as its alpha twin) on the homepage, and `next build`
@@ -55,9 +61,10 @@ function hashOf(urlPath: string): string {
   let hash = "";
   try {
     // `urlPath` comes from committed JSON, never from a request, but resolve
-    // it and check containment anyway so this can never read outside public/.
-    const abs = path.resolve(PUBLIC_DIR, "." + urlPath);
-    if (abs.startsWith(PUBLIC_DIR + path.sep)) {
+    // it and check containment anyway so this can never read outside
+    // public/sponsors/.
+    const abs = path.resolve(SPONSORS_DIR, "." + urlPath.slice("/sponsors".length));
+    if (abs.startsWith(SPONSORS_DIR + path.sep)) {
       hash = crypto
         .createHash("sha256")
         .update(fs.readFileSync(abs))
