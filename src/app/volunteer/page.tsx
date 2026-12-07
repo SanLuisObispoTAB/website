@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getFeaturedEvent } from "../components/FeaturedEventPage";
-import { hasPassed } from "../data/event-dates";
+import { hasPassed, startOfToday } from "../data/event-dates";
 import PageHeader from "../components/PageHeader";
 import slotabEvents from "../data/slotab-events.json";
 
@@ -50,41 +50,54 @@ const HOME_GAMES = FOOTBALL_VOLUNTEER_DATES.map((d) =>
   GAME_FMT.format(new Date(`${d}T00:00:00Z`)),
 );
 
-// Meetings already held are dimmed rather than dropped — the list doubles as
-// the year's schedule, so a parent should still see the full cadence.
-const TODAY_MIDNIGHT = new Date();
-TODAY_MIDNIGHT.setHours(0, 0, 0, 0);
+// Regenerated hourly so the dated asks below drop off on time, rather than on
+// the next deploy (#284). See event-dates.ts.
+export const revalidate = 3600;
 
-// One-off dated calls to action drop off once they're past. Unlike the meeting
-// list there's no reason to keep showing them: "Grab a shift" for an event that
-// already happened is worse than silence. Evaluated at build time, so it clears
-// on the next deploy after the date — the same basis the meeting dimming uses.
-const BACK_TO_SCHOOL_DATE = new Date("2026-08-13T00:00:00");
-const SHOW_BACK_TO_SCHOOL = BACK_TO_SCHOOL_DATE >= TODAY_MIDNIGHT;
-// Same rule for the Booster Bash, keyed off the event page's own date so the
-// two can't disagree (#260).
-const SHOW_BOOSTER_BASH = !hasPassed(getFeaturedEvent("booster-bash")?.date);
-// The three football-night asks (home games, Tiger Bites, the Tiger Den
-// trailer) end with the last home game. They were still asking for help "this
-// fall" a month after it, so they now drop off at the Fall → Winter turnover
-// (#267). Next August, add the new dates above and they come back.
-const SHOW_FOOTBALL_NIGHTS = !hasPassed(FOOTBALL_VOLUNTEER_DATES.at(-1));
+// Everything that depends on today's date is worked out per render, not at
+// module load: under `revalidate` a module-level date would freeze at whenever
+// the server instance started (#284).
+function volunteerState() {
+  // Meetings already held are dimmed rather than dropped — the list doubles
+  // as the year's schedule, so a parent should still see the full cadence.
+  const today = startOfToday();
 
-const MEETINGS = (slotabEvents.events as RawEvent[])
-  .filter((e) => /meeting/i.test(e.categoryLabel))
-  .sort((a, b) => a.date.localeCompare(b.date))
-  .map((e) => {
-    const label = MEETING_FMT.format(new Date(e.date));
-    const base = /monthly slotab meeting/i.test(e.title)
-      ? label
-      : `${label} — ${e.title}`;
-    return {
-      text: e.note ? `${base} — ${e.note}` : base,
-      past: new Date(e.date) < TODAY_MIDNIGHT,
-    };
-  });
+  return {
+    // One-off dated calls to action drop off once they're past. Unlike the
+    // meeting list there's no reason to keep showing them: "Grab a shift" for
+    // an event that already happened is worse than silence.
+    SHOW_BACK_TO_SCHOOL: new Date("2026-08-13T00:00:00") >= today,
+    // Same rule for the Booster Bash, keyed off the event page's own date so
+    // the two can't disagree (#260).
+    SHOW_BOOSTER_BASH: !hasPassed(getFeaturedEvent("booster-bash")?.date),
+    // The three football-night asks (home games, Tiger Bites, the Tiger Den
+    // trailer) end with the last home game. They were still asking for help
+    // "this fall" a month after it, so they now drop off at the Fall → Winter
+    // turnover (#267). Next August, add the new dates above and they come back.
+    SHOW_FOOTBALL_NIGHTS: !hasPassed(FOOTBALL_VOLUNTEER_DATES.at(-1)),
+    MEETINGS: (slotabEvents.events as RawEvent[])
+      .filter((e) => /meeting/i.test(e.categoryLabel))
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((e) => {
+        const label = MEETING_FMT.format(new Date(e.date));
+        const base = /monthly slotab meeting/i.test(e.title)
+          ? label
+          : `${label} — ${e.title}`;
+        return {
+          text: e.note ? `${base} — ${e.note}` : base,
+          past: new Date(e.date) < today,
+        };
+      }),
+  };
+}
 
 export default function VolunteerPage() {
+  const {
+    SHOW_BACK_TO_SCHOOL,
+    SHOW_BOOSTER_BASH,
+    SHOW_FOOTBALL_NIGHTS,
+    MEETINGS,
+  } = volunteerState();
   return (
     <>
       <PageHeader kicker="Get Involved" title="Volunteer" />

@@ -50,8 +50,9 @@ export function getWrap(id: string): SeasonWrap | undefined {
  *  that "Fall in review" isn't still headlining in spring. */
 const FEATURE_DAYS = 75;
 
-/** The wrap to feature right now, if any. Evaluated at build time like the
- *  rest of the site's date logic; the weekly cron deploy keeps it current. */
+/** The wrap to feature right now, if any. Call it during render: the pages
+ *  that use it (/ and /news) regenerate hourly, which keeps it current without
+ *  a deploy (#284). */
 export function featuredWrap(now: Date = new Date()): SeasonWrap | undefined {
   const w = SEASON_WRAPS[0];
   if (!w) return undefined;

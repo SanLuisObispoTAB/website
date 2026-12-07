@@ -24,7 +24,7 @@
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { join, extname, basename } from "node:path";
+import { join, basename } from "node:path";
 
 const PHOTOS = "public/photos";
 const SEARCH_DIRS = ["src", "public/admin"];

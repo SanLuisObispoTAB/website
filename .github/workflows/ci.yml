@@ -1,0 +1,63 @@
+# Checks every change before (pull requests) or as (pushes to main) it ships.
+# Added by #284, Phase 1 of the 2026-12-07 architecture review (#283).
+#
+# Why this exists: Vercel's build is the only gate main had, and `next build`
+# in Next 16 does not lint. Type errors and lint errors reached main unseen
+# (four lint errors were sitting there at the review), and nothing at all
+# checked the JSON content that the board edits in Decap, the events scraper
+# rewrites daily, and the Tiger News import rewrites weekly.
+#
+# What runs:
+#   - tsc --noEmit       type errors anywhere, including files no page imports
+#   - npm run lint       ESLint with Next's config (React compiler rules on)
+#   - npm run check-data JSON parses, image paths exist, team pages are wired,
+#                        no donor listed twice. See scripts/check-data.mjs.
+#
+# It deliberately does NOT run `next build`: Vercel already builds every push
+# and every PR preview, and a second build here would double the minutes for
+# no new information.
+#
+# Decap's editorial workflow opens a pull request per board edit, so a board
+# edit that names a missing photo fails here before anyone merges it. The
+# daily events cron pushes with GITHUB_TOKEN, and GitHub does not start other
+# workflows from those pushes, so the cron does not trigger this.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      # Matches the Vercel project's Node version (24.x as of 2026-12-07;
+      # check with the Vercel dashboard → Settings → Build and Deployment).
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Data check
+        run: npm run check-data

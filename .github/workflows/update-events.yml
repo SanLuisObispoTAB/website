@@ -5,6 +5,13 @@ name: SLOTAB — refresh weekly events
 # only when the data changed, which triggers a Vercel redeploy; a day with
 # no change costs one ~20s run and no commit.
 #
+# That last line was not true until #284. The scraper rewrote `fetchedAt` on
+# every run, so the file always differed and every day was a commit and a
+# deploy (10 of 27 in the 30 days to 2026-12-07 were timestamp-only). The
+# scraper now leaves the file alone when nothing else changed. Dates on the
+# site no longer depend on these deploys: the date-dependent pages regenerate
+# hourly on their own (`revalidate`).
+#
 # Daily since #266. It used to run Monday and Wednesday only, and GitHub
 # often starts scheduled jobs hours late (Monday's 06:00 run landed between
 # 11:00 and 14:30 Pacific through October-November). The ticker had already

@@ -168,6 +168,39 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // BROWSER CACHING FOR PHOTOS, MERCH AND LOGOS (#284)
+      //
+      // Vercel serves files in public/ with `max-age=0, must-revalidate`, and
+      // measured on the live site, the optimizer's `/_next/image` responses
+      // carried the same header. So no browser kept an image between visits.
+      // Every new visit re-requested every image, and each optimizer request
+      // counts against the Hobby "Image Optimization — Cache Reads" meter
+      // (300k/month, at 75% in #281).
+      //
+      // A day fresh, then a week of stale-while-revalidate: a repeat visitor
+      // gets images from their own cache and refreshes them in the background.
+      // Deliberately NOT `immutable` with a long max-age. These filenames are
+      // not content-hashed and photos do get replaced under the same name, so
+      // a replaced photo can show its old version for at most a day.
+      //
+      // /sponsors/ is not in this list: #282 gave it its own two rules above,
+      // a year for content-hashed `?v=` URLs and this same day for the rest.
+      //
+      // `:path+`, not `:path*`, for the reason #282 gives: `:path*` also
+      // matches the bare directory, and `/merch` is a PAGE. `/merch/:path*`
+      // would have put a day-long browser cache on the merch page's HTML.
+      //
+      // Whether the optimizer passes this lifetime through to `/_next/image` is
+      // what the #284 preview checked. See the status doc's image-meter row.
+      ...["photos", "merch", "logos"].map((dir) => ({
+        source: `/${dir}/:path+`,
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      })),
     ];
   },
   async redirects() {

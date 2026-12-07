@@ -37,15 +37,15 @@ const STORE_URL = "https://slotab-apparel.square.site/slotab-merch";
 type Shirt = { name: string; src: string; url?: string };
 
 const SHIRTS: Shirt[] = [
-  { name: "Baseball", src: "/merch/SLOHS_Baseball_2-1.png", url: "" },
-  { name: "Beach Volleyball", src: "/merch/SLOHS_BeachVolleyball_2-1.png", url: "" },
-  { name: "Golf", src: "/merch/SLOHS_Golf_2.png", url: "" },
-  { name: "Softball", src: "/merch/SLOHS_Softball_2-1.png", url: "" },
-  { name: "Stunt", src: "/merch/SLOHS_Stunt_2-1.png", url: "" },
-  { name: "Swim & Dive", src: "/merch/SLOHS_SwimDive_3-1.png", url: "" },
-  { name: "Tennis", src: "/merch/SLOHS_Tennis_2-1.png", url: "" },
-  { name: "Track & Field", src: "/merch/SLOHS_TrackField_2.png", url: "" },
-  { name: "Volleyball", src: "/merch/SLOHS_Volleyball_2.png", url: "" },
+  { name: "Baseball", src: "/merch/SLOHS_Baseball_2-1.webp", url: "" },
+  { name: "Beach Volleyball", src: "/merch/SLOHS_BeachVolleyball_2-1.webp", url: "" },
+  { name: "Golf", src: "/merch/SLOHS_Golf_2.webp", url: "" },
+  { name: "Softball", src: "/merch/SLOHS_Softball_2-1.webp", url: "" },
+  { name: "Stunt", src: "/merch/SLOHS_Stunt_2-1.webp", url: "" },
+  { name: "Swim & Dive", src: "/merch/SLOHS_SwimDive_3-1.webp", url: "" },
+  { name: "Tennis", src: "/merch/SLOHS_Tennis_2-1.webp", url: "" },
+  { name: "Track & Field", src: "/merch/SLOHS_TrackField_2.webp", url: "" },
+  { name: "Volleyball", src: "/merch/SLOHS_Volleyball_2.webp", url: "" },
 ];
 
 export default function MerchPage() {
@@ -103,7 +103,10 @@ export default function MerchPage() {
             {SHIRTS.map((s) => {
                 const art = (
                   <>
+                    {/* 800px WebP made once at write time, served as-is
+                        rather than through the optimizer (#284). */}
                     <Image
+                      unoptimized
                       src={s.src}
                       alt={`SLOHS ${s.name} shirt design`}
                       width={500}

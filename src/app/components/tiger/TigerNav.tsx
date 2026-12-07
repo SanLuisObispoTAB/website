@@ -114,8 +114,13 @@ export default function TigerNav() {
     <header className="tiger-nav">
       <div className="tiger-nav-inner">
         <Link href="/" className="tiger-nav-brand" aria-label="SLOTAB home">
+          {/* Off the image optimizer (#284). This logo is on every page, so
+              through /_next/image it cost one optimizer cache read per page
+              view, site-wide. A 112px WebP (2x the 56px footer size) is
+              ~6 KB served as-is. */}
           <Image
-            src="/logos/slotab-roundel.png"
+            unoptimized
+            src="/logos/slotab-roundel.webp"
             alt=""
             width={42}
             height={42}

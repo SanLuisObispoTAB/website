@@ -14,7 +14,8 @@
     "photo-usage": "node scripts/photo-usage.mjs",
     "news-import": "node scripts/import-athletics-news.mjs",
     "news-check-live": "node scripts/news-check-live.mjs",
-    "sponsor-assets": "node scripts/sponsor-assets.mjs"
+    "sponsor-assets": "node scripts/sponsor-assets.mjs",
+    "check-data": "node scripts/check-data.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
