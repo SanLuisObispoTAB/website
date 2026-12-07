@@ -39,6 +39,8 @@ export default function PlatinumCarousel() {
       alt={current.name}
       width={520}
       height={280}
+      // Static file, not optimizer output — see TigerSponsorWall (#281).
+      unoptimized
       style={{ objectFit: "contain", width: "100%", height: "100%" }}
     />
   ) : (

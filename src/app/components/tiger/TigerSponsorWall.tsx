@@ -1,5 +1,10 @@
 import Image from "next/image";
-import { SPONSOR_TIERS, tierSlug, type Sponsor } from "../../data/sponsors";
+import {
+  SPONSOR_TIERS,
+  alphaFor,
+  tierSlug,
+  type Sponsor,
+} from "../../data/sponsors";
 
 type Props = {
   /** "compact" hides the lowest (Varsity) tier on the homepage.
@@ -7,29 +12,32 @@ type Props = {
   mode?: "compact" | "full";
 };
 
-// Map original logo path to its alpha-channel PNG counterpart in
-// public/sponsors/alpha/<tier>/<name>.png. Generated via ImageMagick
-// `-fuzz 18% -transparent white -trim`.
-function alphaPath(originalLogo: string): string {
-  return originalLogo
-    .replace(/^\/sponsors\//, "/sponsors/alpha/")
-    .replace(/\.(jpe?g|png|webp)$/i, ".png");
-}
-
 function Tile({ s }: { s: Sponsor }) {
   // Tile and logo sizing is shared with the /membership wall — see
   // SPONSOR WALL SIZING in slotab.css.
   //
   // A sponsor with no artwork yet gets their name set as a wordmark. They
   // have paid; being absent from the wall is the one outcome that is
-  // actually wrong. This is also why alphaPath() is only called inside the
-  // branch — it would happily build "/sponsors/alpha/undefined" otherwise.
+  // actually wrong. This is also why alphaFor() is only called inside the
+  // branch — an absent logo has no twin to look up.
   const inner = s.logo ? (
     <Image
-      src={alphaPath(s.logo)}
+      // The alpha twin, looked up rather than guessed — the set is mixed
+      // WebP/PNG since #281, and a guessed extension is a silent 404. Falls
+      // back to the opaque original, which on a white tile is only boxier.
+      src={alphaFor(s.logo) ?? s.logo}
       alt={s.name}
       width={300}
       height={144}
+      // Served as-is, NOT through Vercel's image optimizer (#281). This wall
+      // renders 26 logos on one homepage view (31 sponsors have artwork;
+      // "compact" hides Varsity's 5), about half of the page's optimized
+      // image requests, against Hobby's 300k/month cache-read allowance. That
+      // meter counts REQUESTS and ignores file size, so the only thing that
+      // moves it is not making them. The files are pre-encoded to ~2x their
+      // largest on-page size (#278) and stored as WebP where that is smaller,
+      // so there is nothing left for the optimizer to do anyway.
+      unoptimized
       // Same sizing as SponsorWall's tiles, so a logo renders at the same
       // size on both walls; the per-tier cap is --sp-logo-max-h (slotab.css).
       style={{

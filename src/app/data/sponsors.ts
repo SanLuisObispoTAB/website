@@ -1,4 +1,5 @@
 import sponsorsJson from "./sponsors.json";
+import alphaMap from "./sponsor-alpha.json";
 
 export type Sponsor = {
   name: string;
@@ -25,6 +26,28 @@ export type SponsorTier = {
   tier: "Champion" | "Gold" | "Silver" | "Tiger Pride" | "Varsity";
   sponsors: Sponsor[];
 };
+
+/** The homepage wall's transparent copy of a logo — whites removed with
+ *  `magick -fuzz 18% -transparent white -trim` so the logo sits on the dark
+ *  section without a white box.
+ *
+ *  This is a LOOKUP, not a string rewrite, and that is the point (#281). It
+ *  used to be `logo.replace(/^\/sponsors\//, "/sponsors/alpha/").replace(
+ *  /\.(jpe?g|png|webp)$/i, ".png")` — which assumed every twin was a PNG.
+ *  Since the walls left the image optimizer, each file is stored in whichever
+ *  of WebP / its original format is smaller, so the set is mixed on purpose
+ *  (`silver/Quaglino-Roofing.png` is smaller as a PNG), and a twin can win on
+ *  a different format from its original because `-trim` changes the image.
+ *  Guessing the extension there yields a 404 — a blank tile at runtime, with
+ *  no build error. The map is generated from disk by `npm run sponsor-assets`.
+ *
+ *  Returns undefined when a logo has no twin on record. Callers should fall
+ *  back to the opaque original rather than render a broken image; both wall
+ *  tiles are white (`.tiger-sponsor-tile`, `.slotab-sponsor-logo`), so an
+ *  untrimmed logo looks slightly boxier but is never missing. */
+export function alphaFor(logo: string): string | undefined {
+  return (alphaMap as Record<string, string>)[logo];
+}
 
 /** Tier label → CSS-safe class fragment. `"Tiger Pride".toLowerCase()` yields
  *  a string with a space, which silently splits into two class names. */

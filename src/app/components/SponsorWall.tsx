@@ -30,6 +30,8 @@ function LogoTile({
       alt={s.name}
       width={width}
       height={height}
+      // Static file, not optimizer output — see TigerSponsorWall (#281).
+      unoptimized
       style={{
         objectFit: "contain",
         width: "100%",
