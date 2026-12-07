@@ -206,6 +206,17 @@ So:
   `style={{ textAlign: "center" }}`. CSS can't see phrase boundaries, so
   when specific words must never split (a date, a name, an address),
   join them with `&nbsp;` — `.slotab-mail-address` does this (#89).
+- **A build that stops with `SecurityFatalError` means Next.js has a
+  new advisory** (decisions #257, #278). Next's built-in check
+  (`experimental.agentUpgrade`, on by default) stops `next build` and
+  `next dev` **only when an AI agent runs them**, so Vercel keeps
+  deploying while Claude and the Monday Tiger News task are blocked. Fix:
+  `npm audit` names the affected range; bump `next` and
+  `eslint-config-next` together, exact-pinned, to the newest patch on the
+  current minor (`npm install --save-exact next@16.x.y
+  eslint-config-next@16.x.y`), then build. Don't run the `next upgrade
+  --agent=…` command the error suggests: it jumps to the latest release.
+  Don't turn the check off either.
 - **Fonts are self-hosted** (decision #272) in `src/app/fonts/` and loaded
   with `next/font/local` in `src/app/layout.tsx`. Don't switch back to
   `next/font/google`: its build-time fetch failed a production deploy
