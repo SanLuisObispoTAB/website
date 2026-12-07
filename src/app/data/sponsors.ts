@@ -31,7 +31,7 @@ export type SponsorTier = {
  *  `magick -fuzz 18% -transparent white -trim` so the logo sits on the dark
  *  section without a white box.
  *
- *  This is a LOOKUP, not a string rewrite, and that is the point (#279). It
+ *  This is a LOOKUP, not a string rewrite, and that is the point (#281). It
  *  used to be `logo.replace(/^\/sponsors\//, "/sponsors/alpha/").replace(
  *  /\.(jpe?g|png|webp)$/i, ".png")` — which assumed every twin was a PNG.
  *  Since the walls left the image optimizer, each file is stored in whichever

@@ -23,18 +23,20 @@ function Tile({ s }: { s: Sponsor }) {
   const inner = s.logo ? (
     <Image
       // The alpha twin, looked up rather than guessed — the set is mixed
-      // WebP/PNG since #279, and a guessed extension is a silent 404. Falls
+      // WebP/PNG since #281, and a guessed extension is a silent 404. Falls
       // back to the opaque original, which on a white tile is only boxier.
       src={alphaFor(s.logo) ?? s.logo}
       alt={s.name}
       width={300}
       height={144}
-      // Served as-is, NOT through Vercel's image optimizer (#279). ~74 logos
-      // render per homepage view, which alone was burning Hobby's 300k/month
-      // Image Optimization cache-read allowance; that meter counts requests,
-      // so the only fix is to stop making them. The files are pre-encoded to
-      // ~2x their largest on-page size (#278) and stored as WebP where that
-      // is smaller, so there is nothing left for the optimizer to do.
+      // Served as-is, NOT through Vercel's image optimizer (#281). This wall
+      // renders 26 logos on one homepage view (31 sponsors have artwork;
+      // "compact" hides Varsity's 5), about half of the page's optimized
+      // image requests, against Hobby's 300k/month cache-read allowance. That
+      // meter counts REQUESTS and ignores file size, so the only thing that
+      // moves it is not making them. The files are pre-encoded to ~2x their
+      // largest on-page size (#278) and stored as WebP where that is smaller,
+      // so there is nothing left for the optimizer to do anyway.
       unoptimized
       // Same sizing as SponsorWall's tiles, so a logo renders at the same
       // size on both walls; the per-tier cap is --sp-logo-max-h (slotab.css).

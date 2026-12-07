@@ -3,7 +3,7 @@
  * Keeps sponsors.json's `logo` paths and the homepage's alpha-twin lookup
  * honest against what is actually on disk.
  *
- * WHY THIS EXISTS (#279)
+ * WHY THIS EXISTS (#281)
  * The sponsor walls were taken out of Vercel's image optimizer and now serve
  * static files, so the files are encoded ahead of time rather than on demand.
  * Each image is stored in whichever of WebP / its original format is smaller,
