@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SPONSOR_TIERS, type Sponsor } from "../data/sponsors";
+import { versioned } from "../data/sponsor-version";
 
 // Ladder order, top down: Champion $10,000 · Gold $5,000 · Silver $2,500 ·
 // Tiger Pride $1,000 · Varsity $500. Sizes step down with the tier.
@@ -26,7 +27,8 @@ function LogoTile({
   // outcome that is actually wrong.
   const inner = s.logo ? (
     <Image
-      src={s.logo}
+      // Content-addressed, so the immutable header is honest (#282).
+      src={versioned(s.logo)}
       alt={s.name}
       width={width}
       height={height}

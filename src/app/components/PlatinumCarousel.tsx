@@ -2,19 +2,25 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { SPONSOR_TIERS, type Sponsor } from "../data/sponsors";
+import { type Sponsor } from "../data/sponsors";
 
 const ROTATE_MS = 4500;
 
 // Shows the top sponsor tier (Champion). The .slotab-platinum-* CSS class
 // names are kept as-is — they're styling hooks, not tier labels.
-function getChampionSponsors(): Sponsor[] {
-  const champion = SPONSOR_TIERS.find((t) => t.tier === "Champion");
-  return champion?.sponsors ?? [];
-}
+//
+// The tier used to be looked up here from SPONSOR_TIERS. It is passed in
+// instead since #282, because this is a `"use client"` component — the
+// rotation timer needs it — and the `?v=<content hash>` that makes the
+// immutable cache header honest can only be computed on the server, where
+// the files are. `page.tsx` does that lookup and hands the result down
+// already versioned.
+type Props = {
+  /** Champion-tier sponsors, logos already content-addressed. */
+  sponsors: Sponsor[];
+};
 
-export default function PlatinumCarousel() {
-  const sponsors = getChampionSponsors();
+export default function PlatinumCarousel({ sponsors }: Props) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 

@@ -5,6 +5,7 @@ import {
   tierSlug,
   type Sponsor,
 } from "../../data/sponsors";
+import { versioned } from "../../data/sponsor-version";
 
 type Props = {
   /** "compact" hides the lowest (Varsity) tier on the homepage.
@@ -25,7 +26,9 @@ function Tile({ s }: { s: Sponsor }) {
       // The alpha twin, looked up rather than guessed — the set is mixed
       // WebP/PNG since #281, and a guessed extension is a silent 404. Falls
       // back to the opaque original, which on a white tile is only boxier.
-      src={alphaFor(s.logo) ?? s.logo}
+      // `?v=<content hash>`, so the year-long immutable header on
+      // /sponsors/ is honest — change the bytes, get a new URL (#282).
+      src={versioned(alphaFor(s.logo) ?? s.logo)}
       alt={s.name}
       width={300}
       height={144}

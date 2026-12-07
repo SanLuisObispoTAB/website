@@ -4,6 +4,8 @@ import ClassicHero from "./components/tiger/ClassicHero";
 import NewsTeaser from "./components/tiger/NewsTeaser";
 import WrapFeature from "./components/WrapFeature";
 import PlatinumCarousel from "./components/PlatinumCarousel";
+import { SPONSOR_TIERS } from "./data/sponsors";
+import { versionedLogo } from "./data/sponsor-version";
 import TeamsCarousel from "./components/tiger/TeamsCarousel";
 import TigerSponsorWall from "./components/tiger/TigerSponsorWall";
 import { isDonateDriveActive } from "./data/campaign";
@@ -295,7 +297,14 @@ export default function ClassicHomePage() {
         </div>
       </section>
 
-      <PlatinumCarousel />
+      {/* Champion tier resolved here rather than inside the carousel: the
+          carousel is a client component (rotation timer), and the logo's
+          `?v=<content hash>` has to be computed server-side (#282). */}
+      <PlatinumCarousel
+        sponsors={(
+          SPONSOR_TIERS.find((t) => t.tier === "Champion")?.sponsors ?? []
+        ).map(versionedLogo)}
+      />
 
       {/* Teams carousel — current-trimester teams. "View all" → /teams */}
       <TeamsCarousel />
