@@ -34,3 +34,12 @@ next-env.d.ts
 
 # Docs — readable on GitHub; no need to ship to the runtime
 /docs
+
+# Full-res photo archive — the committed originals behind the 1200px copies
+# in /public/photos/. Decision #253 moved these out of public/ precisely so
+# they'd stop riding along to the CDN, but nothing ever stopped them riding
+# along in the upload: 56.8 MB of tracked JPEGs in every deployment, and
+# Hobby retains ~50 of them inside the 30-day window. Only
+# scripts/photo-intake.mjs reads this directory, and that runs locally
+# (`npm run photo-intake`), never in `next build`.
+/archive
