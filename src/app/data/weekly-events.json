@@ -6,7 +6,7 @@
       "gid": "1478008546"
     }
   ],
-  "fetchedAt": "2026-12-06T21:34:03.425Z",
+  "fetchedAt": "2026-12-08T03:15:37.912Z",
   "events": [
     {
       "id": "weekly-2026-12-07-soccer-frosh-santa-maria",
@@ -95,15 +95,15 @@
       "sourceTab": "Weekly Athletics Schedule Dec 7 - Dec 12"
     },
     {
-      "id": "weekly-2026-12-10-basketball--morro-bay-slo-trmnt-v-",
+      "id": "weekly-2026-12-10-basketball--morro-bay-slo-tournament",
       "category": "basketball",
       "categoryLabel": "Boys Basketball",
       "isSport": true,
       "date": "2026-12-10T12:00:00",
-      "title": "Boys Basketball vs Morro Bay / SLO Trmnt (V)",
+      "title": "Boys Basketball — Morro Bay / SLO Tournament (V)",
       "detail": "MBHS and SLOHS",
       "isHome": true,
-      "opponent": "Morro Bay / SLO Trmnt (V)",
+      "opponent": "Morro Bay / SLO Tournament (V)",
       "sourceTab": "Weekly Athletics Schedule Dec 7 - Dec 12"
     },
     {
@@ -154,6 +154,19 @@
       "detail": "Lompoc",
       "isHome": false,
       "opponent": "Lompoc JV Tournament",
+      "sourceTab": "Weekly Athletics Schedule Dec 7 - Dec 12"
+    },
+    {
+      "id": "weekly-2026-12-12-wrestling-jv-cabrillo-jv-duals",
+      "category": "wrestling",
+      "categoryLabel": "Boys Wrestling",
+      "isSport": true,
+      "date": "2026-12-12T08:00:00",
+      "title": "Boys Wrestling @ Cabrillo JV Duals",
+      "detail": "Cabrillo · JV",
+      "isHome": false,
+      "opponent": "Cabrillo JV Duals",
+      "level": "JV",
       "sourceTab": "Weekly Athletics Schedule Dec 7 - Dec 12"
     },
     {
