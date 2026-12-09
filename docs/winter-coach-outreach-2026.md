@@ -51,7 +51,7 @@ questions the audit can't see. As of 2026-12-08, six coaches have not replied (G
 - [x] Roster (Varsity and JV, name + grade), captains
 - [x] Wishlist: tournament travel, $3,000–5,000 a season
 - [x] Holly Maulhardt confirmed as liaison
-- [ ] More game photos: Monroe says nobody shoots their games, so he'll see what he can do. Worth asking the parent group for a volunteer.
+- [ ] Game photos: the page now has none in its gallery (the one it had was a boys player, moved to Boys Basketball in #286), so In Action is hidden. Monroe says nobody shoots their games, so he'll see what he can do. Worth asking the parent group for a volunteer.
 - [x] 2026-27 Varsity and JV portraits (posted 18 Nov shoot)
 - [ ] His bio says "2nd season" of flag football; the Flag Football page bio says "first season" and "24th season as a head coach at SLOHS". Ask which is current before fall.
 - [ ] "Ella Mcmanama" (JV) posted as written; confirm the spelling (McManama?)

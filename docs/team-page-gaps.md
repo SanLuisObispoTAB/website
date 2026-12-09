@@ -21,7 +21,7 @@
 | `cross-country` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ |
 | `dance` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ |
 | `flag-football` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ |
-| `girls-basketball` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `girls-basketball` | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `girls-golf` | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | `girls-soccer` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | `girls-swim-dive` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ |
@@ -38,19 +38,19 @@
 - **captains** — missing on 15 of 21 teams
 - **wishlist** — missing on 15 of 21 teams
 - **coach bio** — missing on 13 of 21 teams
+- **action gallery** — missing on 7 of 21 teams
 - **liaison** — missing on 7 of 21 teams
-- **action gallery** — missing on 6 of 21 teams
 - **action hero** — missing on 4 of 21 teams
 - **squad portrait** — missing on 1 of 21 teams
 - **coach email** — missing on 1 of 21 teams
 - **head coach** — missing on 0 of 21 teams ✅
 
-Fully complete: `cheer`, `girls-basketball`
+Fully complete: `cheer`
 
 ### Per team
 
 - `baseball` — needs **action hero**, **action gallery**, **coach bio**, **roster**, **captains**, **wishlist** _(1 head coach, 0 assistants, 0 action shots, 1 portrait, 0 on roster)_
-- `boys-basketball` — needs **coach bio**, **coach email** _(2 head coaches, 0 assistants, 6 action shots, 1 portrait, 16 on roster)_
+- `boys-basketball` — needs **coach bio**, **coach email** _(2 head coaches, 0 assistants, 7 action shots, 1 portrait, 16 on roster)_
 - `boys-soccer` — needs **coach bio**, **liaison**, **roster**, **captains**, **wishlist** _(1 head coach, 0 assistants, 2 action shots, 1 portrait, 0 on roster)_
 - `boys-swim-dive` — needs **action hero**, **squad portrait**, **coach bio**, **liaison**, **roster**, **captains**, **wishlist** _(1 head coach, 0 assistants, 1 action shot, 0 portraits, 0 on roster)_
 - `boys-water-polo` — needs **roster** _(1 head coach, 0 assistants, 1 action shot, 1 portrait, 0 on roster)_
@@ -60,7 +60,7 @@ Fully complete: `cheer`, `girls-basketball`
 - `cross-country` — needs **roster**, **wishlist** _(2 head coaches, 4 assistants, 18 action shots, 3 portraits, 0 on roster)_
 - `dance` — needs **roster**, **wishlist** _(1 head coach, 0 assistants, 2 action shots, 2 portraits, 0 on roster)_
 - `flag-football` — needs **liaison**, **captains** _(1 head coach, 5 assistants, 4 action shots, 1 portrait, 39 on roster)_
-- `girls-basketball` — complete ✅ _(1 head coach, 6 assistants, 1 action shot, 2 portraits, 28 on roster)_
+- `girls-basketball` — needs **action gallery** _(1 head coach, 6 assistants, 0 action shots, 2 portraits, 28 on roster)_
 - `girls-golf` — needs **action gallery**, **coach bio**, **roster**, **captains**, **wishlist** _(1 head coach, 0 assistants, 0 action shots, 1 portrait, 0 on roster)_
 - `girls-soccer` — needs **coach bio**, **roster**, **captains**, **wishlist** _(1 head coach, 0 assistants, 3 action shots, 1 portrait, 0 on roster)_
 - `girls-swim-dive` — needs **coach bio**, **roster**, **captains**, **wishlist** _(1 head coach, 0 assistants, 1 action shot, 1 portrait, 0 on roster)_
