@@ -18,7 +18,7 @@ in Sent). Check for new replies with the Gmail search
 | Coach | Team | Replied | Applied |
 |---|---|---|---|
 | Dave Gomes | boys-basketball | ✅ 2026-11-30 (cc Addason Wright) | ✅ 2026-12-03 (#275): bio, roster (16), captains, wishlist, liaison, coaching change |
-| Daniel Monroe | girls-basketball | — | — |
+| Daniel Monroe | girls-basketball | ✅ 2026-12-08 | ✅ 2026-12-08 (#285): bio, Varsity (15) + JV (13) rosters, captains, staff, wishlist, liaison confirmed, Varsity + JV portraits |
 | Omar Rodriguez | boys-soccer | — | — |
 | Tyler Warmerdam | girls-soccer | — | — |
 | Brandon Drucker | boys-wrestling | — | — |
@@ -34,11 +34,10 @@ Wishlist costs kept in his units ("$125 each", "$500 per tournament").
 **Not published:** Wright's email. Gomes cc'd him at a personal Gmail address
 "in case you need anything from him", which isn't a request to list it.
 
-## Punchlist — still missing (as of 2026-12-03)
+## Punchlist — still missing (as of 2026-12-08)
 
 Regenerate the per-field view with `npm run team-audit`; this list adds the
-questions the audit can't see. Seven coaches have not replied yet (emails are
-three days old as of this writing).
+questions the audit can't see. As of 2026-12-08, six coaches have not replied (Gomes and Monroe have).
 
 **Boys Basketball** (Gomes replied; follow up with Addason Wright)
 - [ ] Addason Wright: a short bio, and whether he wants an email listed (and which)
@@ -47,13 +46,15 @@ three days old as of this writing).
 - [ ] 2026-27 team portrait (page shows the 2025 one)
 - [ ] Should Gomes appear as Director of Basketball on the **Girls** Basketball page too?
 
-**Girls Basketball** (Monroe, no reply)
-- [ ] Coach bio
-- [ ] Roster (name + grade), captains
-- [ ] Wishlist with rough costs
-- [ ] Confirm Holly Maulhardt is still the liaison
-- [ ] Two or three more game photos
-- [ ] 2026-27 team portrait
+**Girls Basketball** (Monroe replied 2026-12-08; audit shows it complete)
+- [x] Coach bio
+- [x] Roster (Varsity and JV, name + grade), captains
+- [x] Wishlist: tournament travel, $3,000–5,000 a season
+- [x] Holly Maulhardt confirmed as liaison
+- [ ] More game photos: Monroe says nobody shoots their games, so he'll see what he can do. Worth asking the parent group for a volunteer.
+- [x] 2026-27 Varsity and JV portraits (posted 18 Nov shoot)
+- [ ] His bio says "2nd season" of flag football; the Flag Football page bio says "first season" and "24th season as a head coach at SLOHS". Ask which is current before fall.
+- [ ] "Ella Mcmanama" (JV) posted as written; confirm the spelling (McManama?)
 
 **Boys Soccer** (Rodriguez, no reply)
 - [ ] Coach bio

@@ -6,18 +6,207 @@
   "season": "Winter",
   "tagline": "Tiger hoops — tough on D, sharp on offense.",
   "heroPhoto": "/photos/gbball-hartford.jpg",
-  "teamPhoto": "/photos/gbball-team-2025.jpg",
+  "teamPhotos": [
+    {
+      "photo": "/photos/gbball-team-2026.jpg",
+      "label": "Varsity — 2026-27"
+    },
+    {
+      "photo": "/photos/gbball-jv-team-2026.jpg",
+      "label": "JV — 2026-27"
+    }
+  ],
   "gallery": [
     "/photos/gbball-riley.jpg"
   ],
   "headCoach": {
     "name": "Daniel Monroe",
-    "email": "dmonroe@slcusd.org"
+    "email": "dmonroe@slcusd.org",
+    "bio": "Coach Monroe is in his 16th season as the varsity head coach of the girls basketball program. He teaches Health and AVID at SLOHS, is the BSU club advisor and a member of the school's management team. Coach Monroe is also in his 2nd season as head varsity flag football coach."
   },
   "liaisons": [
     {
       "name": "Holly Maulhardt",
       "email": "hmaulhardt@gmail.com"
+    }
+  ],
+  "assistantCoaches": [
+    {
+      "name": "Abby Miller",
+      "role": "Varsity Assistant Coach"
+    },
+    {
+      "name": "Lily Barrett",
+      "role": "JV Head Coach"
+    },
+    {
+      "name": "Bailey Blaney",
+      "role": "JV Assistant Coach"
+    },
+    {
+      "name": "Maile Abac",
+      "role": "JV Assistant Coach"
+    },
+    {
+      "name": "Jackie Gomez",
+      "role": "JV Assistant Coach"
+    },
+    {
+      "name": "Jack Geer",
+      "role": "JV Assistant Coach"
+    }
+  ],
+  "captains": [
+    "Simone Maulhardt",
+    "Natalie Peters",
+    "Maddie Purdy"
+  ],
+  "roster": [
+    {
+      "name": "Natalie Peters",
+      "year": "12",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Peyton McNeer",
+      "year": "10",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Edie Mo Wenck",
+      "year": "10",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Simone Maulhardt",
+      "year": "12",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Maddie Purdy",
+      "year": "12",
+      "squad": "Varsity"
+    },
+    {
+      "name": "London Sutton",
+      "year": "12",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Meredith Drake",
+      "year": "12",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Grace Henard",
+      "year": "10",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Saqqara Guilford",
+      "year": "11",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Julia Ross",
+      "year": "10",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Maddie Wilimek",
+      "year": "11",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Presley Senteio",
+      "year": "10",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Danica Sutton",
+      "year": "10",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Stella Bass",
+      "year": "11",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Ariel Bream-Freeman",
+      "year": "12",
+      "squad": "Varsity"
+    },
+    {
+      "name": "Avery Yoshida",
+      "year": "9",
+      "squad": "JV"
+    },
+    {
+      "name": "Josie Winter",
+      "year": "9",
+      "squad": "JV"
+    },
+    {
+      "name": "Raina Vigil",
+      "year": "9",
+      "squad": "JV"
+    },
+    {
+      "name": "Kyani Mowery",
+      "year": "11",
+      "squad": "JV"
+    },
+    {
+      "name": "Ella Mcmanama",
+      "year": "10",
+      "squad": "JV"
+    },
+    {
+      "name": "Mary Steckling",
+      "year": "9",
+      "squad": "JV"
+    },
+    {
+      "name": "Ashton Jones",
+      "year": "10",
+      "squad": "JV"
+    },
+    {
+      "name": "Phoebe Miller",
+      "year": "9",
+      "squad": "JV"
+    },
+    {
+      "name": "Violet Hay",
+      "year": "9",
+      "squad": "JV"
+    },
+    {
+      "name": "Happi Li",
+      "year": "11",
+      "squad": "JV"
+    },
+    {
+      "name": "Brandy Perry",
+      "year": "9",
+      "squad": "JV"
+    },
+    {
+      "name": "Claire Tucker",
+      "year": "10",
+      "squad": "JV"
+    },
+    {
+      "name": "Mackenzie Foster",
+      "year": "9",
+      "squad": "JV"
+    }
+  ],
+  "wishlist": [
+    {
+      "item": "Travel to out-of-town tournaments (season goal)",
+      "cost": "$3,000–5,000"
     }
   ]
 }
