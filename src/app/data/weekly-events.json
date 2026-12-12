@@ -6,11 +6,23 @@
       "gid": "1478008546"
     },
     {
-      "name": "Weekly Athletics Scheule December 14 -  22",
+      "name": "Weekly Athletics Scheule December 14 -  19",
       "gid": "2117610070"
+    },
+    {
+      "name": "Weekly Athletics Scheule December 21 -  26",
+      "gid": "229703133"
+    },
+    {
+      "name": "Weekly Athletics Scheule December 28 - Jan 2 ",
+      "gid": "1040316905"
+    },
+    {
+      "name": "Weekly Athletics Scheule Jan 4 - Jan 9 ",
+      "gid": "2052933233"
     }
   ],
-  "fetchedAt": "2026-12-11T06:52:54.768Z",
+  "fetchedAt": "2026-12-12T06:50:27.497Z",
   "events": [
     {
       "id": "weekly-2026-12-07-soccer-frosh-santa-maria",
@@ -153,7 +165,7 @@
       "category": "soccer",
       "categoryLabel": "Boys Soccer",
       "isSport": true,
-      "date": "2026-12-11T17:00:00",
+      "date": "2026-12-11T19:00:00",
       "title": "Boys Soccer — Lompoc JV Tournament",
       "detail": "Lompoc",
       "isHome": false,
@@ -203,12 +215,12 @@
       "categoryLabel": "Boys Soccer",
       "isSport": true,
       "date": "2026-12-14T16:15:00",
-      "title": "Boys Soccer Frosh @ Righetti",
+      "title": "Boys Soccer @ Righetti",
       "detail": "Righetti · Frosh",
       "isHome": false,
       "opponent": "Righetti",
       "level": "Frosh",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-14-soccer-jv-righetti",
@@ -221,7 +233,7 @@
       "isHome": true,
       "opponent": "Righetti",
       "level": "JV",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-15-basketball--righetti",
@@ -233,7 +245,7 @@
       "detail": "Righetti",
       "isHome": false,
       "opponent": "Righetti",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-15-soccer--righetti",
@@ -245,7 +257,7 @@
       "detail": "Righetti",
       "isHome": false,
       "opponent": "Righetti",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-15-basketball--righetti",
@@ -257,7 +269,7 @@
       "detail": "SLOHS",
       "isHome": true,
       "opponent": "Righetti",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-16-wrestling--mini-tournament",
@@ -269,7 +281,7 @@
       "detail": "SLOHS",
       "isHome": true,
       "opponent": "Mini Tournament",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-17-basketball-jv-santa-maria-tourney-jv-",
@@ -282,7 +294,7 @@
       "isHome": false,
       "opponent": "Santa Maria Tourney (JV)",
       "level": "JV",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-17-basketball-varsity-carmel-tournament-v-",
@@ -295,7 +307,7 @@
       "isHome": false,
       "opponent": "Carmel Tournament (V)",
       "level": "Varsity",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-17-basketball-jv-aghs-jv-tourney",
@@ -308,7 +320,7 @@
       "isHome": false,
       "opponent": "AGHS JV Tourney",
       "level": "JV",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-18-wrestling--zinkin-classic",
@@ -320,7 +332,7 @@
       "detail": "Buchanan High School",
       "isHome": false,
       "opponent": "Zinkin Classic",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-18-basketball-jv-santa-maria-tourney-jv-",
@@ -333,7 +345,7 @@
       "isHome": false,
       "opponent": "Santa Maria Tourney (JV)",
       "level": "JV",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-18-basketball-varsity-santa-barbara-toc-v-",
@@ -346,7 +358,7 @@
       "isHome": false,
       "opponent": "Santa Barbara TOC (V)",
       "level": "Varsity",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-18-soccer--sierra-pacific",
@@ -358,7 +370,7 @@
       "detail": "SLOHS",
       "isHome": true,
       "opponent": "Sierra Pacific",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-18-basketball-jv-aghs-jv-tourney",
@@ -371,7 +383,7 @@
       "isHome": false,
       "opponent": "AGHS JV Tourney",
       "level": "JV",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-19-basketball-jv-aghs-jv-tourney",
@@ -384,7 +396,7 @@
       "isHome": false,
       "opponent": "AGHS JV Tourney",
       "level": "JV",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-19-wrestling--righetti-invite-jv-",
@@ -396,7 +408,7 @@
       "detail": "Righetti",
       "isHome": false,
       "opponent": "Righetti Invite (JV)",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-19-basketball--santa-maria-tourney-jv-",
@@ -408,7 +420,7 @@
       "detail": "Santa Maria",
       "isHome": false,
       "opponent": "Santa Maria Tourney (JV)",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-19-basketball--santa-barbara-toc-v-",
@@ -420,7 +432,7 @@
       "detail": "Santa Barbara",
       "isHome": false,
       "opponent": "Santa Barbara TOC (V)",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
       "id": "weekly-2026-12-19-soccer--bullard",
@@ -432,7 +444,262 @@
       "detail": "SLOHS",
       "isHome": true,
       "opponent": "Bullard",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  22"
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
+    },
+    {
+      "id": "weekly-2026-12-22-wrestling--pioneer-valley-tournamen",
+      "category": "wrestling",
+      "categoryLabel": "Girls Wrestling",
+      "isSport": true,
+      "date": "2026-12-22T12:00:00",
+      "title": "Girls Wrestling — Pioneer Valley Tournament",
+      "detail": "Pioneer Valley",
+      "isHome": false,
+      "opponent": "Pioneer Valley Tournament",
+      "sourceTab": "Weekly Athletics Scheule December 21 -  26"
+    },
+    {
+      "id": "weekly-2026-12-22-basketball--nipomo",
+      "category": "basketball",
+      "categoryLabel": "Girls Basketball",
+      "isSport": true,
+      "date": "2026-12-22T16:00:00",
+      "title": "Girls Basketball vs Nipomo",
+      "detail": "SLOHS",
+      "isHome": true,
+      "opponent": "Nipomo",
+      "sourceTab": "Weekly Athletics Scheule December 21 -  26"
+    },
+    {
+      "id": "weekly-2026-12-22-soccer--mcclane-high",
+      "category": "soccer",
+      "categoryLabel": "Boys Soccer",
+      "isSport": true,
+      "date": "2026-12-22T18:00:00",
+      "title": "Boys Soccer vs McClane High",
+      "detail": "SLOHS",
+      "isHome": true,
+      "opponent": "McClane High",
+      "sourceTab": "Weekly Athletics Scheule December 21 -  26"
+    },
+    {
+      "id": "weekly-2026-12-28-basketball--santa-barbara-tournament",
+      "category": "basketball",
+      "categoryLabel": "Boys Basketball",
+      "isSport": true,
+      "date": "2026-12-28T12:00:00",
+      "title": "Boys Basketball — Santa Barbara Tournament",
+      "detail": "Santa Barbara",
+      "isHome": false,
+      "opponent": "Santa Barbara Tournament",
+      "sourceTab": "Weekly Athletics Scheule December 28 - Jan 2 "
+    },
+    {
+      "id": "weekly-2026-12-28-soccer--oceanside-tournament",
+      "category": "soccer",
+      "categoryLabel": "Boys Soccer",
+      "isSport": true,
+      "date": "2026-12-28T12:00:00",
+      "title": "Boys Soccer — Oceanside Tournament",
+      "detail": "TBA",
+      "isHome": false,
+      "opponent": "Oceanside Tournament",
+      "sourceTab": "Weekly Athletics Scheule December 28 - Jan 2 "
+    },
+    {
+      "id": "weekly-2027-01-04-soccer-frosh-pioneer-valley",
+      "category": "soccer",
+      "categoryLabel": "Boys Soccer",
+      "isSport": true,
+      "date": "2027-01-04T16:15:00",
+      "title": "Boys Soccer @ Pioneer Valley",
+      "detail": "Pioneer Valley · Frosh",
+      "isHome": false,
+      "opponent": "Pioneer Valley",
+      "level": "Frosh",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-04-soccer-jv-paso-robles-jv-only-",
+      "category": "soccer",
+      "categoryLabel": "Girls Soccer",
+      "isSport": true,
+      "date": "2027-01-04T16:15:00",
+      "title": "Girls Soccer vs Paso Robles (JV only)",
+      "detail": "SLOHS (Holt Field) · JV",
+      "isHome": true,
+      "opponent": "Paso Robles (JV only)",
+      "level": "JV",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-05-basketball--santa-ynez-",
+      "category": "basketball",
+      "categoryLabel": "Boys Basketball",
+      "isSport": true,
+      "date": "2027-01-05T15:45:00",
+      "title": "Boys Basketball @ Santa Ynez *",
+      "detail": "Santa Ynez",
+      "isHome": false,
+      "opponent": "Santa Ynez *",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-05-soccer--paso-robles-",
+      "category": "soccer",
+      "categoryLabel": "Girls Soccer",
+      "isSport": true,
+      "date": "2027-01-05T16:15:00",
+      "title": "Girls Soccer vs Paso Robles *",
+      "detail": "SLOHS",
+      "isHome": true,
+      "opponent": "Paso Robles *",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-05-basketball--orcutt-academy-",
+      "category": "basketball",
+      "categoryLabel": "Girls Basketball",
+      "isSport": true,
+      "date": "2027-01-05T17:00:00",
+      "title": "Girls Basketball vs Orcutt Academy *",
+      "detail": "SLOHS",
+      "isHome": true,
+      "opponent": "Orcutt Academy *",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-05-cheer--gbb-orcutt-academy-",
+      "category": "cheer",
+      "categoryLabel": "Cheer",
+      "isSport": true,
+      "date": "2027-01-05T18:30:00",
+      "title": "Winter Sideline Cheer vs GBB - Orcutt Academy *",
+      "detail": "SLOHS",
+      "isHome": true,
+      "opponent": "GBB - Orcutt Academy *",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-06-wrestling--mini-tournament",
+      "category": "wrestling",
+      "categoryLabel": "Girls Wrestling",
+      "isSport": true,
+      "date": "2027-01-06T14:00:00",
+      "title": "Girls Wrestling — Mini Tournament",
+      "detail": "Lompoc",
+      "isHome": false,
+      "opponent": "Mini Tournament",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-06-wrestling--santa-ynez",
+      "category": "wrestling",
+      "categoryLabel": "Boys Wrestling",
+      "isSport": true,
+      "date": "2027-01-06T16:00:00",
+      "title": "Boys Wrestling @ Santa Ynez",
+      "detail": "Santa Ynez",
+      "isHome": false,
+      "opponent": "Santa Ynez",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-06-soccer-frosh-paso-robles",
+      "category": "soccer",
+      "categoryLabel": "Boys Soccer",
+      "isSport": true,
+      "date": "2027-01-06T16:15:00",
+      "title": "Boys Soccer @ Paso Robles",
+      "detail": "Paso Robles · Frosh",
+      "isHome": false,
+      "opponent": "Paso Robles",
+      "level": "Frosh",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-08-wrestling--gcit",
+      "category": "wrestling",
+      "categoryLabel": "Girls Wrestling",
+      "isSport": true,
+      "date": "2027-01-08T12:00:00",
+      "title": "Girls Wrestling @ GCIT",
+      "detail": "Morro Bay",
+      "isHome": false,
+      "opponent": "GCIT",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-08-basketball--st-joseph-",
+      "category": "basketball",
+      "categoryLabel": "Boys Basketball",
+      "isSport": true,
+      "date": "2027-01-08T15:45:00",
+      "title": "Boys Basketball @ St. Joseph *",
+      "detail": "St. Joseph",
+      "isHome": false,
+      "opponent": "St. Joseph *",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-08-basketball--st-joseph-",
+      "category": "basketball",
+      "categoryLabel": "Girls Basketball",
+      "isSport": true,
+      "date": "2027-01-08T16:00:00",
+      "title": "Girls Basketball vs St. Joseph *",
+      "detail": "SLOHS",
+      "isHome": true,
+      "opponent": "St. Joseph *",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-08-soccer--santa-maria-",
+      "category": "soccer",
+      "categoryLabel": "Boys Soccer",
+      "isSport": true,
+      "date": "2027-01-08T16:15:00",
+      "title": "Boys Soccer @ Santa Maria *",
+      "detail": "Santa Maria",
+      "isHome": false,
+      "opponent": "Santa Maria *",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-08-cheer--gbb-st-joseph",
+      "category": "cheer",
+      "categoryLabel": "Cheer",
+      "isSport": true,
+      "date": "2027-01-08T17:30:00",
+      "title": "Winter Sideline Cheer vs GBB - St. Joseph",
+      "detail": "SLOHS",
+      "isHome": true,
+      "opponent": "GBB - St. Joseph",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-09-wrestling--gcit",
+      "category": "wrestling",
+      "categoryLabel": "Girls Wrestling",
+      "isSport": true,
+      "date": "2027-01-09T12:00:00",
+      "title": "Girls Wrestling @ GCIT",
+      "detail": "Morro Bay",
+      "isHome": false,
+      "opponent": "GCIT",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
+    },
+    {
+      "id": "weekly-2027-01-09-basketball--future-of-central-cali-f",
+      "category": "basketball",
+      "categoryLabel": "Boys Basketball",
+      "isSport": true,
+      "date": "2027-01-09T12:00:00",
+      "title": "Boys Basketball vs Future of Central Cali (FS/JV)",
+      "detail": "SLOHS",
+      "isHome": true,
+      "opponent": "Future of Central Cali (FS/JV)",
+      "sourceTab": "Weekly Athletics Scheule Jan 4 - Jan 9 "
     }
   ]
 }
