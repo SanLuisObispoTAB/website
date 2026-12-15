@@ -17,9 +17,12 @@ import type { TickerItem } from "../data/ticker";
 export default function LayoutShell({
   children,
   tickerItems,
+  notifyEnabled = false,
 }: {
   children: React.ReactNode;
   tickerItems: TickerItem[];
+  /** Draw the "notify me" signup in the footer (#289). */
+  notifyEnabled?: boolean;
 }) {
   const pathname = usePathname() || "";
   const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
@@ -34,7 +37,7 @@ export default function LayoutShell({
       <TopBar items={tickerItems} />
       <TigerNav />
       <main>{children}</main>
-      <TigerFooter />
+      <TigerFooter notifyEnabled={notifyEnabled} />
       <ConsentGate />
     </>
   );

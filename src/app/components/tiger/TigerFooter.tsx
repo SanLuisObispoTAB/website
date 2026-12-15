@@ -1,10 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
+import NotifySignup from "../NotifySignup";
 
-export default function TigerFooter() {
+export default function TigerFooter({
+  notifyEnabled = false,
+}: {
+  notifyEnabled?: boolean;
+}) {
   return (
     <footer className="tiger-footer">
       <div className="tiger-container">
+        {/* The "notify me" band (#289). Only when the list is switched on —
+            see isNotifyConfigured. Above the link grid so it's the first
+            thing in the footer, where people look for exactly this. */}
+        {notifyEnabled && (
+          <div className="tiger-footer-notify">
+            <div>
+              <div className="tiger-footer-col-label">Get the weekly update</div>
+              <p className="tiger-footer-notify-copy">
+                One short email when the site has news: a photo, a few lines,
+                and a link. Unsubscribe any time.
+              </p>
+            </div>
+            <NotifySignup variant="footer" />
+          </div>
+        )}
         <div className="tiger-footer-grid">
           <div>
             <div className="tiger-footer-brand-row">
@@ -80,6 +100,11 @@ export default function TigerFooter() {
             <Link href="/about" className="tiger-footer-link">
               About
             </Link>
+            {notifyEnabled && (
+              <Link href="/notify" className="tiger-footer-link">
+                Email Updates
+              </Link>
+            )}
             <Link href="/privacy" className="tiger-footer-link">
               Privacy &amp; Cookies
             </Link>

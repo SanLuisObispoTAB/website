@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 import ConsentControls from "../components/ConsentControls";
 
@@ -47,9 +48,29 @@ export default function PrivacyPage() {
               No third-party trackers following you to other websites.
             </li>
             <li>
-              No names, emails, or anything that identifies you personally.
+              The cookies hold no names, emails, or anything that identifies
+              you personally.
             </li>
             <li>We never sell or share any of it.</li>
+          </ul>
+
+          <h2>Email updates</h2>
+          <p>
+            If you sign up for <Link href="/notify">email updates</Link>, we
+            keep your email address and nothing else. It is held by our email
+            provider, Resend, so it can send those emails, and we use it for
+            nothing else.
+          </p>
+          <ul>
+            <li>
+              You&apos;re only added after you click the confirmation link we
+              email you, so nobody can sign you up without your say-so.
+            </li>
+            <li>
+              Every email has an unsubscribe link that takes you off the list
+              straight away.
+            </li>
+            <li>We never sell or share the list.</li>
           </ul>
 
           <h2>Page analytics</h2>
@@ -64,7 +85,8 @@ export default function PrivacyPage() {
           <p>
             This site is written for parents, alumni, and community
             supporters. We don&apos;t knowingly collect information from
-            children, and nothing we store identifies an individual.
+            children. The only personal detail we keep is the email address
+            of anyone who asks for email updates.
           </p>
 
           <h2>Changing your mind</h2>
