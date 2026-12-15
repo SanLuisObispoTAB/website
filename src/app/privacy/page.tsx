@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           <h2>What we store</h2>
           <p>
             If you click <strong>Accept</strong> on the cookie banner, we
-            store two small cookies on your own device:
+            store up to three small cookies on your own device:
           </p>
           <ul>
             <li>
@@ -34,10 +34,16 @@ export default function PrivacyPage() {
               sections you&apos;ve reached: Membership, Sponsorship, Donate,
               and Volunteer.
             </li>
+            <li>
+              <strong>Your email-updates answer</strong> — only if you answer
+              the &ldquo;Get the weekly update&rdquo; pop-up: either that you
+              signed up, or the date you said no thanks. It holds the answer,
+              never your email address, and it stops the pop-up asking again.
+            </li>
           </ul>
           <p>
-            That&apos;s the whole list. It tells the board which parts of the
-            site are actually helping families, so we spend our (volunteer)
+            That&apos;s the whole list. The visit record tells the board which
+            parts of the site are actually helping families, so we spend our (volunteer)
             time on the right things.
           </p>
 
@@ -71,6 +77,12 @@ export default function PrivacyPage() {
               straight away.
             </li>
             <li>We never sell or share the list.</li>
+            <li>
+              If you decline cookies, the pop-up can&apos;t remember your
+              answer between visits, so it may ask again on a later visit.
+              Close it or say no thanks and it won&apos;t come back until
+              then.
+            </li>
           </ul>
 
           <h2>Page analytics</h2>
@@ -92,7 +104,8 @@ export default function PrivacyPage() {
           <h2>Changing your mind</h2>
           <p>
             You can change your answer at any time. Declining also deletes
-            the visit record we&apos;d already stored.
+            the visit record and email-updates answer we&apos;d already
+            stored.
           </p>
           <ConsentControls />
 

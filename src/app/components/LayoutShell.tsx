@@ -6,6 +6,7 @@ import TigerFooter from "./tiger/TigerFooter";
 import TigerNav from "./tiger/TigerNav";
 import TopBar from "./tiger/TopBar";
 import ConsentGate from "./ConsentGate";
+import NotifyPopup from "./NotifyPopup";
 import type { TickerItem } from "../data/ticker";
 
 // The ticker items are built on the server (layout.tsx → data/ticker.ts) and
@@ -21,7 +22,8 @@ export default function LayoutShell({
 }: {
   children: React.ReactNode;
   tickerItems: TickerItem[];
-  /** Draw the "notify me" signup in the footer (#289). */
+  /** Draw the "notify me" signup: the footer form (#289) and the pop-up
+   *  (#290). */
   notifyEnabled?: boolean;
 }) {
   const pathname = usePathname() || "";
@@ -39,6 +41,7 @@ export default function LayoutShell({
       <main>{children}</main>
       <TigerFooter notifyEnabled={notifyEnabled} />
       <ConsentGate />
+      {notifyEnabled && <NotifyPopup />}
     </>
   );
 }

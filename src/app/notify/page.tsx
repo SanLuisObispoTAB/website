@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 import NotifySignup from "../components/NotifySignup";
-import { isNotifyConfigured } from "../../lib/notify-config";
+import { notifySignupVisible } from "../../lib/notify-config";
 
 // The "notify me" page (#289). The footer carries the same form on every
 // page; this one exists so there is a URL to share ("sign up at
@@ -14,7 +14,7 @@ export const metadata = {
 };
 
 export default function NotifyPage() {
-  const enabled = isNotifyConfigured();
+  const enabled = notifySignupVisible();
   return (
     <>
       <PageHeader kicker="Stay in the loop" title="Email Updates" />

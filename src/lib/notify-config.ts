@@ -17,6 +17,20 @@ export function isNotifyConfigured(): boolean {
   return isEmailConfigured() && Boolean(notifySegmentId());
 }
 
+/** Whether to draw the sign-up (footer form, /notify, and the pop-up).
+ *
+ *  On the PRODUCTION deployment: only when the list is switched on, so the
+ *  live site never offers what it can't deliver.
+ *
+ *  Everywhere else (Vercel previews, a local build): always. #289 hid it on
+ *  previews too, and the result was a preview where Erik couldn't find the
+ *  sign-up anywhere (#290). On a preview without the variables, a sign-up
+ *  answers "Update emails aren't switched on yet" — honest, and nothing is
+ *  sent. VERCEL_ENV is "production" only on the production deployment. */
+export function notifySignupVisible(): boolean {
+  return isNotifyConfigured() || process.env.VERCEL_ENV !== "production";
+}
+
 export type NotifyStatus = { summary: string; detail: string };
 
 /** For the Board Hub. Names variables, never values. */

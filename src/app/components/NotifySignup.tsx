@@ -1,14 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { answerNotifyPrompt } from "./consent";
 
 // The "notify me" form (#289). Posts to /api/notify/subscribe, which emails a
 // confirmation link; nobody is on the list until they click it.
 //
-// Only ever rendered when the list is switched on (`isNotifyConfigured`), so
-// it never offers something the site can't deliver.
+// On the live site, only rendered when the list is switched on, so it never
+// offers something the site can't deliver. Previews always show it, for
+// review (`notifySignupVisible`, #290); there the server answers that update
+// emails aren't switched on yet.
 //
-// `footer` sits on the black footer; `page` sits on the cream /notify page.
+// `footer` sits on the black footer; `page` on the cream /notify page;
+// `popup` inside the pop-up (#290).
 
 type State =
   | { kind: "idle" }
@@ -19,7 +23,7 @@ type State =
 export default function NotifySignup({
   variant,
 }: {
-  variant: "footer" | "page";
+  variant: "footer" | "page" | "popup";
 }) {
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
@@ -45,6 +49,8 @@ export default function NotifySignup({
       };
       if (res.ok && json.ok) {
         setState({ kind: "done", message: json.message ?? "Check your inbox." });
+        // A sign-up anywhere answers the pop-up, so it won't ask again.
+        answerNotifyPrompt("subscribed");
       } else {
         setState({
           kind: "error",

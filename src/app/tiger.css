@@ -906,6 +906,142 @@
   margin: 0 auto;
 }
 
+/* The email-updates pop-up (#290). Centered card on wide screens, a sheet
+   pinned to the bottom on phones. Sits above the cookie banner (z 1000),
+   though the two are never meant to be up at once. */
+.slotab-notify-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 10, 10, 0.55);
+  animation: slotab-notify-fade 0.2s ease-out;
+}
+.slotab-notify-modal {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: var(--tiger-cream);
+  color: var(--tiger-ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  outline: none;
+  animation: slotab-notify-rise 0.25s ease-out;
+}
+.slotab-notify-modal-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--tiger-black);
+  border-bottom: 4px solid var(--tiger-gold);
+}
+.slotab-notify-modal-bar img {
+  border-radius: 50%;
+}
+.slotab-notify-modal-bar span {
+  font-family: var(--tiger-serif);
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--tiger-cream);
+}
+.slotab-notify-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--tiger-cream);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.slotab-notify-modal-close:hover,
+.slotab-notify-modal-close:focus-visible {
+  color: var(--tiger-gold);
+}
+.slotab-notify-modal-body {
+  padding: 22px 24px 18px;
+}
+.slotab-notify-modal-kicker {
+  font-family: var(--tiger-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7a5b00;
+}
+.slotab-notify-modal h2 {
+  margin: 6px 0 10px;
+  font-family: var(--tiger-serif);
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.15;
+  text-transform: none;
+  color: var(--tiger-ink);
+}
+.slotab-notify-modal p {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--tiger-graphite);
+}
+.slotab-notify-modal .slotab-notify-done {
+  margin-bottom: 4px;
+}
+.slotab-notify-modal-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.slotab-notify-modal-foot a {
+  color: var(--tiger-pewter);
+}
+.slotab-notify-modal-no {
+  padding: 6px 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--tiger-graphite);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@keyframes slotab-notify-fade {
+  from { opacity: 0; }
+}
+@keyframes slotab-notify-rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@media (max-width: 560px) {
+  .slotab-notify-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .slotab-notify-modal {
+    max-width: none;
+  }
+  /* Keep "No thanks" clear of the iPhone home bar. */
+  .slotab-notify-modal-body {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  .slotab-notify-modal h2 {
+    font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slotab-notify-modal-backdrop,
+  .slotab-notify-modal {
+    animation: none;
+  }
+}
+
 /* Board Hub teaser composer (/board/notify). Form left, preview right. */
 .slotab-notify-composer {
   display: grid;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
 import { addSubscriber, emailHandle, readConfirmToken } from "../../../lib/notify";
+import RememberSignup from "./RememberSignup";
 
 // Where the confirmation email's button lands (#289). Opening this page with a
 // valid token is what puts an address on the list.
@@ -22,6 +23,8 @@ type Outcome = {
   kicker: string;
   title: string;
   body: React.ReactNode;
+  /** On the list now: tell this browser to stop showing the pop-up. */
+  subscribed?: boolean;
 };
 
 async function confirm(token: string | undefined): Promise<Outcome> {
@@ -57,6 +60,7 @@ async function confirm(token: string | undefined): Promise<Outcome> {
     case "added":
     case "resubscribed":
       return {
+        subscribed: true,
         kicker: "You're on the list",
         title: "You're signed up",
         body: (
@@ -69,6 +73,7 @@ async function confirm(token: string | undefined): Promise<Outcome> {
       };
     case "already":
       return {
+        subscribed: true,
         kicker: "Already on the list",
         title: "You were already signed up",
         body: (
@@ -102,6 +107,7 @@ export default async function ConfirmPage({
   const outcome = await confirm(t);
   return (
     <>
+      {outcome.subscribed && <RememberSignup />}
       <PageHeader kicker={outcome.kicker} title={outcome.title} />
       <section className="slotab-section">
         <div

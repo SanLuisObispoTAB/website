@@ -10,9 +10,10 @@ export default function TigerFooter({
   return (
     <footer className="tiger-footer">
       <div className="tiger-container">
-        {/* The "notify me" band (#289). Only when the list is switched on —
-            see isNotifyConfigured. Above the link grid so it's the first
-            thing in the footer, where people look for exactly this. */}
+        {/* The "notify me" band (#289). In production only when the list is
+            switched on; on previews always (notifySignupVisible, #290).
+            Above the link grid so it's the first thing in the footer, where
+            people look for exactly this. */}
         {notifyEnabled && (
           <div className="tiger-footer-notify">
             <div>
