@@ -18,7 +18,7 @@
       "gid": "2052933233"
     }
   ],
-  "fetchedAt": "2026-12-13T05:26:19.959Z",
+  "fetchedAt": "2026-12-15T11:03:59.489Z",
   "events": [
     {
       "id": "weekly-2026-12-14-soccer-frosh-righetti",
@@ -95,19 +95,6 @@
       "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
-      "id": "weekly-2026-12-17-basketball-jv-santa-maria-tourney-jv-",
-      "category": "basketball",
-      "categoryLabel": "Girls Basketball",
-      "isSport": true,
-      "date": "2026-12-17T12:00:00",
-      "title": "Girls Basketball @ Santa Maria Tourney (JV)",
-      "detail": "Santa Maria · JV",
-      "isHome": false,
-      "opponent": "Santa Maria Tourney (JV)",
-      "level": "JV",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
-    },
-    {
       "id": "weekly-2026-12-17-basketball-varsity-carmel-tournament-v-",
       "category": "basketball",
       "categoryLabel": "Boys Basketball",
@@ -118,6 +105,19 @@
       "isHome": false,
       "opponent": "Carmel Tournament (V)",
       "level": "Varsity",
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
+    },
+    {
+      "id": "weekly-2026-12-17-basketball-jv-santa-maria-tourney-jv-",
+      "category": "basketball",
+      "categoryLabel": "Girls Basketball",
+      "isSport": true,
+      "date": "2026-12-17T12:00:00",
+      "title": "Girls Basketball @ Santa Maria Tourney (JV)",
+      "detail": "Santa Maria · JV",
+      "isHome": false,
+      "opponent": "Santa Maria Tourney (JV)",
+      "level": "JV",
       "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
