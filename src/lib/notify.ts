@@ -26,7 +26,7 @@ import {
   createHash,
   randomBytes,
 } from "node:crypto";
-import { notifySegmentId } from "./notify-config";
+import { notifyApiKey, notifySegmentId } from "./notify-config";
 
 const RESEND = "https://api.resend.com";
 
@@ -108,7 +108,9 @@ async function resend(
   const res = await fetch(`${RESEND}${path}`, {
     method: init.method ?? "GET",
     headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      // The list's own Full access key, not RESEND_API_KEY: that one is
+      // Sending access only, and Resend refuses it here (#291).
+      Authorization: `Bearer ${notifyApiKey()}`,
       "Content-Type": "application/json",
     },
     body: init.body === undefined ? undefined : JSON.stringify(init.body),
@@ -135,7 +137,7 @@ export type SubscribeResult =
  *  returns. Addresses are never logged — only the outcome. */
 export async function addSubscriber(email: string): Promise<SubscribeResult> {
   const segment = notifySegmentId();
-  if (!process.env.RESEND_API_KEY || !segment) {
+  if (!notifyApiKey() || !segment) {
     return { status: "failed", reason: "not configured" };
   }
   const who = encodeURIComponent(email);
@@ -201,7 +203,7 @@ export type CountResult =
  *  list will reach, and enough to say "2,000+" if it ever does. */
 export async function countSubscribers(): Promise<CountResult> {
   const segment = notifySegmentId();
-  if (!process.env.RESEND_API_KEY || !segment) return { ok: false, reason: "not configured" };
+  if (!notifyApiKey() || !segment) return { ok: false, reason: "not configured" };
   let after: string | undefined;
   let count = 0;
   try {
@@ -261,7 +263,7 @@ export async function sendBroadcast(msg: {
 }): Promise<BroadcastResult> {
   const segment = notifySegmentId();
   const from = process.env.EMAIL_FROM;
-  if (!process.env.RESEND_API_KEY || !segment || !from) {
+  if (!notifyApiKey() || !segment || !from) {
     return { ok: false, reason: "not configured" };
   }
   try {
