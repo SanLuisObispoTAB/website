@@ -24,6 +24,11 @@ export type EmailMessage = {
   to: string | string[];
   subject: string;
   text: string;
+  /** Optional HTML part, sent alongside `text`. Only the update-teaser emails
+   *  use it (#289): a photo is the point of those, and a photo needs HTML.
+   *  Board reports and handoffs stay plain text on purpose — see the comment
+   *  on `compose` in the weekly-report route. */
+  html?: string;
   /** Sent as Resend's `Idempotency-Key`. Two sends with the same key inside
    *  24 hours produce ONE email — Resend answers the second with the first's
    *  response and does not send again. The webhook keys on the Square payment
@@ -94,6 +99,7 @@ export async function sendEmail(msg: EmailMessage): Promise<EmailResult> {
         to,
         subject: msg.subject,
         text: msg.text,
+        ...(msg.html ? { html: msg.html } : {}),
       }),
     });
 
