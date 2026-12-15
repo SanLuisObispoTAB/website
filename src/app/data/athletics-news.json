@@ -2,6 +2,66 @@
   "note": "Weekly athletics recaps from the 'Athletics' section of the SLOHS weekly newsletter (ParentSquare, Sundays). Text is quoted as the school wrote it; only duplicate paragraphs and doubled team-name lead-ins are removed. Not a scoreboard: no score field, and a team the newsletter skips has no entry. Edited at /admin → Athletics News. See src/app/data/athletics-news.ts.",
   "issues": [
     {
+      "date": "2026-12-13",
+      "title": "SLOHS Newsletter, 12.13.26",
+      "items": [
+        {
+          "teams": [
+            "girls-wrestling"
+          ],
+          "heading": "Girls Wrestling",
+          "body": "Girls Wrestling continued making progress in Santa Ynez and notched some awesome wins including Elenora Shorts capturing her first win with a blast double leg takedown! =Great job girls!! At the Coyote Classic in East Bakersfield, though young, the Tigers notched more than a dozen wins en route to two championship victories (for the second consecutive year) by Emiri Sarabia and Eve-Va Sarabia. Great job on the mat, Tigers!"
+        },
+        {
+          "teams": [
+            "boys-basketball"
+          ],
+          "heading": "Boys Basketball",
+          "body": "Boys Basketball started the week with a thrilling win over Atascadero. In that game the boys went down early but showed grit to overcome a 15 point deficit winning 49 - 48. Over the weekend the boys went 0 - 3 in the HIT tournament co-hosted by MBHS and the Tigers. The Tigers look to rebound next week against Righetti before participating in the Carmel Invitational Tournament next weekend."
+        },
+        {
+          "teams": [
+            "girls-basketball"
+          ],
+          "heading": "Girls Basketball",
+          "body": "Girls Basketball The Tigers started off the week in a back and forth battle with Atascadero, coming up short 49 -45. Over the weekend they finished 1 - 1 in the Ruth Doser Tournament hosted by Atascadero High. In that tournament the girls lost a close one to Paso Robles then bested Cabrillo on Saturday."
+        },
+        {
+          "teams": [
+            "boys-wrestling"
+          ],
+          "heading": "Boys Wrestling",
+          "body": "Boys Wrestling came up short on Wednesday, losing to Nipomo by one point. Over the weekend the boys had several strong showings at the Coyote Classic. Three Tigers finished in the top three in their weight class with William Borgsmiller in 1st place, Blake Schafer 2nd, and Lucas Loew third."
+        },
+        {
+          "teams": [
+            "boys-soccer"
+          ],
+          "heading": "Boys Soccer",
+          "body": "Boys Soccer lost 2-1 to Pioneer Valley this week. The Tigers will look for their first league win on Tuesday at Righetti High School."
+        },
+        {
+          "teams": [
+            "girls-soccer"
+          ],
+          "heading": "Girls Soccer",
+          "body": "Girls Soccer defeated Pioneer Valley 2 -0 on Tuesday to remain undefeated in Mountain League play. On Saturday the Tigers hosted Clovis East and came away with a 2 -1 win, improving their record to 4 - 0. Great job, Tigers!"
+        }
+      ],
+      "notices": [
+        {
+          "title": "Athletic Clearances",
+          "body": "Before participating, students must create a Home Campus profile and upload a current athletic clearance completed by a licensed medical professional (MD, PA, or NP).",
+          "links": [
+            {
+              "label": "Home Campus Instructions - Google Docs",
+              "url": "https://drive.google.com/file/d/1o8fOjgWiXrdCDJ3fhhAz9eIRRFAA7Cze/view"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-06",
       "title": "SLOHS Newsletter, 12.6.26",
       "items": [
@@ -46,18 +106,6 @@
           ],
           "heading": "Girls Soccer",
           "body": "Girls Soccer kicked off the season 2–0 with a 1–0 shutout over Arroyo Grande on Wednesday, followed by a 3–1 home victory against Hanford High on Friday."
-        }
-      ],
-      "notices": [
-        {
-          "title": "Athletic Clearances",
-          "body": "Before participating, students must create a Home Campus profile and upload a current athletic clearance completed by a licensed medical professional (MD, PA, or NP).",
-          "links": [
-            {
-              "label": "Home Campus Instructions - Google Docs",
-              "url": "https://drive.google.com/file/d/1o8fOjgWiXrdCDJ3fhhAz9eIRRFAA7Cze/view"
-            }
-          ]
         }
       ]
     },
