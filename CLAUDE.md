@@ -181,9 +181,12 @@ So:
   recap with its `teams` slugs so it reaches the team page. Keep
   `notices` on the newest week only. It is deliberately **not a
   scoreboard** — don't add a score field (#131, #193).
-  **It updates itself** (#265): a scheduled Claude task ("SLOTAB — weekly
-  Tiger News import", Mondays 7:05 AM, `~/.claude/scheduled-tasks/`) runs
-  `npm run news-import -- <newsletter.txt>`. Never hand-write recaps into
+  **It updates itself** (#265, #288): a **cloud** scheduled task ("SLOTAB —
+  weekly Tiger News import (cloud)", Mondays 10:23 AM Pacific, `trig_011S8u22oTH4Q21JwDCxL74h`,
+  editable at claude.ai/code/routines) pulls the digest from Gmail, runs
+  `npm run news-import -- <newsletter.txt>`, and merges its own PR once
+  the checks pass. It replaced the Mac task, which only ran while the
+  desktop app was awake. Routine weekly imports get no Decisions Log row. Never hand-write recaps into
   the JSON; feed the newsletter text to that script. When a new team
   name or opening style shows up, extend `TEAM_NAMES` in
   `scripts/import-athletics-news.mjs` and re-run, since re-running
