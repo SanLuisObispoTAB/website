@@ -34,6 +34,10 @@ const STATIC_ROUTES = [
   "/watch",
   "/merch",
   "/teams",
+  // The "notify me" signup (#289). Listed even before the list is switched
+  // on: the page says so itself, and it is where "sign up at
+  // slotab.org/notify" will point.
+  "/notify",
 ];
 
 type TeamEntry = { slug: string; hasPage: boolean };

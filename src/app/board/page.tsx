@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 import { notificationConfig } from "../../lib/notification-config";
+import { notifyConfigStatus } from "../../lib/notify-config";
 import boardData from "../data/board.json";
 import handoffData from "../data/board-handoff.json";
 
@@ -52,6 +53,7 @@ export default function BoardHubPage() {
   // Vercel currently holds, and a value baked into a static build would go
   // stale the moment someone sets a variable.
   const notificationStatus = notificationConfig();
+  const notifyStatus = notifyConfigStatus();
   const roster = (boardData.members as RosterMember[]) ?? [];
   const handoffs = (handoffData.handoffs as Handoff[]) ?? [];
 
@@ -199,6 +201,14 @@ export default function BoardHubPage() {
               <strong>Automatic emails:</strong> {notificationStatus.summary}
               <div style={{ color: "#666", fontSize: "0.9rem" }}>
                 {notificationStatus.detail}
+              </div>
+            </li>
+            <li>
+              <Link href="/board/notify">Update email →</Link>{" "}
+              <strong>Weekly &ldquo;notify me&rdquo; list:</strong>{" "}
+              {notifyStatus.summary}
+              <div style={{ color: "#666", fontSize: "0.9rem" }}>
+                {notifyStatus.detail}
               </div>
             </li>
           </ul>

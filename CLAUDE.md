@@ -139,6 +139,22 @@ So:
   single-squad template. Multi-squad expectations live in
   `EXPECTED_SQUADS` — add a slug there and the missing squads get
   tracked automatically.
+- **"Notify me" update emails** (decision #289). Subscribers live in a
+  **Resend segment** (`RESEND_SEGMENT_ID`). **Never put a subscriber address
+  in this repo**: it is public, and git history is permanent. Signup is double
+  opt-in (`/api/notify/subscribe` emails a link; `/notify/confirm` adds the
+  address). The weekly teaser is sent by a board member from
+  `/board/notify`, which drafts it from the newest Tiger News week. It is
+  deliberately not automatic. The email markup is `src/lib/notify-email.ts`,
+  pure so the board preview and the real send share it. On the live site the
+  signup (footer, `/notify`, pop-up) only renders when the three variables
+  are set; previews always show it (`notifySignupVisible`,
+  `lib/notify-config.ts`). The **sign-up pop-up** (#290,
+  `components/NotifyPopup.tsx`) waits for the cookie banner to be answered,
+  and remembers its answer in the `slotab_notify` cookie **only with
+  consent**. Without consent it forgets on the next visit. That is Erik's
+  rule, so don't "fix" it with localStorage. Keep it off payment and board
+  pages (`QUIET_PATHS`).
 - **The Treasurer's donation report lives at `/board/square-report`**, inside
   the password-gated Board Hub — not a CLI script, because the person who needs
   it is a volunteer Treasurer who will not run `node`. Pick a date range, read

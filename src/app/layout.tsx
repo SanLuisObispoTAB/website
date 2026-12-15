@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import LayoutShell from "./components/LayoutShell";
 import { buildTickerItems } from "./data/ticker";
+import { notifySignupVisible } from "../lib/notify-config";
 import "./globals.css";
 // Legacy stylesheet loaded FIRST so the new tiger design system wins
 // on equal-specificity rules (e.g. .slotab-scope h1 vs .tiger-hero-*).
@@ -135,7 +136,16 @@ export default function RootLayout({
       <body
         className={`${sourceSerif.variable} ${manrope.variable} ${jetbrainsMono.variable} slotab-scope tiger-scope`}
       >
-        <LayoutShell tickerItems={buildTickerItems()}>{children}</LayoutShell>
+        {/* Read at build time, like the rest of the layout. A Vercel variable
+            change only reaches a new deployment anyway, so on production
+            the sign-up appears on the deploy after RESEND_SEGMENT_ID is set
+            (#289). Previews always show it, for review (#290). */}
+        <LayoutShell
+          tickerItems={buildTickerItems()}
+          notifyEnabled={notifySignupVisible()}
+        >
+          {children}
+        </LayoutShell>
       </body>
     </html>
   );

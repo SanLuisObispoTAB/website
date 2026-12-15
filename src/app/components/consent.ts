@@ -1,7 +1,7 @@
 /**
  * Cookie consent + engagement tracking — shared helpers.
  *
- * Two cookies, and only two:
+ * Three cookies, and only three:
  *
  *   slotab_consent    "granted" | "denied". Records the visitor's choice.
  *                     Written the moment they click, and *only* then. This
@@ -13,6 +13,12 @@
  *                     consent is granted, and deleted the moment it's
  *                     withdrawn.
  *
+ *   slotab_notify     "subscribed", or "dismissed:YYYY-MM-DD", from the
+ *                     email-updates pop-up (#290). Same rules as engagement:
+ *                     written only after consent, deleted on withdrawal.
+ *                     Without consent the pop-up remembers nothing between
+ *                     visits, so it comes back on the next one.
+ *
  * No third-party cookies, no ad networks, no cross-site identifiers. The
  * audience here is parents of high-school athletes, so the posture is
  * opt-in: nothing is recorded until someone actively accepts.
@@ -20,6 +26,7 @@
 
 export const CONSENT_COOKIE = "slotab_consent";
 export const ENGAGEMENT_COOKIE = "slotab_engagement";
+export const NOTIFY_COOKIE = "slotab_notify";
 
 /** The four things the board asked to understand. */
 export type TrackedSection =
@@ -66,7 +73,10 @@ export function setConsent(value: Exclude<Consent, null>) {
   writeCookie(CONSENT_COOKIE, value);
   // Withdrawing consent must actually remove what we collected, not just
   // stop adding to it.
-  if (value === "denied") deleteCookie(ENGAGEMENT_COOKIE);
+  if (value === "denied") {
+    deleteCookie(ENGAGEMENT_COOKIE);
+    deleteCookie(NOTIFY_COOKIE);
+  }
   notify();
 }
 
@@ -191,4 +201,68 @@ export function recordSection(section: TrackedSection): boolean {
   if (!e.first) e.first = todayLocal();
   writeEngagement(e);
   return true;
+}
+
+// ---------------------------------------------------------------------------
+// EMAIL-UPDATES POP-UP (#290)
+//
+// Erik's rule: the pop-up shows "unless the visitor has authorized cookies and
+// they've already signed up". So the cookie is the only memory across visits,
+// and only a visitor who accepted has one.
+//
+// Within one visit there is a second, cookie-free memory: this module stays
+// loaded while someone clicks around (the layout is a client component, so
+// in-site navigation doesn't reload it). Once they answer the pop-up, it stays
+// answered for the rest of the visit whether or not they took cookies. A
+// reload or a new visit starts fresh, which is exactly "remember nothing".
+
+/** How long "No thanks" keeps the pop-up away, for a visitor who accepted
+ *  cookies. Erik's rule only names signing up; without this, someone who
+ *  said no would be asked again on every visit. */
+const NOTIFY_QUIET_DAYS = 30;
+
+let notifyAnsweredThisVisit = false;
+
+/** "open": the pop-up may show. "quiet": answered this visit, or said no
+ *  thanks recently. "subscribed": signed up (remembered with consent). */
+export type NotifyPromptState = "open" | "quiet" | "subscribed";
+
+export function notifyPromptSnapshot(): NotifyPromptState {
+  const v = readCookie(NOTIFY_COOKIE);
+  if (v === "subscribed") return "subscribed";
+  if (notifyAnsweredThisVisit) return "quiet";
+  if (v?.startsWith("dismissed:")) {
+    const when = Date.parse(`${v.slice("dismissed:".length)}T00:00:00`);
+    if (Number.isFinite(when) && Date.now() - when < NOTIFY_QUIET_DAYS * 864e5) {
+      return "quiet";
+    }
+  }
+  return "open";
+}
+
+/** The server can't see cookies or know the visit, so it renders no pop-up. */
+export function notifyPromptServerSnapshot(): NotifyPromptState {
+  return "quiet";
+}
+
+/** Record the visitor's answer: for this visit always, across visits only
+ *  with consent. Called by the pop-up, by the footer and /notify forms (a
+ *  sign-up anywhere answers the pop-up too), and by the confirm page. */
+export function answerNotifyPrompt(answer: "subscribed" | "dismissed") {
+  notifyAnsweredThisVisit = true;
+  if (getConsent() === "granted") {
+    writeCookie(
+      NOTIFY_COOKIE,
+      answer === "subscribed" ? "subscribed" : `dismissed:${todayLocal()}`,
+    );
+  }
+  notify();
+}
+
+/** For the /privacy readout: what the cookie says, in words. */
+export function notifyCookieSnapshot(): string {
+  return readCookie(NOTIFY_COOKIE) ?? "";
+}
+export function notifyCookieServerSnapshot(): string {
+  return "";
 }
