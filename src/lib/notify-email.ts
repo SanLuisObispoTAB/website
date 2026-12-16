@@ -28,8 +28,11 @@ export type Teaser = {
 };
 
 /** Resend swaps this for a per-recipient unsubscribe link, but only inside a
- *  Broadcast. A test send is an ordinary email, so the test route replaces it
- *  with a link to /notify instead — see `testUnsubscribeUrl`. */
+ *  Broadcast. A test send is an ordinary email, where Resend fills in nothing,
+ *  so the test route passes `unsubscribeUrl: null` and the footer says it is a
+ *  test copy (#295). It used to link to /notify, and a board member who
+ *  clicked "Unsubscribe" in a test landed on the sign-up page, still
+ *  subscribed, with no way to tell why. */
 export const UNSUBSCRIBE_PLACEHOLDER = "{{{RESEND_UNSUBSCRIBE_URL}}}";
 
 /** The club's postal address. CAN-SPAM requires one in every bulk email; it
@@ -153,10 +156,15 @@ function button(href: string, label: string): string {
 </tr></table>`;
 }
 
-export function composeTeaserHtml(
-  t: Teaser,
-  opts: { siteUrl: string; unsubscribeUrl: string },
-): string {
+/** `unsubscribeUrl`: the link behind "Unsubscribe". `null` means a test
+ *  copy: no link at all, and a line saying the real email has one. A link
+ *  that goes anywhere else would look like it worked when it hadn't. */
+export type TeaserOpts = { siteUrl: string; unsubscribeUrl: string | null };
+
+const TEST_UNSUBSCRIBE_NOTE =
+  "Test copy: in the real email this is a one-click unsubscribe link. Here it does nothing.";
+
+export function composeTeaserHtml(t: Teaser, opts: TeaserOpts): string {
   const photoUrl = `${opts.siteUrl}${t.photo}`;
   const inner = `<tr><td style="padding:0;">
 <a href="${escapeHtml(t.link)}"><img src="${escapeHtml(photoUrl)}" width="600" alt="${escapeHtml(t.photoAlt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a>
@@ -169,7 +177,11 @@ ${paragraphs(t.body, `margin:0 0 16px;font-family:${SANS};font-size:16px;line-he
 ${button(t.link, t.cta)}
 </td></tr>`;
   const footer = `You&rsquo;re getting this because you asked <a href="${escapeHtml(opts.siteUrl)}" style="color:${C.pewter};">${escapeHtml(new URL(opts.siteUrl).host)}</a> to email you when the site has news.
-<a href="${escapeHtml(opts.unsubscribeUrl)}" style="color:${C.pewter};">Unsubscribe</a> any time &mdash; one click, no questions.<br><br>
+${
+    opts.unsubscribeUrl === null
+      ? `<span style="text-decoration:underline;">Unsubscribe</span> any time &mdash; one click, no questions.<br><strong>${escapeHtml(TEST_UNSUBSCRIBE_NOTE)}</strong><br><br>`
+      : `<a href="${escapeHtml(opts.unsubscribeUrl)}" style="color:${C.pewter};">Unsubscribe</a> any time &mdash; one click, no questions.<br><br>`
+  }
 San Luis Obispo Tiger Athletic Booster Club, a 501(c)(3) non-profit.<br>
 ${escapeHtml(CLUB_ADDRESS)}`;
   return shell({
@@ -180,10 +192,7 @@ ${escapeHtml(CLUB_ADDRESS)}`;
   });
 }
 
-export function composeTeaserText(
-  t: Teaser,
-  opts: { siteUrl: string; unsubscribeUrl: string },
-): string {
+export function composeTeaserText(t: Teaser, opts: TeaserOpts): string {
   return [
     `SLOTAB — ${opts.siteUrl}`,
     "",
@@ -196,7 +205,9 @@ export function composeTeaserText(
     "",
     "—",
     `You're getting this because you asked ${new URL(opts.siteUrl).host} to email you when the site has news.`,
-    `Unsubscribe: ${opts.unsubscribeUrl}`,
+    opts.unsubscribeUrl === null
+      ? `Unsubscribe: ${TEST_UNSUBSCRIBE_NOTE}`
+      : `Unsubscribe: ${opts.unsubscribeUrl}`,
     CLUB_ADDRESS,
   ]
     .filter((line, i, all) => !(line === "" && all[i - 1] === ""))
