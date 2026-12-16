@@ -178,11 +178,11 @@ export async function addSubscriber(email: string): Promise<SubscribeResult> {
       method: "POST",
     });
     if (!added.ok) {
-      // UNVERIFIED (#289): Resend doesn't document the answer for a contact
-      // that is already in the segment. A 4xx on a contact we just found is
-      // most likely that, so it counts as done — but it is logged in full so
-      // the first real case can settle it. Auth, missing-segment and server
-      // errors are real failures.
+      // Seen live 2026-12-16 (#293): Resend answers 2xx for a contact that
+      // is already in the segment, so this branch is not the normal repeat
+      // path. Still tolerant: Resend doesn't document that answer, so an
+      // other 4xx on a contact we just found counts as done, logged in full.
+      // Auth, missing-segment and server errors are real failures.
       const real = added.status >= 500 || [401, 403, 404].includes(added.status);
       console.warn(`[notify] add-to-segment ${added.status} (${real ? "failed" : "treated as already a member"}): ${added.text.slice(0, 300)}`);
       if (real) return { status: "failed", reason: `Resend returned ${added.status}` };
