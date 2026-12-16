@@ -89,8 +89,9 @@ export async function POST(req: Request) {
     const to = normalizeEmail(body.testTo);
     if (!to) return fail("Enter the address to send the test to.");
     // A test is an ordinary email, where Resend does not fill in the
-    // unsubscribe placeholder, so it points at /notify instead.
-    const opts = { siteUrl, unsubscribeUrl: `${siteUrl}/notify` };
+    // unsubscribe placeholder. null makes the footer say so, rather than
+    // link somewhere that looks like an unsubscribe and isn't (#295).
+    const opts = { siteUrl, unsubscribeUrl: null };
     const result = await sendEmail({
       to,
       subject: `[TEST] ${subject}`,
