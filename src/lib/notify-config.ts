@@ -10,11 +10,25 @@ export function notifySegmentId(): string | undefined {
   return process.env.RESEND_SEGMENT_ID?.trim() || undefined;
 }
 
-/** The mailer plus a segment to keep subscribers in. When this is false the
- *  signup form is not drawn at all, so the site never offers something it
- *  cannot deliver (the reason `isEmailConfigured` is exported). */
+/** The Resend key for the list itself: contacts, the segment, broadcasts (#291).
+ *
+ *  Not RESEND_API_KEY. That key sends the donation emails and the Monday
+ *  report, and it was created with "Sending access", which is all those need.
+ *  Resend refuses it for anything else ("This API key is restricted to only
+ *  send emails"), and that is how the first live sign-up failed. Rather than
+ *  widen the key the donation mail depends on, the list gets its own key
+ *  with "Full access", so switching the list on can't break donation mail.
+ *  Both keys come from the same Resend account: the one that holds slotab.org. */
+export function notifyApiKey(): string | undefined {
+  return process.env.RESEND_FULL_ACCESS_KEY?.trim() || undefined;
+}
+
+/** The mailer, a Full access key for the list, and a segment to keep
+ *  subscribers in. When this is false the signup form is not drawn on the
+ *  live site, so it never offers something it cannot deliver (the reason
+ *  `isEmailConfigured` is exported). */
 export function isNotifyConfigured(): boolean {
-  return isEmailConfigured() && Boolean(notifySegmentId());
+  return isEmailConfigured() && Boolean(notifyApiKey()) && Boolean(notifySegmentId());
 }
 
 /** Whether to draw the sign-up (footer form, /notify, and the pop-up).
@@ -38,6 +52,7 @@ export function notifyConfigStatus(): NotifyStatus {
   const missing: string[] = [];
   if (!process.env.RESEND_API_KEY) missing.push("RESEND_API_KEY");
   if (!process.env.EMAIL_FROM) missing.push("EMAIL_FROM");
+  if (!notifyApiKey()) missing.push("RESEND_FULL_ACCESS_KEY");
   if (!notifySegmentId()) missing.push("RESEND_SEGMENT_ID");
 
   if (missing.length === 0) {
@@ -51,9 +66,13 @@ export function notifyConfigStatus(): NotifyStatus {
   return {
     summary: "🔴 off — the signup form is hidden, so nobody can sign up yet",
     detail:
-      `Missing in Vercel: ${missing.join(", ")}. For the segment: in Resend, ` +
-      "create a segment called \"Site updates\" and paste its ID. Then " +
-      "redeploy: the footer is built ahead of time, so it only " +
-      "notices a new variable on the next deploy.",
+      `Missing in Vercel: ${missing.join(", ")}. All of these come from the ` +
+      "Resend account that holds slotab.org (the president's Gmail). " +
+      "RESEND_FULL_ACCESS_KEY: API Keys → Create API Key, permission " +
+      "\"Full access\" (the existing key is sending-only, which is right for " +
+      "donation mail but can't manage a list). RESEND_SEGMENT_ID: Audience → " +
+      "Segments → Create Segment, then copy its ID. Then redeploy: the " +
+      "footer is built ahead of time, so it only notices a new variable on " +
+      "the next deploy.",
   };
 }

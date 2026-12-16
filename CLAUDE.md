@@ -147,8 +147,11 @@ So:
   `/board/notify`, which drafts it from the newest Tiger News week. It is
   deliberately not automatic. The email markup is `src/lib/notify-email.ts`,
   pure so the board preview and the real send share it. On the live site the
-  signup (footer, `/notify`, pop-up) only renders when the three variables
-  are set; previews always show it (`notifySignupVisible`,
+  signup (footer, `/notify`, pop-up) only renders when the four variables
+  are set. **The list uses its own key, `RESEND_FULL_ACCESS_KEY`** (#291):
+  `RESEND_API_KEY` is Sending access only, which is right for donation mail
+  and which Resend refuses for contacts, segments and broadcasts. Don't
+  "simplify" them into one key; previews always show it (`notifySignupVisible`,
   `lib/notify-config.ts`). The **sign-up pop-up** (#290,
   `components/NotifyPopup.tsx`) waits for the cookie banner to be answered,
   and remembers its answer in the `slotab_notify` cookie **only with
