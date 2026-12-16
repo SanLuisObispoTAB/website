@@ -145,7 +145,10 @@ So:
   opt-in (`/api/notify/subscribe` emails a link; `/notify/confirm` adds the
   address). The weekly teaser is sent by a board member from
   `/board/notify`, which drafts it from the newest Tiger News week. It is
-  deliberately not automatic. The email markup is `src/lib/notify-email.ts`,
+  deliberately not automatic. The Monday Tiger News cloud task only *reminds*:
+  its push notification ends with "Update email ready" and the link once a new
+  week deploys (#294). Keep it a reminder, never a send. The email markup is
+  `src/lib/notify-email.ts`,
   pure so the board preview and the real send share it. On the live site the
   signup (footer, `/notify`, pop-up) only renders when the four variables
   are set. **The list uses its own key, `RESEND_FULL_ACCESS_KEY`** (#291):
