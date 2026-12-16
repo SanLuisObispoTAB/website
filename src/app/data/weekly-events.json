@@ -18,7 +18,7 @@
       "gid": "2052933233"
     }
   ],
-  "fetchedAt": "2026-12-15T11:03:59.489Z",
+  "fetchedAt": "2026-12-16T06:50:32.429Z",
   "events": [
     {
       "id": "weekly-2026-12-14-soccer-frosh-righetti",
@@ -159,19 +159,6 @@
       "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
-      "id": "weekly-2026-12-18-basketball-varsity-santa-barbara-toc-v-",
-      "category": "basketball",
-      "categoryLabel": "Girls Basketball",
-      "isSport": true,
-      "date": "2026-12-18T12:00:00",
-      "title": "Girls Basketball @ Santa Barbara TOC (V)",
-      "detail": "Santa Barbara · Varsity",
-      "isHome": false,
-      "opponent": "Santa Barbara TOC (V)",
-      "level": "Varsity",
-      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
-    },
-    {
       "id": "weekly-2026-12-18-soccer--sierra-pacific",
       "category": "soccer",
       "categoryLabel": "Girls Soccer",
@@ -181,6 +168,19 @@
       "detail": "SLOHS",
       "isHome": true,
       "opponent": "Sierra Pacific",
+      "sourceTab": "Weekly Athletics Scheule December 14 -  19"
+    },
+    {
+      "id": "weekly-2026-12-18-basketball-varsity-santa-barbara-toc-v-",
+      "category": "basketball",
+      "categoryLabel": "Girls Basketball",
+      "isSport": true,
+      "date": "2026-12-18T18:00:00",
+      "title": "Girls Basketball @ Santa Barbara TOC (V)",
+      "detail": "Santa Barbara · Varsity",
+      "isHome": false,
+      "opponent": "Santa Barbara TOC (V)",
+      "level": "Varsity",
       "sourceTab": "Weekly Athletics Scheule December 14 -  19"
     },
     {
