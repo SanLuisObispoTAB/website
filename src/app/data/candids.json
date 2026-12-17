@@ -1,0 +1,4 @@
+{
+  "note": "Informal photos: candids of athletes (-candid- in the filename) and shots of staff such as coaches, the AD and trainers (-staff-). Not game action and not the posed squad portrait; those stay in each team's file (#108). One entry per photo, tagged with the team page(s) it shows on; staff who serve every team (the AD, athletic trainers) have no team. Every entry records who cleared it, because candids show minors: see docs/candid-photo-drive.md. Edited at /admin → Candid Photos. See src/app/data/candids.ts.",
+  "photos": []
+}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ZoomablePhotos from "./ZoomablePhotos";
+import { candidsFor } from "../data/candids";
 import { minimumForDesignation } from "../data/sponsor-tiers";
 import { NewsRecap } from "./AthleticsNews";
 import { SourceList } from "./NewsSources";
@@ -223,6 +224,10 @@ export default function TeamPage({ team }: { team: Team }) {
   // Same for squad portraits.
   const teamPhotos: TeamPhoto[] =
     team.teamPhotos ?? (team.teamPhoto ? [{ photo: team.teamPhoto }] : []);
+  // Informal photos: athletes off the field, then the team's staff (#297).
+  // They live in data/candids.json, tagged by slug, not in the team file, and
+  // only cleared photos are in it. The section hides when there are none.
+  const candids = candidsFor(team.slug);
 
   // Roster rows, grouped into squads. A program may field one list (no
   // `squad` anywhere) or several; both render through the same path, the
@@ -377,6 +382,31 @@ export default function TeamPage({ team }: { team: Team }) {
                 photo: g.photo,
                 caption: g.caption,
                 alt: g.caption ?? `${team.name} action photo ${i + 1}`,
+              }))}
+            />
+          </div>
+        </section>
+      )}
+
+      {/* Off the field — candids and staff shots (#297). Separate from the
+          action gallery so #108 holds: the action slots stay game action. */}
+      {candids.length > 0 && (
+        <section className="slotab-section slotab-team-gallery-section">
+          <div className="slotab-container">
+            <div className="slotab-section-title">
+              <span className="slotab-kicker">Off the Field</span>
+              <h2>{team.name} behind the scenes</h2>
+            </div>
+            <ZoomablePhotos
+              variant="gallery"
+              items={candids.map((c, i) => ({
+                photo: c.photo,
+                caption: c.caption,
+                alt:
+                  c.caption ??
+                  (c.kind === "staff"
+                    ? `${team.name} coaching staff, photo ${i + 1}`
+                    : `${team.name} off the field, photo ${i + 1}`),
               }))}
             />
           </div>

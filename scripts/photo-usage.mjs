@@ -12,7 +12,11 @@
 //      bwpolo-teitge-2022.jpg are byte-different but pixel-identical, and both
 //      sat in the same gallery, so the page showed one photo twice (#112).
 //   3. DOES ANY ONE PAGE REPEAT A PHOTO?  Same file — or same image under two
-//      names — in a hero and its own gallery.
+//      names — in a hero and its own gallery, or in a team's candids.
+//   4. WHAT KIND OF PHOTOS DOES THE LIBRARY HOLD?  Action, posed portraits,
+//      candids and staff shots, read from the filename marker (#297,
+//      scripts/lib/photo-kinds.mjs). The library was almost all action and
+//      portraits; this is the count the candid photo drive is moving.
 //
 // Duplicate detection downscales each image to a 16x16 grayscale signature, so
 // it catches re-crops and re-exports, not just byte-identical copies.
@@ -25,6 +29,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, basename } from "node:path";
+import { photoKind } from "./lib/photo-kinds.mjs";
 
 const PHOTOS = "public/photos";
 const SEARCH_DIRS = ["src", "public/admin"];
@@ -64,7 +69,7 @@ function signature(file) {
 
 const rows = photos.map((f) => {
   const used = corpus.includes(`/photos/${f}`);
-  return { file: f, used, sig: signature(join(PHOTOS, f)) };
+  return { file: f, used, kind: photoKind(f), sig: signature(join(PHOTOS, f)) };
 });
 
 // --- unused -----------------------------------------------------------------
@@ -82,6 +87,8 @@ const dupes = [...bySig.values()].filter((g) => g.length > 1);
 // --- a single page using the same image twice -------------------------------
 const sigOf = new Map(rows.map((r) => [r.file, r.sig]));
 const TEAM_DIR = "src/app/data/teams";
+// Candids live in one catalog tagged by team slug (#297), not in the team file.
+const CANDIDS = JSON.parse(readFileSync("src/app/data/candids.json", "utf8")).photos ?? [];
 const repeats = [];
 for (const f of readdirSync(TEAM_DIR).filter((f) => f.endsWith(".json"))) {
   const t = JSON.parse(readFileSync(join(TEAM_DIR, f), "utf8"));
@@ -94,6 +101,9 @@ for (const f of readdirSync(TEAM_DIR).filter((f) => f.endsWith(".json"))) {
   );
   const portraits = t.teamPhotos ?? (t.teamPhoto ? [{ photo: t.teamPhoto }] : []);
   portraits.forEach((p, i) => slots.push([`teamPhotos[${i}]`, p.photo]));
+  CANDIDS.filter((c) => (c.teams ?? []).includes(t.slug)).forEach((c) =>
+    slots.push(["candids.json", c.photo]),
+  );
 
   const seen = new Map();
   for (const [slot, path] of slots) {
@@ -115,6 +125,36 @@ const onlyUnused = process.argv.includes("--unused");
 
 console.log(`\nPhoto library: ${photos.length} files in ${PHOTOS}`);
 console.log(`  used: ${rows.length - unused.length}   unused: ${unused.length}\n`);
+
+// --- by kind (#297) -----------------------------------------------------------
+const KINDS = [
+  ["action", "game action (no marker)"],
+  ["portrait", "posed squad portraits (-team-)"],
+  ["candid", "candids, athletes in frame (-candid-)"],
+  ["staff", "staff: coaches, AD, trainers (-staff-)"],
+  ["other", "site art and pre-convention names"],
+];
+console.log("BY KIND — read from the filename marker:");
+for (const [k, label] of KINDS) {
+  const of = rows.filter((r) => r.kind === k);
+  const idle = of.filter((r) => !r.used).length;
+  console.log(
+    `  ${String(of.length).padStart(4)}  ${label.padEnd(42)}${idle ? `${idle} unused` : ""}`,
+  );
+}
+const informal = rows.filter((r) => r.kind === "candid" || r.kind === "staff");
+console.log(`\nCANDIDS AND STAFF SHOTS (${informal.length}):`);
+if (informal.length === 0) console.log("  none yet — see docs/candid-photo-drive.md");
+for (const r of informal) {
+  const placed = CANDIDS.find((c) => basename(c.photo ?? "") === r.file);
+  const where = placed
+    ? `candids.json → ${(placed.teams ?? []).join(", ") || "department-wide"}`
+    : r.used
+      ? "on the site (team file)"
+      : "in the library, not placed";
+  console.log(`  ${r.file.padEnd(40)} ${r.kind.padEnd(7)} ${where}`);
+}
+console.log("");
 
 console.log(`UNUSED (${unused.length}) — in the library, referenced nowhere:`);
 if (unused.length === 0) console.log("  none");

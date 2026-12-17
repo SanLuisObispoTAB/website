@@ -5,6 +5,11 @@
 // portraits, action shots, liaisons, rosters, captains, wishlists — and writes the result to
 // `docs/team-page-gaps.md` so the board has one list to work from.
 //
+// It also tracks the candid photo drive (#297): how many informal athlete
+// shots and staff shots each team has. Those two columns are counted but do
+// not decide "Fully complete": a page reads fine without them (the section
+// hides), and they are a collection effort, not a page requirement.
+//
 // WHY THIS EXISTS: /teams/cross-country is the reference page (decisions
 // #108, #109) — head coaches with roles and bios, assistants listed, a
 // labelled squad portrait, and action shots only in the action slots. The
@@ -24,8 +29,10 @@
 
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { photoKind, isActionKind } from "./lib/photo-kinds.mjs";
 
 const TEAM_DIR = "src/app/data/teams";
+const CANDIDS = JSON.parse(readFileSync("src/app/data/candids.json", "utf8")).photos ?? [];
 const OUT = "docs/team-page-gaps.md";
 
 /** Held to a lower bar — too large/complex for the single-squad template. */
@@ -48,9 +55,10 @@ const EXPECTED_SQUADS = {
  *  team file is a violation even though TeamPage would not render it. */
 const ROSTER_FIELDS = new Set(["name", "year", "squad"]);
 
-/** A posed squad portrait sitting in an action slot. Portraits are named
- *  with a `-team-` segment by the photo convention in CLAUDE.md. */
-const isPortrait = (p) => typeof p === "string" && /-team[-.]/.test(p);
+/** Anything but game action sitting in an action slot (#108): a posed
+ *  `-team-` portrait, or a `-candid-` / `-staff-` shot (#297). The kind is
+ *  read from the filename marker; see scripts/lib/photo-kinds.mjs. */
+const notAction = (p) => typeof p === "string" && !isActionKind(p);
 
 function loadTeams() {
   return readdirSync(TEAM_DIR)
@@ -64,7 +72,7 @@ function assess(t) {
   const portraits =
     t.teamPhotos ?? (t.teamPhoto ? [{ photo: t.teamPhoto }] : []);
   // Gallery entries are either a bare path or { photo, caption } — normalise
-  // to paths, or `isPortrait` silently passes an object and the "no posed
+  // to paths, or `notAction` silently passes an object and the "no posed
   // portraits in action slots" rule (#108) stops catching anything.
   const gallery = (t.gallery ?? []).map((g) =>
     typeof g === "string" ? g : g.photo,
@@ -89,6 +97,15 @@ function assess(t) {
     (sq) => !haveLabels.has(sq.toLowerCase()),
   );
 
+  // Candid photo drive (#297). Candids come only from the catalog; a staff
+  // shot counts wherever the page shows it, since a posed staff group photo
+  // (cross country's state-meet staff) rightly sits in teamPhotos.
+  const tagged = CANDIDS.filter((c) => (c.teams ?? []).includes(t.slug));
+  const candids = tagged.filter((c) => photoKind(c.photo) === "candid").length;
+  const staffShots =
+    tagged.filter((c) => photoKind(c.photo) === "staff").length +
+    portraits.filter((p) => photoKind(p.photo) === "staff").length;
+
   return {
     slug: t.slug,
     name: t.name,
@@ -106,15 +123,17 @@ function assess(t) {
       roster: roster.length === 0,
       captains: (t.captains ?? []).length === 0,
       wishlist: (t.wishlist ?? []).length === 0,
+      candids: candids === 0,
+      "staff shot": staffShots === 0,
     },
     // Rule violations — these are bugs, not missing content.
     violations: [
-      ...(isPortrait(t.heroPhoto)
-        ? [`heroPhoto is a posed portrait (${t.heroPhoto})`]
+      ...(notAction(t.heroPhoto)
+        ? [`heroPhoto is a ${photoKind(t.heroPhoto)} shot, not action (${t.heroPhoto})`]
         : []),
       ...gallery
-        .filter(isPortrait)
-        .map((g) => `gallery contains a posed portrait (${g})`),
+        .filter(notAction)
+        .map((g) => `gallery contains a ${photoKind(g)} shot, not action (${g})`),
       ...(extraRosterFields.length
         ? [
             `roster carries fields beyond name + grade (${extraRosterFields.join(", ")}) — strip them at intake`,
@@ -136,6 +155,8 @@ function assess(t) {
       portraits: portraits.length,
       liaisons: liaisons.length,
       roster: roster.length,
+      candids,
+      staff: staffShots,
     },
   };
 }
@@ -155,10 +176,15 @@ const FIELDS = [
   "roster",
   "captains",
   "wishlist",
+  "candids",
+  "staff shot",
 ];
 
+/** Tracked for the candid photo drive (#297), not part of "Fully complete". */
+const DRIVE = new Set(["candids", "staff shot"]);
+
 function table(rows) {
-  const head = `| Team | ${FIELDS.join(" | ")} |`;
+  const head = `| Team | ${FIELDS.map((f) => (DRIVE.has(f) ? `${f} †` : f)).join(" | ")} |`;
   const sep = `|---|${FIELDS.map(() => "---").join("|")}|`;
   const body = rows.map(
     (t) =>
@@ -169,7 +195,9 @@ function table(rows) {
   return [head, sep, ...body].join("\n");
 }
 
-const complete = standard.filter((t) => !Object.values(t.missing).some(Boolean));
+const complete = standard.filter(
+  (t) => !FIELDS.some((f) => !DRIVE.has(f) && t.missing[f]),
+);
 const tally = Object.fromEntries(
   FIELDS.map((f) => [f, standard.filter((t) => t.missing[f]).length]),
 );
@@ -190,15 +218,21 @@ lines.push(
   "**Rosters are name + grade only** (AD approval 2026-09-29, decision #235). Strip jersey numbers, positions and student IDs at intake; the audit flags any that reach a team file.",
 );
 lines.push("");
+lines.push(
+  "**Candids and staff shots** (decision #297) are informal photos: athletes off the field, and coaches, the AD and trainers. They live in `src/app/data/candids.json`, and each needs a recorded clearance before it goes up (`docs/candid-photo-drive.md`). The two † columns track that collection drive and do not count toward *Fully complete*.",
+);
+lines.push("");
 lines.push(`## Standard teams (${standard.length})`);
 lines.push("");
 lines.push(table(standard));
+lines.push("");
+lines.push("† Candid photo drive (#297): tracked, not required for *Fully complete*.");
 lines.push("");
 lines.push("### What's missing, by count");
 lines.push("");
 for (const [f, n] of Object.entries(tally).sort((a, b) => b[1] - a[1])) {
   lines.push(
-    `- **${f}** — missing on ${n} of ${standard.length} teams${n === 0 ? " ✅" : ""}`,
+    `- **${f}**${DRIVE.has(f) ? " †" : ""} — missing on ${n} of ${standard.length} teams${n === 0 ? " ✅" : ""}`,
   );
 }
 lines.push("");
@@ -213,13 +247,17 @@ lines.push("");
 lines.push("### Per team");
 lines.push("");
 for (const t of standard) {
-  const miss = FIELDS.filter((f) => t.missing[f]);
+  const miss = FIELDS.filter((f) => !DRIVE.has(f) && t.missing[f]);
+  const drive = FIELDS.filter((f) => DRIVE.has(f) && t.missing[f]);
   lines.push(
     `- \`${t.slug}\` — ${miss.length ? `needs **${miss.join("**, **")}**` : "complete ✅"}` +
+      (drive.length ? ` · photo drive: no ${drive.join(", no ")}` : "") +
       ` _(${t.counts.coaches} head coach${t.counts.coaches === 1 ? "" : "es"}, ` +
       `${t.counts.assistants} assistant${t.counts.assistants === 1 ? "" : "s"}, ` +
       `${t.counts.gallery} action shot${t.counts.gallery === 1 ? "" : "s"}, ` +
       `${t.counts.portraits} portrait${t.counts.portraits === 1 ? "" : "s"}, ` +
+      `${t.counts.candids} candid${t.counts.candids === 1 ? "" : "s"}, ` +
+      `${t.counts.staff} staff shot${t.counts.staff === 1 ? "" : "s"}, ` +
       `${t.counts.roster} on roster)_`,
   );
 }
@@ -231,6 +269,17 @@ lines.push(
 );
 lines.push("");
 lines.push(table(large));
+lines.push("");
+lines.push("## Department-wide staff shots");
+lines.push("");
+const deptStaff = CANDIDS.filter(
+  (c) => photoKind(c.photo) === "staff" && !(c.teams ?? []).length,
+);
+lines.push(
+  deptStaff.length
+    ? `${deptStaff.length} in \`candids.json\` with no team (the AD, athletic trainers): ${deptStaff.map((c) => `\`${c.photo.split("/").pop()}\``).join(", ")}.`
+    : "None yet. The AD and the athletic trainers serve every team, so their photos are named `cathletics-staff-<moment>.jpg` and go in `candids.json` with no team.",
+);
 lines.push("");
 lines.push("## Missing squad photos");
 lines.push("");
@@ -253,7 +302,7 @@ lines.push("## Rule violations");
 lines.push("");
 if (violations.length === 0) {
   lines.push(
-    "None. No posed portrait is sitting in an action slot, no page shows the same photo twice, and every roster is name + grade only.",
+    "None. No posed portrait, candid or staff shot is sitting in an action slot, no page shows the same photo twice, and every roster is name + grade only.",
   );
 } else {
   for (const t of violations) {
@@ -274,7 +323,7 @@ console.log(`\nStandard teams: ${standard.length}   Large programs: ${large.leng
 console.log(`Fully complete: ${complete.length}/${standard.length}\n`);
 for (const [f, n] of Object.entries(tally).sort((a, b) => b[1] - a[1])) {
   const bar = "█".repeat(n).padEnd(standard.length, "·");
-  console.log(`  ${f.padEnd(16)} ${bar} ${n} missing`);
+  console.log(`  ${f.padEnd(16)} ${bar} ${n} missing${DRIVE.has(f) ? "  (photo drive, #297)" : ""}`);
 }
 if (squadGaps.length) {
   console.log(`\nMissing squad photos:`);
@@ -286,6 +335,6 @@ if (violations.length) {
   for (const t of violations)
     for (const v of t.violations) console.log(`   ${t.slug}: ${v}`);
 } else {
-  console.log("\n✓ No rule violations — no portraits in action slots, rosters name + grade only.");
+  console.log("\n✓ No rule violations — only action shots in action slots, rosters name + grade only.");
 }
 console.log("");

@@ -548,6 +548,80 @@ collections:
                   - { name: body, label: "Text", widget: text }
 
   # ---------------------------------------------------------------
+  # Candid Photos — informal shots of athletes and staff (#297)
+  # ---------------------------------------------------------------
+  - name: candids
+    label: "Candid Photos"
+    files:
+      - name: candids
+        label: "Candid & Staff Photos"
+        file: "src/app/data/candids.json"
+        description: "Informal photos: athletes off the field (warm-ups, bus rides, team dinners) and staff (coaches, the AD, trainers). Shows in an 'Off the Field' section on each tagged team page. Game action and the posed team photo do NOT go here. Before adding a photo of students, read docs/candid-photo-drive.md: someone has to have cleared it, and you record who."
+        fields:
+          - { name: note, label: "Internal note (not shown on the site)", widget: hidden, required: false }
+          - name: photos
+            label: "Photos"
+            label_singular: "Photo"
+            widget: list
+            summary: "{{fields.photo}}"
+            fields:
+              - {
+                  name: photo,
+                  label: "Photo path",
+                  widget: string,
+                  pattern: ['^/photos/[^/]+-(candid|staff)(-[^/]+)?\.(jpg|png)$', "Must be a /photos/ file named with -candid- (athletes in it) or -staff- (staff only), e.g. /photos/gvball-candid-bus-to-state.jpg"],
+                  hint: "The photo must already be in the library: new photos go through photo-inbox and npm run photo-intake first, which resizes them. Ask the webmaster if you have a photo to add.",
+                }
+              - name: teams
+                label: "Team page(s)"
+                widget: select
+                multiple: true
+                required: false
+                hint: "Pick the team(s) it should show on. Leave empty for staff who serve every team, such as the AD or the athletic trainers."
+                options:
+                  - { label: "Boys Football", value: "football" }
+                  - { label: "Girls Volleyball", value: "girls-volleyball" }
+                  - { label: "Boys Baseball", value: "baseball" }
+                  - { label: "Co-ed Track & Field", value: "track-field" }
+                  - { label: "Girls Softball", value: "softball" }
+                  - { label: "Boys Volleyball", value: "boys-volleyball" }
+                  - { label: "Girls Beach Volleyball", value: "beach-volleyball" }
+                  - { label: "Boys Tennis", value: "boys-tennis" }
+                  - { label: "Girls Tennis", value: "girls-tennis" }
+                  - { label: "Boys Swim & Dive", value: "boys-swim-dive" }
+                  - { label: "Girls Swim & Dive", value: "girls-swim-dive" }
+                  - { label: "Boys Water Polo", value: "boys-water-polo" }
+                  - { label: "Girls Water Polo", value: "girls-water-polo" }
+                  - { label: "Boys Basketball", value: "boys-basketball" }
+                  - { label: "Girls Basketball", value: "girls-basketball" }
+                  - { label: "Boys Soccer", value: "boys-soccer" }
+                  - { label: "Girls Soccer", value: "girls-soccer" }
+                  - { label: "Co-ed Cross Country", value: "cross-country" }
+                  - { label: "Boys Golf", value: "boys-golf" }
+                  - { label: "Girls Golf", value: "girls-golf" }
+                  - { label: "Boys Wrestling", value: "boys-wrestling" }
+                  - { label: "Girls Wrestling", value: "girls-wrestling" }
+                  - { label: "Girls Flag Football", value: "flag-football" }
+                  - { label: "Girls STUNT", value: "stunt" }
+                  - { label: "Tiger Cheer", value: "cheer" }
+                  - { label: "Dance Team", value: "dance" }
+                  - { label: "Tiger Winter Cheer", value: "winter-cheer" }
+                  - { label: "Traditional Competitive Cheer", value: "competitive-cheer" }
+              - {
+                  name: caption,
+                  label: "Caption (optional)",
+                  widget: string,
+                  required: false,
+                  hint: "Describe the moment. Name a student only as the roster would (name and grade), and only if the clearance below covers it.",
+                }
+              - {
+                  name: cleared,
+                  label: "Cleared by (not shown on the site)",
+                  widget: string,
+                  hint: "Who said this photo can go up, and when, e.g. Coach Heptig, 2026-12-20. Required: it is the record that the consent check in docs/candid-photo-drive.md happened.",
+                }
+
+  # ---------------------------------------------------------------
   # Teams — per-sport pages
   # ---------------------------------------------------------------
   - name: teams_index

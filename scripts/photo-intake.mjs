@@ -27,6 +27,10 @@
 // CONVENTION (see CLAUDE.md): <b|g|c><sport>-<descriptor>.<jpg|png>
 //   b/g/c = boys / girls / co-ed. Lowercase, except established sport tokens
 //   like `XC`. Examples: gvball-ahopple.jpg, bXC-team-2025.jpg, ctrack-2.jpg.
+//   A marker word after the sport says what kind of photo it is (#297):
+//   -team- posed portrait, -candid- informal with athletes in it, -staff-
+//   coaches / AD / trainers. Department-wide staff: cathletics-staff-<x>.jpg.
+//   See scripts/lib/photo-kinds.mjs.
 //
 // Requires ImageMagick (`magick`) on PATH — already the repo's standard for
 // photo work (CLAUDE.md documents the resize incantation).
@@ -37,6 +41,7 @@ import crypto from "node:crypto";
 import * as readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { photoKind, CANDID, STAFF } from "./lib/photo-kinds.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -47,7 +52,11 @@ const PHOTOS = path.join(REPO_ROOT, "public/photos");
 // to the CDN in every deployment, and the site only ever serves 1200px copies.
 const ORIGINALS = path.join(REPO_ROOT, "archive/photos/originals");
 
-const IMAGE_EXT = new Set([".jpg", ".jpeg", ".png"]);
+// .heic/.heif: iPhones save photos as HEIC by default, and the candid photo
+// drive (#297) asks parents for originals, so HEIC is what most of them will
+// send. ImageMagick reads it; it is converted to .jpg on the way out. Before
+// this, a HEIC drop was silently skipped: not listed, not flagged.
+const IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".heic", ".heif"]);
 const TARGET_WIDTH = 1200;
 const JPEG_QUALITY = 82;
 
@@ -140,6 +149,20 @@ function nameProblems(filename) {
   } else if (!/^[bgc]/.test(base)) {
     problems.push("must start with b, g, or c (boys/girls/co-ed)");
   }
+
+  // Kind markers (#297). A bare `ggolf-candid.jpg` gives the next person
+  // nothing to tell two candids apart by, so a marker needs a descriptor
+  // after it. Two markers is a question the name has to answer: any
+  // identifiable athlete makes it a candid, and the stricter consent check
+  // applies (docs/candid-photo-drive.md).
+  if (CANDID.test(filename) && STAFF.test(filename)) {
+    problems.push("pick one of -candid- / -staff- (any athlete in frame → -candid-)");
+  }
+  for (const [re, word] of [[CANDID, "candid"], [STAFF, "staff"]]) {
+    if (re.test(filename) && new RegExp(`-${word}$`, "i").test(base)) {
+      problems.push(`add a descriptor after -${word}- (the moment, not the athlete's name)`);
+    }
+  }
   return problems;
 }
 
@@ -167,6 +190,7 @@ const SPORT_RULES = [
   [/basket|\bbball\b/i, "bball"],
   [/volley|\bv-?ball\b|\b[bg]v\b/i, "vball"],
   [/foot.?ball/i, "fball"],
+  [/golf/i, "golf"],
 ];
 
 // Sports with an inherent/established prefix (single-gender or co-ed) so we can
@@ -188,6 +212,25 @@ function detectSport(name) {
   return null;
 }
 
+// Kind keywords (#297). Phone filenames (IMG_1234.jpg) carry none of these,
+// so usually the person picks the kind by typing the marker; the hint line at
+// the top of --rename lists them. Candid wins when both match: a coach at the
+// team dinner has athletes in frame, and that is what decides the consent
+// check (docs/candid-photo-drive.md). On-field celebrations stay action shots
+// (gsoccer-celebration.jpg), so "celebrat" is deliberately not a keyword.
+const CANDID_WORDS = /candid|\bbus\b|dinner|banquet|warm.?up|practice|locker|bonding|selfie|senior.?night|pasta.?feed/i;
+const STAFF_WORDS = /coach|staff|trainer|athletic.?director/i;
+// The AD and athletic trainers serve every team, so with no sport in the name
+// they get the department pseudo-sport: cathletics-staff-<descriptor>.
+const DEPT_WORDS = /trainer|athletic.?director/i;
+const DEPT_CODES = /\bAD\b|\bATC\b/; // case-sensitive on purpose
+
+function detectKind(name) {
+  if (CANDID_WORDS.test(name)) return "candid";
+  if (STAFF_WORDS.test(name) || DEPT_CODES.test(name)) return "staff";
+  return null;
+}
+
 function detectGender(name) {
   if (/\bgirls?\b|\bwomen|\bgv\b|\bgten\b|\bgw\b/i.test(name)) return "g";
   if (/\bboys?\b|\bmen\b|\bmens\b|\bbv\b|\bbten\b|\bbw\b/i.test(name)) return "b";
@@ -204,11 +247,11 @@ function slugifyDescriptor(name) {
     .replace(/\b\d{5,}\b/g, " ") // long sequence/camera codes
     .replace(/[_#]/g, " ")
     .replace(
-      /\b(slohs|slo|hs|high|school|varsity|jv|frosh|team|edited?|copy|final|photo|pic|picture|image|girls?|boys?|womens?|mens?|co-?ed)\b/gi,
+      /\b(slohs|slo|hs|high|school|varsity|jv|frosh|team|edited?|copy|final|photo|pic|picture|image|girls?|boys?|womens?|mens?|co-?ed|candid|staff)\b/gi,
       " ",
     )
     .replace(
-      /\b(foot|basket|base|soft|volley|beach|water|polo|wpolo|wrestl\w*|tennis|soccer|swim\w*|div\w*|golf|track|cross|country|xc|cheer\w*|comp|stunt|dance|lacrosse|lax|field|hockey|flag|ball)\b/gi,
+      /\b(foot|basket|base|soft|volley|beach|water|polo|wpolo|wrestl\w*|tennis|soccer|swim\w*|div\w*|golf|track|cross|country|xc|cheer\w*|comp|stunt|dance|lacrosse|lax|field|hockey|flag|ball|(foot|basket|base|soft|volley)ball)\b/gi,
       " ",
     )
     .replace(/[^a-z0-9]+/gi, "-")
@@ -219,19 +262,26 @@ function slugifyDescriptor(name) {
 // Returns { prefix, sport, descriptor, suggestion } — suggestion is "" when we
 // can't determine prefix+sport (user must type the whole thing).
 function suggestName(name) {
-  const sport = detectSport(name);
+  let sport = detectSport(name);
   let prefix = detectGender(name);
   if (!prefix && sport) prefix = FIXED_PREFIX[sport] ?? null;
+  const kind = detectKind(name);
+  if (kind === "staff" && !sport && (DEPT_WORDS.test(name) || DEPT_CODES.test(name))) {
+    prefix = "c";
+    sport = "athletics";
+  }
   const descriptor = slugifyDescriptor(name);
-  const suggestion = prefix && sport ? `${prefix}${sport}-${descriptor || ""}` : "";
-  return { prefix, sport, descriptor, suggestion };
+  const marker = kind ? `${kind}-` : "";
+  const suggestion = prefix && sport ? `${prefix}${sport}-${marker}${descriptor || ""}` : "";
+  return { prefix, sport, kind, descriptor, suggestion };
 }
 
-// Normalize an inbox filename to its published name (.jpeg → .jpg).
+// Normalize an inbox filename to its published name (.jpeg, .heic → .jpg).
 function publishedName(filename) {
   const ext = path.extname(filename);
   const base = path.basename(filename, ext);
-  const normExt = ext.toLowerCase() === ".jpeg" ? ".jpg" : ext.toLowerCase();
+  const lower = ext.toLowerCase();
+  const normExt = [".jpeg", ".heic", ".heif"].includes(lower) ? ".jpg" : lower;
   return `${base}${normExt}`;
 }
 
@@ -296,7 +346,14 @@ if (RENAME) {
   } else {
     console.log(
       c.bold(`\nRename ${candidates.length} misnamed drop(s)`) +
-        c.dim("  — Enter accepts the suggestion · type a name to override · 's' skips\n"),
+        c.dim("  — Enter accepts the suggestion · type a name to override · 's' skips"),
+    );
+    console.log(
+      c.dim(
+        "  Kind marker after the sport (#297): none = game action · -team- posed portrait ·\n" +
+          "  -candid- informal, any athlete in frame · -staff- coaches/AD/trainers only\n" +
+          "  (department-wide: cathletics-staff-<descriptor>). Describe the moment, not the athlete.\n",
+      ),
     );
     const rl = readline.createInterface({
       input: process.stdin,
@@ -346,7 +403,12 @@ if (RENAME) {
           }
         }
         if (!path.extname(answer)) answer += ".jpg";
-        const finalName = publishedName(answer);
+        // A HEIC file keeps its extension in the inbox, so the file says what
+        // it holds; --process writes it out as .jpg.
+        const srcExt = path.extname(src).toLowerCase();
+        const finalName = [".heic", ".heif"].includes(srcExt)
+          ? `${path.basename(answer, path.extname(answer))}${srcExt}`
+          : publishedName(answer);
         const probs = nameProblems(finalName);
         if (probs.length) {
           console.log(c.red(`    ✗ ${probs.join("; ")} — try again`));
@@ -395,7 +457,13 @@ for (const src of drops.sort()) {
     label = c.yellow(`NAME EXISTS (different content) → public/photos/${pub} — rename or --force`);
     action = "name-clash";
   } else {
-    label = c.green(`READY → public/photos/${pub}`);
+    const kind = photoKind(pub);
+    label =
+      c.green(`READY → public/photos/${pub}`) +
+      c.dim(` (${kind})`) +
+      (kind === "candid" || kind === "staff"
+        ? c.dim(`\n    record who cleared it when you add it to candids.json (docs/candid-photo-drive.md)`)
+        : "");
     action = "ready";
   }
 

@@ -18,18 +18,24 @@
 //      and each team file's slug matches its filename (decision #74).
 //   4. No donor wall lists the same name twice. "Sofia & Nathaniel" sat on
 //      /membership twice from 2026-08-28 until #284.
-//   5. Team action slots hold action shots: no posed "-team-" portrait in
-//      heroPhoto or gallery, and heroPhoto is never the teamPhoto (#108).
+//   5. Team action slots hold action shots: no posed "-team-" portrait, and
+//      no "-candid-" or "-staff-" shot, in heroPhoto or gallery, and
+//      heroPhoto is never the teamPhoto (#108, #297).
 //   6. "Also in the News" (news-sources.json, #299): every link goes to an
 //      allowed site over https, carries no copied article text, and names
 //      only real team slugs. The Monday publish step runs this same check
 //      before it pushes, and the board can also edit the file at /admin.
+//   7. The candid catalog (candids.json, #297) holds only candid and staff
+//      photos, each tagged with real team slugs and carrying a `cleared`
+//      record of who approved it. Candids show minors; an entry nobody
+//      cleared is the one mistake this file must never ship.
 //
 // Exit code 1 with a list of problems if anything fails; 0 otherwise.
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, basename } from "node:path";
 import { hostAllowed, itemProblems } from "./news-sources-lib.mjs";
+import { photoKind, isActionKind } from "./lib/photo-kinds.mjs";
 
 const DATA = "src/app/data";
 const problems = [];
@@ -91,12 +97,38 @@ for (const [file, team] of data) {
     ...(team.gallery ?? []).map((g, i) => [`gallery[${i}]`, photoPath(g)]),
   ].filter(([, p]) => p);
   for (const [slot, p] of actionSlots)
-    if (/-team-/.test(basename(p)))
-      fail(file, `${slot} is a posed portrait (${basename(p)}); action slots take action shots only (#108)`);
+    if (!isActionKind(p))
+      fail(
+        file,
+        `${slot} is a ${photoKind(p)} shot (${basename(p)}); action slots take action shots only (#108)` +
+          (photoKind(p) === "portrait" ? "" : ". Candids and staff shots go in candids.json (#297)"),
+      );
 
   const portraits = [team.teamPhoto, ...(team.teamPhotos ?? []).map(photoPath)].filter(Boolean);
   if (team.heroPhoto && portraits.includes(team.heroPhoto))
     fail(file, `heroPhoto and a team photo are the same file (${team.heroPhoto}), so the page shows it twice (#108)`);
+}
+
+// --- 7. the candid catalog --------------------------------------------------
+{
+  const an = (k) => (/^[aeiou]/.test(k) ? `an ${k}` : `a ${k}`);
+  const file = join(DATA, "candids.json");
+  const slugs = new Set((teamsIndex?.teams ?? []).map((t) => t.slug));
+  const seen = new Set();
+  for (const [i, c] of (data.get(file)?.photos ?? []).entries()) {
+    const at = `photos[${i}]`;
+    const kind = c.photo ? photoKind(c.photo) : null;
+    if (kind !== "candid" && kind !== "staff")
+      fail(file, `${at} (${c.photo}) is ${kind ? an(kind) : "a missing"} photo; only -candid- and -staff- files go here (#297)`);
+    if (seen.has(c.photo)) fail(file, `${at} lists ${c.photo} twice`);
+    seen.add(c.photo);
+    for (const slug of c.teams ?? [])
+      if (!slugs.has(slug)) fail(file, `${at} is tagged "${slug}", which is not a slug in teams.json`);
+    if (!String(c.cleared ?? "").trim())
+      fail(file, `${at} (${c.photo}) has no "cleared" record: say who approved it and when (docs/candid-photo-drive.md)`);
+    if (kind === "candid" && !(c.teams ?? []).length)
+      fail(file, `${at} is a candid of athletes with no team; only department-wide staff go untagged`);
+  }
 }
 
 // --- 4. no donor wall lists a name twice ------------------------------------
@@ -142,5 +174,6 @@ if (problems.length) {
 }
 console.log(
   `check-data: ok — ${data.size} data files parse, ${assetRefs} asset paths resolve, ` +
-    `team pages wired, donor walls have no duplicates, news links follow the rules.`,
+    `team pages wired, donor walls have no duplicates, news links follow the rules, ` +
+    `candids cleared.`,
 );

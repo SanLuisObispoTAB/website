@@ -39,7 +39,8 @@ the wrong order is a factual error about a person. Output is named
 
 ## Workflow
 
-1. Drop image files (`.jpg` / `.jpeg` / `.png`) into this folder.
+1. Drop image files (`.jpg` / `.jpeg` / `.png`, or iPhone `.heic`, which is
+   converted to `.jpg`) into this folder.
 2. Audit them:
    ```
    npm run photo-intake
@@ -65,6 +66,28 @@ the wrong order is a factual error about a person. Output is named
 4. `git status public/photos/`, eyeball the results, then commit. Wire a photo
    into the site via `src/app/data/team-photos.ts` (index/carousel) or a team
    JSON's `teamPhoto` / `heroPhoto` (`src/app/data/teams/<slug>.json`).
+   Candids and staff shots go in `src/app/data/candids.json` instead, with
+   who cleared them (see below).
+5. `npm run photo-usage` to catch a re-export of a photo already in the
+   library under a new name.
+
+## Candids and staff shots (#297)
+
+Informal photos get a marker word right after the sport, so the name says
+what kind of photo it is:
+
+| Kind | Name | Goes in |
+|---|---|---|
+| Game action | `gvball-ahopple.jpg` (no marker) | `heroPhoto`, `gallery` |
+| Posed squad portrait | `bfball-varsity-team-2025.jpg` | `teamPhoto(s)` |
+| Candid: informal, any athlete in frame | `gswim-candid-pool-float.jpg` | `candids.json` |
+| Staff: coaches, AD, trainers, no athlete identifiable | `cXC-staff-state-2025.jpg` | `candids.json` (or `teamPhotos` if posed) |
+| Department-wide staff (AD, athletic trainers) | `cathletics-staff-<moment>.jpg` | `candids.json`, no team |
+
+Describe the moment, not the athlete: `-candid-bus-to-state`, never a
+student's name. A filename is public, and git keeps it forever. Before a
+candid goes on the site, read `docs/candid-photo-drive.md`: it needs a
+recorded clearance.
 
 ## Flags
 

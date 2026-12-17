@@ -83,6 +83,25 @@ So:
   basketball so baseball took a longer prefix), `wpolo`, `XC`, etc.
   Resize new photos to 1200px wide / 82% JPEG quality / metadata
   stripped via `magick <src> -resize 1200x\\> -quality 82 -strip <dst>`.
+  **A marker word after the sport names the kind** (decision #297):
+  none = game action, `-team-` = posed squad portrait, `-candid-` =
+  informal with any athlete identifiable (`gswim-candid-pool-float.jpg`),
+  `-staff-` = coaches, the AD, trainers with no athlete in frame
+  (`cXC-staff-state-2025.jpg`; department-wide staff:
+  `cathletics-staff-<moment>.jpg`). Describe the moment, never a
+  student's name: filenames are public and git keeps them. The scripts
+  read the kind through `scripts/lib/photo-kinds.mjs`.
+- **Candids and staff shots live in `src/app/data/candids.json`**
+  (#297, #298), one catalog tagged by team slug like Athletics News, not
+  in the team files. They render as "Off the Field" on each tagged team
+  page (hidden when empty); other features get them from
+  `src/app/data/candids.ts` (`candidsFor(slug, kind?)`,
+  `departmentStaffPhotos()`). **Every entry needs `cleared`** (who
+  approved it, and when): candids show minors, the head coach clears each
+  one, and `check-data` fails without the record. Clear a photo *before*
+  importing it, because everything in `public/photos/` is served by URL.
+  Rules, the request to families, and the open questions:
+  `docs/candid-photo-drive.md`.
 - **New photos go through `photo-inbox/`** (gitignored), not straight
   into `public/photos/`. Drop files there, then `npm run photo-intake`
   to audit (dup-check, name-convention check, dims),
@@ -120,11 +139,13 @@ So:
   should have a page; show its action shots in the `gallery`.
 - **Action slots take action shots only** (decision #108). `heroPhoto`
   and `gallery` are for real in-game photos; posed squad portraits go in
-  `teamPhoto`/`teamPhotos`. **If a team has no action shot, leave the
-  slot empty** — `gallery` empty hides the whole "In Action" section,
-  and an empty `heroPhoto` renders a plain black band (the
-  `.slotab-team-hero.no-photo` rule, needed because the hero text is
-  white and would vanish over the cream page). Never put a `-team-`
+  `teamPhoto`/`teamPhotos`, and candid or staff shots in `candids.json`
+  (#297; `check-data` keeps all of them out of the action slots).
+  **If a team has no action shot, leave the slot empty** — `gallery`
+  empty hides the whole "In Action" section, and an empty `heroPhoto`
+  renders a plain black band (the `.slotab-team-hero.no-photo` rule,
+  needed because the hero text is white and would vanish over the
+  cream page). Never put a `-team-`
   portrait in an action slot to fill space, and never use the same file
   for `heroPhoto` and `teamPhoto` — that shows one photo twice. Audit
   with: `grep -l '"heroPhoto".*-team' src/app/data/teams/*.json`.
