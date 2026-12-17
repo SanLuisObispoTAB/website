@@ -21,6 +21,9 @@ export type Teaser = {
   /** Site-relative path under /photos, e.g. "/photos/bwrestling-action.jpg". */
   photo: string;
   photoAlt: string;
+  /** Optional second photo, after the text (#300). Empty or absent: none. */
+  photo2?: string;
+  photo2Alt?: string;
   /** Absolute URL on the site the button and photo link to. */
   link: string;
   /** Button label, without the arrow. */
@@ -173,6 +176,7 @@ export function composeTeaserHtml(t: Teaser, opts: TeaserOpts): string {
 ${t.kicker ? `<div style="font-family:${MONO};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${C.goldText};">${escapeHtml(t.kicker)}</div>` : ""}
 <h1 style="margin:10px 0 14px;font-family:${SERIF};font-size:28px;line-height:1.2;font-weight:bold;color:${C.ink};">${escapeHtml(t.headline)}</h1>
 ${paragraphs(t.body, `margin:0 0 16px;font-family:${SANS};font-size:16px;line-height:1.6;color:${C.graphite};`)}
+${secondPhoto(t, opts.siteUrl)}
 <div style="height:8px;line-height:8px;font-size:0;">&nbsp;</div>
 ${button(t.link, t.cta)}
 </td></tr>`;
@@ -190,6 +194,14 @@ ${escapeHtml(CLUB_ADDRESS)}`;
     inner,
     footer,
   });
+}
+
+/** The second photo sits inside the text column, after the teaser and before
+ *  the button (#300): a second team from the week, so the email isn't one
+ *  photo and a wall of text. 536 = the 600px card less 32px padding a side. */
+function secondPhoto(t: Teaser, siteUrl: string): string {
+  if (!t.photo2 || !isAllowedPhoto(t.photo2)) return "";
+  return `<a href="${escapeHtml(t.link)}"><img src="${escapeHtml(`${siteUrl}${t.photo2}`)}" width="536" alt="${escapeHtml(t.photo2Alt ?? "")}" style="display:block;width:100%;max-width:536px;height:auto;border:0;margin:4px 0 20px;"></a>`;
 }
 
 export function composeTeaserText(t: Teaser, opts: TeaserOpts): string {

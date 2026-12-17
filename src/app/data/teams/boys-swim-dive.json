@@ -11,5 +11,11 @@
   "headCoach": {
     "name": "Grant East",
     "email": "geast@slcusd.org"
-  }
+  },
+  "externalLinks": [
+    {
+      "label": "Boys Swim on Instagram",
+      "url": "https://www.instagram.com/slohsboysswim/"
+    }
+  ]
 }

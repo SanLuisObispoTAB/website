@@ -1,0 +1,50 @@
+{
+  "follow": [
+    {
+      "name": "SLOHS Athletics on Instagram",
+      "url": "https://www.instagram.com/slohsathletics/",
+      "about": "The athletic department's own account: game days, results and team news."
+    },
+    {
+      "name": "Tiger News Network (TNN) on YouTube",
+      "url": "https://www.youtube.com/channel/UCXaQ-dg8puLPODUU5szes8Q",
+      "about": "SLO High's student broadcast: the daily show plus game coverage."
+    },
+    {
+      "name": "Expressions sports",
+      "url": "https://slohsexpressions.com/category/health-and-sports/",
+      "about": "The student newspaper's features on Tiger teams, including ones the press rarely covers."
+    },
+    {
+      "name": "SLOHS Digital Media on Instagram",
+      "url": "https://www.instagram.com/slohsdigitalmedia/",
+      "about": "Game clips from the school's Digital Media Pathway students."
+    },
+    {
+      "name": "KSBY Friday Night Highlights",
+      "url": "https://www.ksby.com/sports/friday-night-highlights",
+      "about": "Central Coast football highlights and scores every fall Friday."
+    },
+    {
+      "name": "CIF Central Section",
+      "url": "https://www.cifcs.org/",
+      "about": "Playoff brackets, section titles and academic team awards."
+    },
+    {
+      "name": "Watch live on Hudl",
+      "url": "/watch",
+      "about": "Selected home games, streamed from Holt Field, the Big Gym and the baseball and softball fields."
+    }
+  ],
+  "items": [
+    {
+      "date": "2026-11-12",
+      "kind": "note",
+      "outlet": "CIF Central Section",
+      "headline": "Flag Football second in the section for grades",
+      "body": "The CIF Central Section's Fall 2026-27 Academic Team Awards rank the Tigers' flag football team second in the section for grades, with a 3.69 team GPA behind Santa Ynez.",
+      "url": "https://www.cifcs.org/general/academicchamps",
+      "teams": ["flag-football"]
+    }
+  ]
+}

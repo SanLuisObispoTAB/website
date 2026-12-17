@@ -400,6 +400,82 @@ collections:
                       - { name: label, label: "Link text", widget: string }
                       - { name: url, label: "URL", widget: string }
 
+      - name: news_sources
+        label: "Also in the News"
+        file: "src/app/data/news-sources.json"
+        description: "Other coverage of Tiger teams, shown under each week on /news and on team pages, plus the 'Where to follow the Tigers' list at the foot of /news. Most links arrive through the Monday review issue on GitHub; add anything else here (Tribune stories, Hudl recaps, CIF honors). A link stores the outlet's headline and the link, never the article's text. A note is a fact in SLOTAB's own words with a link to its source. Links are only allowed to the sites listed in scripts/news-sources-lib.mjs; a save with any other site fails the data check."
+        fields:
+          - name: follow
+            label: "Where to follow the Tigers"
+            label_singular: "Place to follow"
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: "Name", widget: string }
+              - { name: url, label: "Link", widget: string, hint: "Full https:// address, or a page on this site such as /watch." }
+              - { name: about, label: "One line on what parents find there", widget: string }
+          - name: items
+            label: "Links and notes"
+            label_singular: "Link or note"
+            widget: list
+            summary: "{{fields.date}} · {{fields.outlet}} · {{fields.headline}}"
+            fields:
+              - { name: date, label: "Published", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true, hint: "The day the outlet published it. Decides which week it shows under on /news." }
+              - name: kind
+                label: "Kind"
+                widget: select
+                default: "link"
+                options:
+                  - { label: "Link to someone else's story", value: "link" }
+                  - { label: "Note in our own words, with a source link", value: "note" }
+              - { name: outlet, label: "Outlet", widget: string, hint: "e.g. KSBY, Expressions, TNN, SLO Tribune, CIF Central Section, Hudl" }
+              - { name: headline, label: "Headline", widget: string, hint: "For a link, the outlet's own headline. For a note, a short heading of ours." }
+              - { name: url, label: "Link", widget: string, hint: "The story, video or source page (https://)." }
+              - { name: body, label: "Note text (notes only)", widget: text, required: false, hint: "One or two sentences in our own words. Leave empty for a link: we never copy an outlet's text." }
+              - name: media
+                label: "Article or video"
+                widget: select
+                required: false
+                default: "article"
+                options:
+                  - { label: "Article", value: "article" }
+                  - { label: "Video", value: "video" }
+              - name: teams
+                label: "Team page(s)"
+                widget: select
+                multiple: true
+                required: false
+                hint: "Pick the team(s) it is about, so it also shows on their team page."
+                options:
+                  - { label: "Boys Football", value: "football" }
+                  - { label: "Girls Volleyball", value: "girls-volleyball" }
+                  - { label: "Boys Baseball", value: "baseball" }
+                  - { label: "Co-ed Track & Field", value: "track-field" }
+                  - { label: "Girls Softball", value: "softball" }
+                  - { label: "Boys Volleyball", value: "boys-volleyball" }
+                  - { label: "Girls Beach Volleyball", value: "beach-volleyball" }
+                  - { label: "Boys Tennis", value: "boys-tennis" }
+                  - { label: "Girls Tennis", value: "girls-tennis" }
+                  - { label: "Boys Swim & Dive", value: "boys-swim-dive" }
+                  - { label: "Girls Swim & Dive", value: "girls-swim-dive" }
+                  - { label: "Boys Water Polo", value: "boys-water-polo" }
+                  - { label: "Girls Water Polo", value: "girls-water-polo" }
+                  - { label: "Boys Basketball", value: "boys-basketball" }
+                  - { label: "Girls Basketball", value: "girls-basketball" }
+                  - { label: "Boys Soccer", value: "boys-soccer" }
+                  - { label: "Girls Soccer", value: "girls-soccer" }
+                  - { label: "Co-ed Cross Country", value: "cross-country" }
+                  - { label: "Boys Golf", value: "boys-golf" }
+                  - { label: "Girls Golf", value: "girls-golf" }
+                  - { label: "Boys Wrestling", value: "boys-wrestling" }
+                  - { label: "Girls Wrestling", value: "girls-wrestling" }
+                  - { label: "Girls Flag Football", value: "flag-football" }
+                  - { label: "Girls STUNT", value: "stunt" }
+                  - { label: "Tiger Cheer", value: "cheer" }
+                  - { label: "Dance Team", value: "dance" }
+                  - { label: "Tiger Winter Cheer", value: "winter-cheer" }
+                  - { label: "Traditional Competitive Cheer", value: "competitive-cheer" }
+
       - name: season_wraps
         label: "Season Wrap-ups"
         file: "src/app/data/season-wraps.json"

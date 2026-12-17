@@ -184,6 +184,37 @@ export default function NotifyComposer({
           <input value={t.photoAlt} maxLength={150} onChange={(e) => set("photoAlt", e.target.value)} />
         </label>
         <label>
+          <span>Second photo, after the text — another team from the week</span>
+          <select
+            value={t.photo2 ?? ""}
+            onChange={(e) => {
+              set("photo2", e.target.value);
+              const label = photoOptions.find((p) => p.path === e.target.value)?.label;
+              set("photo2Alt", label ? `SLO High ${label.replace(/ \(.*\)$/, "")}` : "");
+            }}
+          >
+            <option value="">None</option>
+            {photoOptions.map((p) => (
+              <option key={p.path} value={p.path}>
+                {p.label}
+              </option>
+            ))}
+            {t.photo2 && !photoOptions.some((p) => p.path === t.photo2) && (
+              <option value={t.photo2}>{t.photo2}</option>
+            )}
+          </select>
+        </label>
+        {t.photo2 && (
+          <label>
+            <span>Second photo description</span>
+            <input
+              value={t.photo2Alt ?? ""}
+              maxLength={150}
+              onChange={(e) => set("photo2Alt", e.target.value)}
+            />
+          </label>
+        )}
+        <label>
           <span>Link (a page on {new URL(siteUrl).host})</span>
           <input value={t.link} maxLength={500} onChange={(e) => set("link", e.target.value)} />
         </label>

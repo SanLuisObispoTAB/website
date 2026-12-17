@@ -1,0 +1,97 @@
+name: SLOTAB — publish approved Tiger News sources
+
+# Runs when a Monday "Tiger News sources to review" issue (news-sources.yml)
+# is closed as completed. Adds the ticked links to
+# src/app/data/news-sources.json, checks the data, and pushes to main, which
+# deploys. Decision #299.
+#
+# Who can publish: only someone with write access to this repo, closing an
+# issue the gather workflow itself opened. Anyone can comment on a public
+# issue, and the job never reads comments. The candidate list in the issue
+# body could be edited by a repo writer, but the script re-checks every item
+# against the same rules as `npm run check-data` (allowed sites, no article
+# text, known teams), so an edited body can't put anything else on the site.
+
+on:
+  issues:
+    types: [closed]
+
+permissions: {}
+
+concurrency:
+  group: news-sources-apply
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: >-
+      github.event.issue.user.login == 'github-actions[bot]' &&
+      contains(github.event.issue.labels.*.name, 'news-sources') &&
+      github.event.issue.state_reason == 'completed'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Check who closed it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOSER: ${{ github.event.sender.login }}
+          REPO: ${{ github.repository }}
+        run: |
+          PERM=$(gh api "repos/$REPO/collaborators/$CLOSER/permission" --jq .permission || echo none)
+          case "$PERM" in
+            admin|maintain|write) echo "$CLOSER has $PERM access." ;;
+            *) echo "::error::$CLOSER has '$PERM' access, so their close doesn't publish."; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+
+      - name: Add the ticked links
+        run: node scripts/apply-news-sources.mjs --event "$GITHUB_EVENT_PATH" --summary summary.md
+
+      # Pushes made with the workflow token don't start CI, so check here.
+      - name: Check the data
+        run: node scripts/check-data.mjs
+
+      - name: Commit and push
+        env:
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          FILE=src/app/data/news-sources.json
+          if [[ -z "$(git status --porcelain $FILE)" ]]; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          # Committer must be a Vercel team member for Vercel to auto-deploy
+          # this commit. Same identity as the weekly events job.
+          git config user.name "Erik Ramberg"
+          git config user.email "erik@ravens-peak-consulting.com"
+          git add $FILE
+          git commit -m "slotab: Tiger News sources approved in issue #$NUM"
+          for attempt in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+          done
+          exit 1
+
+      - name: Report back on the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          STATUS: ${{ job.status }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [[ "$STATUS" == "success" && -f summary.md ]]; then
+            { cat summary.md; echo; echo "The site redeploys in a few minutes: https://slotab.org/news"; } > comment.md
+          else
+            echo "Publishing failed, so nothing went on the site. The run says why: $RUN" > comment.md
+          fi
+          gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body-file comment.md

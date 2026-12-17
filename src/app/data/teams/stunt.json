@@ -10,5 +10,11 @@
   "headCoach": {
     "name": "Jasmine Burns",
     "email": "slohighstunt@gmail.com"
-  }
+  },
+  "externalLinks": [
+    {
+      "label": "Tiger STUNT on Instagram",
+      "url": "https://www.instagram.com/slohighstunt/"
+    }
+  ]
 }

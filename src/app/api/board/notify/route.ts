@@ -70,6 +70,8 @@ export async function POST(req: Request) {
     body: str(t.body, 1500) ?? "",
     photo: str(t.photo, 200) ?? "",
     photoAlt: str(t.photoAlt, 150) ?? "",
+    photo2: str(t.photo2, 200) ?? "",
+    photo2Alt: str(t.photo2Alt, 150) ?? "",
     link: str(t.link, 500) ?? "",
     cta: str(t.cta, 40) ?? "",
   };
@@ -80,6 +82,9 @@ export async function POST(req: Request) {
   if (!teaser.cta) return fail("The button label is missing or longer than 40 characters.");
   if (!isAllowedPhoto(teaser.photo)) {
     return fail("The photo must be a .jpg or .png under /photos/.");
+  }
+  if (teaser.photo2 && !isAllowedPhoto(teaser.photo2)) {
+    return fail("The second photo must be a .jpg or .png under /photos/, or none.");
   }
   if (!isAllowedLink(teaser.link, siteUrl)) {
     return fail(`The link must be a page on ${new URL(siteUrl).host}.`);

@@ -3,11 +3,13 @@ import Link from "next/link";
 import ZoomablePhotos from "./ZoomablePhotos";
 import { minimumForDesignation } from "../data/sponsor-tiers";
 import { NewsRecap } from "./AthleticsNews";
+import { SourceList } from "./NewsSources";
 import {
   formatIssueDate,
   issueAnchor,
   recentItemsForTeam,
 } from "../data/athletics-news";
+import { recentSourcesForTeam } from "../data/news-sources";
 
 /** A roster row is a name and a grade — nothing else, by policy. The AD
  *  cleared publishing athletes' names and grade levels (29 Sep 2026), and
@@ -246,6 +248,8 @@ export default function TeamPage({ team }: { team: Team }) {
   // The team's latest recaps from the SLOHS weekly newsletter. The section
   // hides itself when the newsletter hasn't mentioned the team yet.
   const recentNews = recentItemsForTeam(team.slug, 3);
+  // Other outlets' coverage of this team (#299), under the newsletter recaps.
+  const recentSources = recentSourcesForTeam(team.slug, 4);
 
   const hasQuickFacts =
     headCoaches.length > 0 ||
@@ -380,7 +384,7 @@ export default function TeamPage({ team }: { team: Team }) {
       )}
 
       {/* Latest recaps from the SLOHS weekly newsletter (see /news) */}
-      {recentNews.length > 0 && (
+      {(recentNews.length > 0 || recentSources.length > 0) && (
         <section className="slotab-section">
           <div className="slotab-container">
             <div className="slotab-section-title">
@@ -399,10 +403,13 @@ export default function TeamPage({ team }: { team: Team }) {
                   <NewsRecap item={item} showTeamLink={false} />
                 </div>
               ))}
-              <p className="slotab-news-source">
-                From the SLOHS weekly newsletter, as written by the SLO High
-                athletic department.
-              </p>
+              {recentNews.length > 0 && (
+                <p className="slotab-news-source">
+                  From the SLOHS weekly newsletter, as written by the SLO High
+                  athletic department.
+                </p>
+              )}
+              <SourceList items={recentSources} />
             </div>
             <div className="slotab-team-news-more">
               <Link href="/news" className="slotab-btn">

@@ -1,0 +1,57 @@
+name: SLOTAB — Tiger News sources to review
+
+# Every Monday morning, gathers the past week's outside coverage of SLO High
+# teams (the student paper Expressions, TNN's YouTube channel, KSBY, the
+# Santa Maria Times) and opens a GitHub issue listing it, with a checklist
+# for the sources a person has to look at by hand (the Tribune, Hudl, CIF,
+# team Instagram). Decision #299.
+#
+# Nothing reaches the site from here. A board member ticks the links worth
+# sending parents to and closes the issue as completed; that runs
+# news-sources-apply.yml, which publishes the ticked ones.
+#
+# GitHub often starts scheduled jobs hours late (#266). That is fine here:
+# the issue only has to be there by Monday evening.
+
+on:
+  schedule:
+    # 07:15 Pacific in winter, 08:15 in summer (15:15 UTC), Mondays.
+    - cron: "15 15 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days back to look (1-60). Use more for a first run or after a break."
+        required: false
+        default: "8"
+
+permissions: {}
+
+jobs:
+  gather:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+
+      - name: Gather this week's coverage
+        env:
+          # Through the environment, never pasted into the script: the
+          # script checks it is a number from 1 to 60.
+          DAYS: ${{ inputs.days || '8' }}
+        run: node scripts/gather-news-sources.mjs --days "$DAYS" --body issue.md
+
+      - name: Open the review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create news-sources --color F5B800 \
+            --description "Weekly Tiger News sources review (decision #299)" --force
+          WEEK=$(TZ=America/Los_Angeles date +"%b %-d")
+          gh issue create --title "Tiger News sources to review — $WEEK" \
+            --label news-sources --body-file issue.md

@@ -20,11 +20,16 @@
 //      /membership twice from 2026-08-28 until #284.
 //   5. Team action slots hold action shots: no posed "-team-" portrait in
 //      heroPhoto or gallery, and heroPhoto is never the teamPhoto (#108).
+//   6. "Also in the News" (news-sources.json, #299): every link goes to an
+//      allowed site over https, carries no copied article text, and names
+//      only real team slugs. The Monday publish step runs this same check
+//      before it pushes, and the board can also edit the file at /admin.
 //
 // Exit code 1 with a list of problems if anything fails; 0 otherwise.
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, basename } from "node:path";
+import { hostAllowed, itemProblems } from "./news-sources-lib.mjs";
 
 const DATA = "src/app/data";
 const problems = [];
@@ -112,6 +117,22 @@ for (const wallFile of ["donors.json", "hof-donors.json"]) {
   }
 }
 
+// --- 6. "Also in the News" links follow the rules ---------------------------
+{
+  const file = join(DATA, "news-sources.json");
+  const doc = data.get(file);
+  const slugs = new Set((teamsIndex?.teams ?? []).map((t) => t.slug));
+  (doc?.items ?? []).forEach((item, i) => {
+    for (const p of itemProblems(item, slugs)) fail(file, `items[${i}] ${p}`);
+  });
+  (doc?.follow ?? []).forEach((f, i) => {
+    if (!f.name?.trim() || !f.about?.trim()) fail(file, `follow[${i}] needs a name and a line about it`);
+    const internal = /^\/[a-z0-9/-]*$/i.test(f.url ?? "");
+    if (!internal && !hostAllowed(f.url ?? ""))
+      fail(file, `follow[${i}] ${f.url} is neither a page on this site nor https on an allowed site`);
+  });
+}
+
 // --- report -----------------------------------------------------------------
 if (problems.length) {
   console.error(`check-data: ${problems.length} problem(s)\n`);
@@ -121,5 +142,5 @@ if (problems.length) {
 }
 console.log(
   `check-data: ok — ${data.size} data files parse, ${assetRefs} asset paths resolve, ` +
-    `team pages wired, donor walls have no duplicates.`,
+    `team pages wired, donor walls have no duplicates, news links follow the rules.`,
 );
