@@ -213,6 +213,18 @@ So:
   name or opening style shows up, extend `TEAM_NAMES` in
   `scripts/import-athletics-news.mjs` and re-run, since re-running
   replaces the week.
+- **"Also in the news"** (#299) is everyone else's coverage, kept apart from
+  the newsletter in `src/app/data/news-sources.json` so the weekly import
+  never touches it. A `link` stores outlet, headline, date and URL, **never
+  the article's text**; a `note` is a fact in SLOTAB's own words with a
+  source link (e.g. a CIF award PDF). **A person approves every entry:**
+  the Monday workflow (`news-sources.yml`) only opens a GitHub issue of
+  candidates, and closing it as completed publishes the ticked ones
+  (`news-sources-apply.yml`). Don't make it publish on its own. Linkable
+  sites, the sensitive-word filter and the team guesser live in
+  `scripts/news-sources-lib.mjs`, shared by the gather script, the publish
+  step and `check-data`. TNN is a link source again (#301, reversing #17);
+  live video on `/watch` stays Hudl.
 - **No carousel shows the same sport twice in a row** (#256). Any list
   of slides or team cards goes through `spreadBySport` in
   `src/app/data/spread-by-sport.ts` — don't hand-order to satisfy it.
