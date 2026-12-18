@@ -52,3 +52,25 @@ export const isActionKind = (file) => {
   const k = photoKind(file);
   return k === "action" || k === "other";
 };
+
+/**
+ * Whose photo it is, for the girls/boys balance (decision #303). The first
+ * letter says who is in frame (`g`/`b`), so `gXC-…` counts for the girls on
+ * the co-ed cross country page; a `c` file falls back to the team's gender
+ * (a girls' team's `cstunt-…` counts for the girls); co-ed and mixed squads
+ * count for neither. Meant for team-page and catalog photos: site art such as
+ * `booster-bash-…` never reaches those. The site's own copy is `photoSide()`
+ * in src/app/data/news-photos.ts: keep the two in step.
+ *
+ * @param {string} file  a path or bare filename
+ * @param {string} [teamGender]  "Girls" | "Boys" | "Co-ed" from teams.json
+ * @returns {"girls" | "boys" | null}
+ */
+export function photoSide(file, teamGender) {
+  const first = basename(file)[0];
+  if (first === "g") return "girls";
+  if (first === "b") return "boys";
+  if (teamGender === "Girls") return "girls";
+  if (teamGender === "Boys") return "boys";
+  return null;
+}

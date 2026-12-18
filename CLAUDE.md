@@ -102,6 +102,19 @@ So:
   importing it, because everything in `public/photos/` is served by URL.
   Rules, the request to families, and the open questions:
   `docs/candid-photo-drive.md`.
+- **Girls and boys get even photo time over a season** (decision #303).
+  Erik: *"do your best to keep the number of girls vs boys photos
+  balanced, at least over the course of a season."* The Tiger News picker
+  (`photosForIssues` in `src/app/data/news-photos.ts`) keeps a tally per
+  season and gives each week's first photo to the side that is behind; the
+  update email pairs a girls' lead with a boys' second photo and the
+  reverse. Whose photo it is comes from the filename's first letter
+  (`photoSide()`, mirrored in `scripts/lib/photo-kinds.mjs`), so the
+  `b|g|c` prefix matters. Neither can balance photos that don't exist:
+  `npm run photo-usage` prints each season's girls and boys action shots
+  and names the teams most in need. Check it before asking for photos,
+  and ask the short side's teams first. Any new feature that picks
+  photos across teams should use the same tally.
 - **New photos go through `photo-inbox/`** (gitignored), not straight
   into `public/photos/`. Drop files there, then `npm run photo-intake`
   to audit (dup-check, name-convention check, dims),

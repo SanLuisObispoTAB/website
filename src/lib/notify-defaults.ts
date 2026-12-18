@@ -22,7 +22,13 @@ import {
   TEAM_PHOTO_BY_SLUG,
   teamPhotoFor,
 } from "../app/data/team-photos";
-import { actionPhotosFor, isPortrait, sportOf, teamLabel } from "../app/data/news-photos";
+import {
+  actionPhotosFor,
+  isPortrait,
+  photoSide,
+  sportOf,
+  teamLabel,
+} from "../app/data/news-photos";
 import type { Teaser } from "./notify-email";
 
 export type PhotoOption = { path: string; label: string };
@@ -110,14 +116,22 @@ export function defaultTeaserDraft(siteUrl: string): TeaserDraft {
 
   // The second photo: the next team in the week with an action shot, never
   // the lead team again, and a different sport when the week has one, so
-  // the email shows two stories rather than both basketball squads.
+  // the email shows two stories rather than both basketball squads. Then the
+  // other side from the lead: a girls' lead gets a boys' second photo and the
+  // reverse, so every email is even when its week allows (#303).
+  const leadSide = leadSlug ? photoSide(leadPhoto, leadSlug) : null;
+  const otherSide = leadSide === "girls" ? "boys" : leadSide === "boys" ? "girls" : null;
   let second: { photo: string; slug: string } | undefined;
   for (const sameSportOk of [false, true]) {
-    for (const slug of leadSlugs) {
-      if (second || slug === leadSlug) continue;
-      if (!sameSportOk && leadSlug && sportOf(slug) === sportOf(leadSlug)) continue;
-      const photo = actionPhotosFor(slug).find((p) => p !== leadPhoto);
-      if (photo) second = { photo, slug };
+    for (const eitherSide of otherSide ? [false, true] : [true]) {
+      for (const slug of leadSlugs) {
+        if (second || slug === leadSlug) continue;
+        if (!sameSportOk && leadSlug && sportOf(slug) === sportOf(leadSlug)) continue;
+        const photo = actionPhotosFor(slug).find((p) => p !== leadPhoto);
+        if (!photo) continue;
+        if (!eitherSide && photoSide(photo, slug) !== otherSide) continue;
+        second = { photo, slug };
+      }
     }
   }
 

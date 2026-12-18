@@ -22,12 +22,21 @@ do.
 |---|---|---|---|
 | **Candid** (athletes in it) | Warm-ups, stretching, the pre-game huddle, bus rides, team dinners and pasta feeds, senior night, bench reactions, the walk off after a win, practice, team bonding, community service | `gswim-candid-pool-float.jpg` | "Off the Field" on the team page |
 | **Staff** (no athlete identifiable) | A coach at practice or at the State meet, the AD at an event, athletic trainers at work, team managers | `cXC-staff-state-2025.jpg`; the AD or trainers: `cathletics-staff-<moment>.jpg` | "Off the Field"; department-wide staff are available to other pages |
-| Game action | Already well covered | `gvball-ahopple.jpg` | Hero and "In Action" |
+| Game action | Mostly covered; ask where `npm run photo-usage` says a side is short (winter 2026-27: girls' wrestling has none, girls' basketball one) | `gvball-ahopple.jpg` | Hero, "In Action" and Tiger News |
 | Posed team photo | The official squad portrait | `bfball-varsity-team-2025.jpg` | "Meet the Team" |
 
 The line between candid and staff is **whether any athlete can be
 recognised**. A coach with the team around them is a candid, because the
 students in it are what the consent check is about.
+
+**Ask girls' and boys' teams evenly** (decision #303). Erik: *"do your
+best to keep the number of girls vs boys photos balanced, at least over the
+course of a season."* Tiger News already evens out the photos it shows, but
+it can only pick from what team pages have. Before sending the request out
+for a season, run `npm run photo-usage`: its *GIRLS AND BOYS* section counts
+each season's action shots on each side and names the teams most in need.
+Send the request to every team in season, and follow up with the short
+side's teams first.
 
 ---
 
@@ -190,6 +199,11 @@ already gives that.
 4. Add each to `src/app/data/candids.json`, or at `/admin` → Candid Photos:
    `photo`, `teams` (none for the AD or trainers), optional `caption`, and
    `cleared`.
+   Place girls' and boys' candids at about the same rate over a season
+   (#303); the *Candids placed* line in `npm run photo-usage` keeps count.
+   If one side runs ahead, chase the other side's teams for photos before
+   the season ends. Don't hold back cleared photos: a team page shows only
+   its own team's candids, so holding one back evens nothing out.
 5. `npm run check-data`, then `npm run team-audit -- --write` to update
    `docs/team-page-gaps.md`.
 

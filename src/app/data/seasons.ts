@@ -32,10 +32,26 @@ export function teamInSeason(t: SeasonedTeam, season: string): boolean {
 /** Athletic season for "in play now" surfaces (e.g. the home carousel).
  *  Summer (Jul) keeps showing Spring as the most-recent season in play. */
 export function currentSeason(): Exclude<Season, "Year-round"> {
-  const m = new Date().getMonth(); // 0-11
+  return seasonOfMonth(new Date().getMonth());
+}
+
+/** The season a month (0-11) belongs to, on the same boundaries as
+ *  `currentSeason`. */
+export function seasonOfMonth(m: number): Exclude<Season, "Year-round"> {
   if (m >= 7 && m <= 9) return "Fall"; // Aug-Oct
   if (m === 10 || m === 11 || m === 0 || m === 1) return "Winter"; // Nov-Feb
   return "Spring"; // Mar-Jun + Jul
+}
+
+/** "Winter 2026-27" for a "2026-12-13" date: the season plus the school year
+ *  it falls in, so one Winter is never counted with the next. Read from the
+ *  string, not `new Date()`, which would put "2026-11-01" (UTC midnight) on
+ *  31 October in Pacific time and so in the wrong season. */
+export function seasonKeyOf(isoDate: string): string {
+  const y = Number(isoDate.slice(0, 4));
+  const m = Number(isoDate.slice(5, 7)) - 1;
+  const start = m >= 7 ? y : y - 1; // the school year starts in August
+  return `${seasonOfMonth(m)} ${start}-${String(start + 1).slice(2)}`;
 }
 
 /** Season the Teams nav + index should lead with: the in-season one, except

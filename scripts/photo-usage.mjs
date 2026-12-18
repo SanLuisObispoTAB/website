@@ -29,7 +29,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, basename } from "node:path";
-import { photoKind } from "./lib/photo-kinds.mjs";
+import { photoKind, photoSide } from "./lib/photo-kinds.mjs";
 
 const PHOTOS = "public/photos";
 const SEARCH_DIRS = ["src", "public/admin"];
@@ -153,6 +153,78 @@ for (const r of informal) {
       ? "on the site (team file)"
       : "in the library, not placed";
   console.log(`  ${r.file.padEnd(40)} ${r.kind.padEnd(7)} ${where}`);
+}
+console.log("");
+
+// --- girls and boys (#303) ------------------------------------------------------
+// Tiger News keeps girls and boys even over each season, but only with the
+// photos team pages have. This is the pool it picks from, by season: a team's
+// action shots (heroPhoto, its card photo, gallery), the same set as
+// actionPhotosFor() in src/app/data/news-photos.ts.
+{
+  const TEAMS = JSON.parse(readFileSync("src/app/data/teams.json", "utf8")).teams;
+  const cards = Object.fromEntries(
+    [...readFileSync("src/app/data/team-photos.ts", "utf8").matchAll(
+      /^\s*"?([a-z-]+)"?:\s*"(\/photos\/[^"]+)"/gm,
+    )].map((m) => [m[1], m[2]]),
+  );
+  const pools = [];
+  for (const t of TEAMS.filter((t) => t.hasPage)) {
+    let d;
+    try {
+      d = JSON.parse(readFileSync(join(TEAM_DIR, `${t.slug}.json`), "utf8"));
+    } catch {
+      continue;
+    }
+    const gallery = (d.gallery ?? []).map((g) => (typeof g === "string" ? g : g.photo));
+    const pool = [...new Set([d.heroPhoto, cards[t.slug], ...gallery])].filter(
+      (p) => p && photoKind(p) !== "portrait",
+    );
+    const seasons = t.seasons?.length ? t.seasons : [t.season];
+    pools.push({ t, pool, seasons });
+  }
+  console.log("GIRLS AND BOYS (#303) — action shots Tiger News can pick from, by season:");
+  for (const season of ["Fall", "Winter", "Spring"]) {
+    const inSeason = pools.filter(
+      (p) => p.seasons.includes(season) || p.seasons.includes("Year-round"),
+    );
+    const count = { girls: 0, boys: 0, neither: 0 };
+    const byTeam = new Map();
+    for (const { t, pool } of inSeason) {
+      for (const photo of pool) {
+        const side = photoSide(photo, t.gender) ?? "neither";
+        count[side]++;
+        if (side !== "neither") {
+          const k = `${side}:${t.slug}`;
+          byTeam.set(k, (byTeam.get(k) ?? 0) + 1);
+        }
+      }
+      // A girls' or boys' team with no action shot still belongs on the list.
+      const own = photoSide("", t.gender);
+      if (own && !byTeam.has(`${own}:${t.slug}`)) byTeam.set(`${own}:${t.slug}`, 0);
+    }
+    const short =
+      count.girls < 0.75 * count.boys ? "girls" : count.boys < 0.75 * count.girls ? "boys" : null;
+    console.log(
+      `  ${season.padEnd(7)} girls ${String(count.girls).padStart(3)} · boys ${String(count.boys).padStart(3)}` +
+        (count.neither ? ` · neither ${count.neither}` : "") +
+        (short ? `   ← short on the ${short}' side` : ""),
+    );
+    if (short) {
+      const thin = [...byTeam]
+        .filter(([k, n]) => k.startsWith(`${short}:`) && n <= 2)
+        .sort((a, b) => a[1] - b[1])
+        .map(([k, n]) => `${k.split(":")[1]} ${n}`);
+      if (thin.length) console.log(`          most needed: ${thin.join(", ")}`);
+    }
+  }
+  const placed = { girls: 0, boys: 0 };
+  for (const c of CANDIDS) {
+    const t = TEAMS.find((x) => x.slug === (c.teams ?? [])[0]);
+    const side = photoSide(c.photo ?? "", t?.gender);
+    if (side) placed[side]++;
+  }
+  console.log(`  Candids placed: girls ${placed.girls} · boys ${placed.boys}`);
 }
 console.log("");
 
