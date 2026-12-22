@@ -115,6 +115,17 @@ So:
   and names the teams most in need. Check it before asking for photos,
   and ask the short side's teams first. Any new feature that picks
   photos across teams should use the same tally.
+- **Photos never go through Vercel's image optimizer** (decision #304).
+  Its free Cache Reads meter counts 8 KB units, not requests, and we hit
+  100%. `npm run build` first runs `scripts/image-variants.mjs`, which
+  writes 480/828/1600px WebP copies to `public/img/` (gitignored), and
+  `src/lib/image-loader.ts` points `next/image` at them. Use `next/image`
+  as normal, with an accurate `sizes`. Build with `npm run build`, not bare
+  `next build`, or every photo 404s. Widths and skipped folders live in
+  `src/lib/image-variants.json`; each width adds to every deployment's
+  storage (#278). In a carousel, mount only the slides shown so far plus
+  the next: stacked slides all count as on screen, so lazy loading does
+  not hold them back.
 - **New photos go through `photo-inbox/`** (gitignored), not straight
   into `public/photos/`. Drop files there, then `npm run photo-intake`
   to audit (dup-check, name-convention check, dims),

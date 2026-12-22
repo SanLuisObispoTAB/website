@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import imageVariants from "./src/lib/image-variants.json";
 
 // ---------------------------------------------------------------------------
 // LEGACY `.htm` URLS — the pre-WordPress slotab.org
@@ -52,6 +53,15 @@ const GUESSED_URLS: Array<[source: string, destination: string]> = [
 ];
 
 const nextConfig: NextConfig = {
+  // Photos are pre-sized static files, not Vercel image optimizer requests
+  // (#304). See src/lib/image-loader.ts. `imageSizes` is empty because every
+  // width listed here must be one the build script writes.
+  images: {
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: imageVariants.widths,
+    imageSizes: [],
+  },
   async headers() {
     return [
       {
@@ -190,9 +200,9 @@ const nextConfig: NextConfig = {
       // matches the bare directory, and `/merch` is a PAGE. `/merch/:path*`
       // would have put a day-long browser cache on the merch page's HTML.
       //
-      // Whether the optimizer passes this lifetime through to `/_next/image` is
-      // what the #284 preview checked. See the status doc's image-meter row.
-      ...["photos", "merch", "logos"].map((dir) => ({
+      // `img` holds the pre-sized copies that pages actually load (#304); they
+      // keep their photo's name, so the same one-day rule applies.
+      ...["img", "photos", "merch", "logos"].map((dir) => ({
         source: `/${dir}/:path+`,
         headers: [
           {

@@ -1,0 +1,6 @@
+{
+  "widths": [480, 828, 1600],
+  "quality": 75,
+  "outputDir": "img",
+  "skipDirs": ["img", "sponsors", "logos", "merch", "og"]
+}

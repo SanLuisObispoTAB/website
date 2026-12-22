@@ -46,6 +46,10 @@ next-env.d.ts
 /photo-inbox/*
 !/photo-inbox/README.md
 
+# Pre-sized WebP copies of the photos, written by scripts/image-variants.mjs
+# at the start of every build (#304).
+/public/img/
+
 # Raw photographer dumps held in /public/photos/originals/ for
 # future re-curation. Nothing in that directory is tracked: the
 # committed full-res archive (the #54 keep-originals norm) moved to

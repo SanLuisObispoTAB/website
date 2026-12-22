@@ -5,7 +5,8 @@
   "description": "San Luis Obispo Tiger Athletic Booster Club website (slotab.org)",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "image-variants": "node scripts/image-variants.mjs",
+    "build": "node scripts/image-variants.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "update-events": "node scripts/update-slotab-events.mjs",
