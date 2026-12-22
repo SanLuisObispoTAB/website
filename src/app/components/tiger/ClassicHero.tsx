@@ -135,12 +135,22 @@ type Props = {
 
 export default function ClassicHero({ donateActive = false, teaser, season }: Props) {
   const SLIDES = useMemo(() => orderSlides(season), [season]);
-  const [idx, setIdx] = useState(0);
+  // `shown` is every slide displayed so far. Only those and the next one are
+  // mounted: all the slides are stacked in the viewport, so lazy loading does
+  // not hold any back, and mounting all 11 downloaded 11 full-width photos
+  // for a visitor who usually sees one or two (#304).
+  const [{ idx, shown }, setSlide] = useState({ idx: 0, shown: [0] });
+  const count = SLIDES.length;
+  const goTo = (next: (i: number) => number) =>
+    setSlide((s) => {
+      const i = next(s.idx);
+      return { idx: i, shown: s.shown.includes(i) ? s.shown : [...s.shown, i] };
+    });
 
   useEffect(() => {
-    const t = setInterval(() => setIdx((i) => (i + 1) % SLIDES.length), ROTATE_MS);
+    const t = setInterval(() => goTo((i) => (i + 1) % count), ROTATE_MS);
     return () => clearInterval(t);
-  }, [SLIDES.length]);
+  }, [count]);
 
   return (
     <section
@@ -154,14 +164,16 @@ export default function ClassicHero({ donateActive = false, teaser, season }: Pr
           className={`tiger-hero-slide${i === idx ? " active" : ""}`}
           aria-hidden={i !== idx}
         >
-          <Image
-            src={slide.src}
-            alt={slide.sport}
-            fill
-            priority={i === 0}
-            sizes="100vw"
-            style={{ objectPosition: slide.objectPosition ?? "center center" }}
-          />
+          {(shown.includes(i) || i === (idx + 1) % count) && (
+            <Image
+              src={slide.src}
+              alt={slide.sport}
+              fill
+              priority={i === 0}
+              sizes="100vw"
+              style={{ objectPosition: slide.objectPosition ?? "center center" }}
+            />
+          )}
         </div>
       ))}
       <div className="tiger-hero-overlay-v" />
@@ -216,7 +228,7 @@ export default function ClassicHero({ donateActive = false, teaser, season }: Pr
                 aria-selected={i === idx}
                 aria-label={`Slide ${i + 1}: ${s.sport}`}
                 className={`tiger-hero-dot${i === idx ? " active" : ""}`}
-                onClick={() => setIdx(i)}
+                onClick={() => goTo(() => i)}
               />
             ))}
           </div>
